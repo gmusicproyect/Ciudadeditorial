@@ -11,4 +11,4 @@ npm install
 npm run dev
 ```
 
-Estado actual: muestra de 10 días en el nuevo formato, pendiente de aprobación antes de generar los 365.
+Estado actual: 365 días en formato de aprendizaje (entender → reflexionar → aplicar → cerrar → repasar), con versículos RV1909 validados.

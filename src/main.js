@@ -188,7 +188,9 @@ function renderHome() {
       ? `<p class="banner-note">Muestra en revisión: días ${escapeHtml(
           (book.sampleDays || []).join(", "),
         )} con el nuevo formato. El resto espera tu aprobación.</p>`
-      : "";
+      : book.contentStatus === "full-v2"
+        ? `<p class="banner-note">365 días en formato de aprendizaje. Revisa lotes en el diario y exporta cuando quieras.</p>`
+        : "";
 
   return `
     ${nav("home")}
