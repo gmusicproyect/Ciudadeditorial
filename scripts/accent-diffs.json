@@ -1,7 +1,7 @@
 {
   "note": "Human review: every restore_accents change is listed. Never silent.",
   "days_updated": 38,
-  "word_change_count": 104,
+  "word_change_count": 123,
   "by_day": {
     "5": {
       "ref": "Proverbios 16:32",
@@ -1296,6 +1296,218 @@
         }
       ],
       "note": "modernize archaic standalone forms (fué/é/ó/…)"
+    },
+    "211": {
+      "ref": "Proverbios 27:4",
+      "new": "Cruel es la ira, e impetuoso el furor; mas ¿quién parará delante de la envidia?",
+      "word_changes": [
+        {
+          "from": "é",
+          "to": "e",
+          "rule": "modernize_archaic_standalone",
+          "day": 211
+        }
+      ],
+      "batch": 8
+    },
+    "212": {
+      "ref": "Efesios 6:4",
+      "new": "Y vosotros, padres, no provoquéis a ira a vuestros hijos; sino criadlos en disciplina y amonestación del Señor.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 212
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 212
+        }
+      ],
+      "batch": 8
+    },
+    "214": {
+      "ref": "Génesis 13:8",
+      "new": "Entonces Abram dijo a Lot: No haya ahora altercado entre mí y ti, entre mis pastores y los tuyos, porque somos hermanos.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 214
+        }
+      ],
+      "batch": 8
+    },
+    "215": {
+      "ref": "Éxodo 12:14",
+      "new": "Y este día os ha de ser en memoria, y habéis de celebrarlo como solemne a Jehová durante vuestras generaciones: por estatuto perpetuo lo celebraréis.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 215
+        }
+      ],
+      "batch": 8
+    },
+    "216": {
+      "ref": "Éxodo 23:2",
+      "new": "No seguirás a los muchos para mal hacer; ni responderás en litigio inclinándote a los más para hacer agravios;",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 216
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 216
+        }
+      ],
+      "batch": 8
+    },
+    "222": {
+      "ref": "1 Corintios 11:1",
+      "new": "Sed imitadores de mí, así como yo de Cristo.",
+      "word_changes": [
+        {
+          "from": "SED",
+          "to": "Sed",
+          "rule": "normalize_all_caps",
+          "day": 222
+        }
+      ],
+      "batch": 8
+    },
+    "228": {
+      "ref": "Éxodo 17:14",
+      "new": "Y Jehová dijo a Moisés: Escribe esto para memoria en un libro, y di a Josué que del todo tengo de raer la memoria de Amalec de debajo del cielo.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 228
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 228
+        }
+      ],
+      "batch": 8
+    },
+    "229": {
+      "ref": "Filipenses 3:13-14",
+      "new": "Hermanos, yo mismo no hago cuenta de haberlo ya alcanzado; pero una cosa hago: olvidando ciertamente lo que queda atrás, y extendiéndome a lo que está delante, prosigo al blanco, al premio de la soberana vocación de Dios en Cristo Jesús.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 229
+        }
+      ],
+      "batch": 8
+    },
+    "232": {
+      "ref": "Hebreos 10:24",
+      "new": "Y considerémonos los unos a los otros para provocarnos al amor y a las buenas obras;",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 232
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 232
+        }
+      ],
+      "batch": 8
+    },
+    "233": {
+      "ref": "Santiago 1:22",
+      "new": "Mas sed hacedores de la palabra, y no tan solamente oidores, engañándoos a vosotros mismos.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 233
+        }
+      ],
+      "batch": 8
+    },
+    "234": {
+      "ref": "Isaías 43:19",
+      "new": "He aquí que yo hago cosa nueva: presto saldrá a luz: ¿no la sabréis? Otra vez pondré camino en el desierto, y ríos en la soledad.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 234
+        }
+      ],
+      "batch": 8
+    },
+    "235": {
+      "ref": "Romanos 14:1",
+      "new": "Recibid al flaco en la fe, pero no para contiendas de disputas.",
+      "word_changes": [
+        {
+          "from": "RECIBID",
+          "to": "Recibid",
+          "rule": "normalize_all_caps",
+          "day": 235
+        }
+      ],
+      "batch": 8
+    },
+    "236": {
+      "ref": "Gálatas 6:9",
+      "new": "No nos cansemos, pues, de hacer bien; que a su tiempo segaremos, si no hubiéremos desmayado.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 236
+        }
+      ],
+      "batch": 8
+    },
+    "237": {
+      "ref": "Gálatas 6:10",
+      "new": "Así que, entre tanto que tenemos tiempo, hagamos bien a todos, y mayormente a los domésticos de la fe.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 237
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 237
+        }
+      ],
+      "batch": 8
     }
   }
 }
