@@ -10,8 +10,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX_PATH = Path(__file__).resolve().parent / "rv1909-index.json"
-# Legacy fallback only if someone still has the store copy locally.
-_LEGACY_INDEX = Path("/cursor/stores/self/internal/rv1909/verse-index.json")
 WHITELIST_PATH = Path(__file__).resolve().parent / "rv1909-whitelist.json"
 HUNSPELL_DIR = ROOT / "data" / "hunspell"
 ACCENT_DIFFS_PATH = Path(__file__).resolve().parent / "accent-diffs.json"
@@ -137,12 +135,12 @@ def fold(s: str) -> str:
 
 @lru_cache(maxsize=1)
 def load_index():
-    path = INDEX_PATH if INDEX_PATH.exists() else _LEGACY_INDEX
-    if not path.exists():
+    if not INDEX_PATH.exists():
         raise FileNotFoundError(
-            f"RV1909 index not found at {INDEX_PATH} (repo) or {_LEGACY_INDEX}"
+            f"RV1909 index not found in repo at {INDEX_PATH}. "
+            "Expected scripts/rv1909-index.json to be committed."
         )
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
     books = {int(k): v for k, v in data["books"].items()}
     return books, data["verses"]
 
