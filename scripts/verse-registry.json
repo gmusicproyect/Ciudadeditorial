@@ -1,8 +1,8 @@
 {
   "maxUses": 2,
   "source": "src/book-days.json",
-  "readyDays": 191,
-  "uniqueRefs": 157,
+  "readyDays": 219,
+  "uniqueRefs": 180,
   "overLimit": [],
   "refs": {
     "1 Corintios 10:31": {
@@ -16,6 +16,12 @@
       "count": 1,
       "days": [
         115
+      ]
+    },
+    "1 Corintios 9:27": {
+      "count": 1,
+      "days": [
+        123
       ]
     },
     "1 Juan 3:18": {
@@ -34,6 +40,18 @@
       "count": 1,
       "days": [
         206
+      ]
+    },
+    "1 Samuel 16:7": {
+      "count": 1,
+      "days": [
+        143
+      ]
+    },
+    "1 Tesalonicenses 5:11": {
+      "count": 1,
+      "days": [
+        130
       ]
     },
     "1 Tesalonicenses 5:18": {
@@ -80,6 +98,12 @@
         113
       ]
     },
+    "Colosenses 3:13": {
+      "count": 1,
+      "days": [
+        146
+      ]
+    },
     "Colosenses 3:14": {
       "count": 1,
       "days": [
@@ -93,8 +117,9 @@
       ]
     },
     "Colosenses 3:23": {
-      "count": 1,
+      "count": 2,
       "days": [
+        125,
         175
       ]
     },
@@ -124,8 +149,9 @@
       ]
     },
     "Eclesiastés 3:1": {
-      "count": 1,
+      "count": 2,
       "days": [
+        131,
         207
       ]
     },
@@ -133,6 +159,12 @@
       "count": 1,
       "days": [
         91
+      ]
+    },
+    "Eclesiastés 3:4": {
+      "count": 1,
+      "days": [
+        140
       ]
     },
     "Eclesiastés 4:12": {
@@ -148,8 +180,9 @@
       ]
     },
     "Eclesiastés 4:9": {
-      "count": 1,
+      "count": 2,
       "days": [
+        122,
         192
       ]
     },
@@ -163,6 +196,12 @@
       "count": 1,
       "days": [
         96
+      ]
+    },
+    "Eclesiastés 7:9": {
+      "count": 1,
+      "days": [
+        147
       ]
     },
     "Eclesiastés 9:10": {
@@ -214,6 +253,12 @@
         108
       ]
     },
+    "Efesios 5:18": {
+      "count": 1,
+      "days": [
+        142
+      ]
+    },
     "Efesios 5:19": {
       "count": 1,
       "days": [
@@ -242,6 +287,12 @@
       "count": 1,
       "days": [
         28
+      ]
+    },
+    "Filipenses 4:11": {
+      "count": 1,
+      "days": [
+        137
       ]
     },
     "Filipenses 4:13": {
@@ -276,9 +327,10 @@
       ]
     },
     "Gálatas 6:4": {
-      "count": 1,
+      "count": 2,
       "days": [
-        32
+        32,
+        148
       ]
     },
     "Gálatas 6:5": {
@@ -286,6 +338,12 @@
       "days": [
         11,
         39
+      ]
+    },
+    "Gálatas 6:9": {
+      "count": 1,
+      "days": [
+        129
       ]
     },
     "Génesis 2:15": {
@@ -318,6 +376,18 @@
       "count": 1,
       "days": [
         201
+      ]
+    },
+    "Hebreos 10:36": {
+      "count": 1,
+      "days": [
+        149
+      ]
+    },
+    "Hebreos 12:1": {
+      "count": 1,
+      "days": [
+        136
       ]
     },
     "Hebreos 13:2": {
@@ -427,6 +497,24 @@
         171
       ]
     },
+    "Mateo 11:28": {
+      "count": 1,
+      "days": [
+        128
+      ]
+    },
+    "Mateo 20:26": {
+      "count": 1,
+      "days": [
+        121
+      ]
+    },
+    "Mateo 25:16": {
+      "count": 1,
+      "days": [
+        132
+      ]
+    },
     "Mateo 25:21": {
       "count": 2,
       "days": [
@@ -464,6 +552,12 @@
         169
       ]
     },
+    "Mateo 7:7": {
+      "count": 1,
+      "days": [
+        134
+      ]
+    },
     "Miqueas 6:8": {
       "count": 1,
       "days": [
@@ -492,6 +586,12 @@
       "count": 1,
       "days": [
         82
+      ]
+    },
+    "Proverbios 12:22": {
+      "count": 1,
+      "days": [
+        135
       ]
     },
     "Proverbios 12:24": {
@@ -556,6 +656,12 @@
       "count": 1,
       "days": [
         184
+      ]
+    },
+    "Proverbios 14:8": {
+      "count": 1,
+      "days": [
+        127
       ]
     },
     "Proverbios 15:1": {
@@ -675,6 +781,12 @@
         48
       ]
     },
+    "Proverbios 20:27": {
+      "count": 1,
+      "days": [
+        139
+      ]
+    },
     "Proverbios 20:5": {
       "count": 1,
       "days": [
@@ -740,9 +852,10 @@
       ]
     },
     "Proverbios 24:27": {
-      "count": 1,
+      "count": 2,
       "days": [
-        104
+        104,
+        124
       ]
     },
     "Proverbios 25:16": {
@@ -790,10 +903,22 @@
         118
       ]
     },
+    "Proverbios 29:18": {
+      "count": 1,
+      "days": [
+        150
+      ]
+    },
     "Proverbios 2:10": {
       "count": 1,
       "days": [
         111
+      ]
+    },
+    "Proverbios 31:17": {
+      "count": 1,
+      "days": [
+        133
       ]
     },
     "Proverbios 4:23": {
@@ -865,6 +990,12 @@
         178
       ]
     },
+    "Salmos 103:2": {
+      "count": 1,
+      "days": [
+        138
+      ]
+    },
     "Salmos 118:24": {
       "count": 1,
       "days": [
@@ -919,11 +1050,23 @@
         296
       ]
     },
+    "Salmos 78:4": {
+      "count": 1,
+      "days": [
+        144
+      ]
+    },
     "Salmos 90:12": {
       "count": 2,
       "days": [
         20,
         210
+      ]
+    },
+    "Santiago 1:17": {
+      "count": 1,
+      "days": [
+        145
       ]
     },
     "Santiago 1:19": {

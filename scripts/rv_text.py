@@ -85,6 +85,7 @@ EXPLICIT_ACCENTS = {
     "edificaras": "edificarás",
     "apartara": "apartará",
     "convenia": "convenía",
+    "reir": "reír",
 }
 
 BOOK_ALIASES = {

@@ -1,7 +1,7 @@
 {
   "note": "Human review: every restore_accents change is listed. Never silent.",
   "days_updated": 38,
-  "word_change_count": 86,
+  "word_change_count": 106,
   "by_day": {
     "5": {
       "ref": "Proverbios 16:32",
@@ -1071,6 +1071,224 @@
         }
       ],
       "batch": 7
+    },
+    "123": {
+      "ref": "1 Corintios 9:27",
+      "new": "Antes hiero mi cuerpo, y lo pongo en servidumbre; no sea que, habiendo predicado a otros, yo mismo venga a ser reprobado.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 123
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 123
+        }
+      ],
+      "batch": 5
+    },
+    "125": {
+      "ref": "Colosenses 3:23",
+      "new": "Y todo lo que hagáis, hacedlo de ánimo, como al Señor, y no a los hombres;",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 125
+        }
+      ],
+      "batch": 5
+    },
+    "128": {
+      "ref": "Mateo 11:28",
+      "new": "Venid a mí todos los que estáis trabajados y cargados, que yo os haré descansar.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 128
+        }
+      ],
+      "batch": 5
+    },
+    "129": {
+      "ref": "Gálatas 6:9",
+      "new": "No nos cansemos, pues, de hacer bien; que a su tiempo segaremos, si no hubiéremos desmayado.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 129
+        }
+      ],
+      "batch": 5
+    },
+    "130": {
+      "ref": "1 Tesalonicenses 5:11",
+      "new": "Por lo cual, consolaos los unos a los otros, y edificaos los unos a los otros, así como lo hacéis.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 130
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 130
+        }
+      ],
+      "batch": 5
+    },
+    "131": {
+      "ref": "Eclesiastés 3:1",
+      "new": "Para todas las cosas hay sazón, y todo lo que se quiere debajo del cielo, tiene su tiempo:",
+      "word_changes": [
+        {
+          "from": "PARA",
+          "to": "Para",
+          "rule": "normalize_all_caps",
+          "day": 131
+        }
+      ],
+      "batch": 5
+    },
+    "135": {
+      "ref": "Proverbios 12:22",
+      "new": "Los labios mentirosos son abominación a Jehová: mas los obradores de verdad su contentamiento.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 135
+        }
+      ],
+      "batch": 5
+    },
+    "136": {
+      "ref": "Hebreos 12:1",
+      "new": "Por tanto nosotros también, teniendo en derredor nuestro una tan grande nube de testigos, dejando todo el peso del pecado que nos rodea, corramos con paciencia la carrera que nos es propuesta,",
+      "word_changes": [
+        {
+          "from": "POR",
+          "to": "Por",
+          "rule": "normalize_all_caps",
+          "day": 136
+        }
+      ],
+      "batch": 5
+    },
+    "137": {
+      "ref": "Filipenses 4:11",
+      "new": "No lo digo en razón de indigencia, pues he aprendido a contentarme con lo que tengo.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 137
+        }
+      ],
+      "batch": 5
+    },
+    "138": {
+      "ref": "Salmos 103:2",
+      "new": "Bendice, alma mía a Jehová, y no olvides ninguno de sus beneficios.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 138
+        }
+      ],
+      "batch": 5
+    },
+    "143": {
+      "ref": "1 Samuel 16:7",
+      "new": "Y Jehová respondió a Samuel: No mires a su parecer, ni a lo grande de su estatura, porque yo lo desecho; porque Jehová mira no lo que el hombre mira; pues que el hombre mira lo que está delante de sus ojos, mas Jehová mira el corazón.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 143
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 143
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 143
+        }
+      ],
+      "batch": 5
+    },
+    "144": {
+      "ref": "Salmos 78:4",
+      "new": "No las encubriremos a sus hijos, contando a la generación venidera las alabanzas de Jehová, y su fortaleza, y sus maravillas que hizo.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 144
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 144
+        }
+      ],
+      "batch": 5
+    },
+    "146": {
+      "ref": "Colosenses 3:13",
+      "new": "Sufriéndoos los unos a los otros, y perdonándoos los unos a los otros si alguno tuviere queja del otro: de la manera que Cristo os perdonó, así también hacedlo vosotros.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 146
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 146
+        }
+      ],
+      "batch": 5
+    },
+    "147": {
+      "ref": "Eclesiastés 7:9",
+      "new": "No te apresures en tu espíritu a enojarte: porque la ira en el seno de los necios reposa.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 147
+        }
+      ],
+      "batch": 5
     }
   }
 }
