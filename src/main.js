@@ -1,74 +1,112 @@
 import "./style.css";
 import bookData from "./book-days.json";
 
-const STORAGE_KEY = "dias365:progress:v1";
-const { book, days } = bookData;
+const STORAGE_KEY = "dias365:diario:v2";
+const { book, days, categorias = [] } = bookData;
 
 const state = {
   view: "home",
   day: null,
   chapter: "all",
   query: "",
-  completed: readCompletedMap(),
+  diary: readDiary(),
 };
 
-function readCompletedMap() {
+function readDiary() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return {};
+    if (!raw) {
+      return {
+        days: {},
+        activeHabits: [],
+        weekly: {},
+        startedAt: new Date().toISOString().slice(0, 10),
+        reviews: {},
+      };
+    }
     const parsed = JSON.parse(raw);
-    if (parsed?.completed && typeof parsed.completed === "object") {
-      return parsed.completed;
-    }
-    if (parsed && typeof parsed === "object" && !parsed.bookTitle) {
-      return parsed;
-    }
+    return {
+      days: parsed.days && typeof parsed.days === "object" ? parsed.days : {},
+      activeHabits: Array.isArray(parsed.activeHabits) ? parsed.activeHabits : [],
+      weekly: parsed.weekly && typeof parsed.weekly === "object" ? parsed.weekly : {},
+      startedAt: parsed.startedAt || new Date().toISOString().slice(0, 10),
+      reviews: parsed.reviews && typeof parsed.reviews === "object" ? parsed.reviews : {},
+    };
   } catch {
-    /* ignore */
+    return {
+      days: {},
+      activeHabits: [],
+      weekly: {},
+      startedAt: new Date().toISOString().slice(0, 10),
+      reviews: {},
+    };
   }
-  return {};
 }
 
-function saveCompleted() {
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify({
-      bookTitle: book.title,
-      completed: state.completed,
-      updatedAt: new Date().toISOString(),
-    }),
-  );
+function saveDiary() {
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ ...state.diary, updatedAt: new Date().toISOString() }),
+    );
+  } catch {
+    /* ignore quota */
+  }
 }
 
-function completedCount() {
-  return Object.values(state.completed).filter(Boolean).length;
-}
-
-function isDone(dayNum) {
-  return Boolean(state.completed[String(dayNum)]);
-}
-
-function toggleDone(dayNum) {
-  const key = String(dayNum);
-  state.completed[key] = !state.completed[key];
-  saveCompleted();
-  render();
+function dayEntry(n) {
+  const key = String(n);
+  if (!state.diary.days[key]) {
+    state.diary.days[key] = {
+      status: null,
+      reflexion: "",
+      note: "",
+      reviews: {},
+    };
+  }
+  return state.diary.days[key];
 }
 
 function dayByNumber(n) {
-  return days.find((d) => d.day === Number(n));
+  return days.find((d) => d.dia === Number(n));
 }
 
-/** Prefer calendar date mapped to day-of-year (1..365), clamp leap day. */
 function todayLesson() {
   const now = new Date();
   const start = new Date(now.getFullYear(), 0, 0);
-  const diff = now - start;
-  const oneDay = 1000 * 60 * 60 * 24;
-  let doy = Math.floor(diff / oneDay);
+  let doy = Math.floor((now - start) / (1000 * 60 * 60 * 24));
   if (doy > 365) doy = 365;
   if (doy < 1) doy = 1;
   return dayByNumber(doy) || days[0];
+}
+
+function closedStreak() {
+  let streak = 0;
+  const today = todayLesson().dia;
+  for (let n = today; n >= 1; n -= 1) {
+    const st = dayEntry(n).status;
+    if (st === "done" || st === "missed") streak += 1;
+    else break;
+  }
+  return streak;
+}
+
+function doneCount() {
+  return Object.values(state.diary.days).filter((d) => d.status === "done").length;
+}
+
+function needsWeeklyReview() {
+  const today = new Date();
+  if (today.getDay() === 0) return true;
+  const start = new Date(`${state.diary.startedAt}T12:00:00`);
+  const daysSince = Math.floor((today - start) / (1000 * 60 * 60 * 24));
+  return daysSince > 0 && daysSince % 7 === 0;
+}
+
+function weekDaysAround(anchorDia) {
+  const end = anchorDia;
+  const start = Math.max(1, end - 6);
+  return days.filter((d) => d.dia >= start && d.dia <= end);
 }
 
 function parseRoute() {
@@ -80,6 +118,11 @@ function parseRoute() {
   }
   if (hash === "calendario" || hash.startsWith("calendario?")) {
     state.view = "calendar";
+    state.day = null;
+    return;
+  }
+  if (hash === "semanal") {
+    state.view = "weekly";
     state.day = null;
     return;
   }
@@ -98,7 +141,7 @@ function parseRoute() {
 }
 
 function escapeHtml(str) {
-  return String(str)
+  return String(str ?? "")
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
@@ -109,6 +152,7 @@ function nav(active) {
   const links = [
     ["home", "Inicio", "home"],
     ["calendario", "Calendario", "calendar"],
+    ["semanal", "Semanal", "weekly"],
     ["libro", "El libro", "book"],
   ];
   return `
@@ -126,98 +170,303 @@ function nav(active) {
   `;
 }
 
-function progressBar() {
-  const done = completedCount();
-  const pct = Math.round((done / book.totalDays) * 100);
-  return `
-    <div class="progress-pill" aria-label="Progreso ${done} de ${book.totalDays}">
-      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-      <span>${done} / ${book.totalDays} días</span>
-    </div>
-  `;
+function statusClass(status) {
+  if (status === "done") return "done";
+  if (status === "missed") return "missed";
+  return "open";
 }
 
 function renderHome() {
   const today = todayLesson();
+  const streak = closedStreak();
+  const actives = state.diary.activeHabits
+    .map((n) => dayByNumber(n))
+    .filter(Boolean)
+    .slice(0, 5);
+  const sampleNote =
+    book.contentStatus === "sample-approval"
+      ? `<p class="banner-note">Muestra en revisión: días ${escapeHtml(
+          (book.sampleDays || []).join(", "),
+        )} con el nuevo formato. El resto espera tu aprobación.</p>`
+      : "";
+
   return `
     ${nav("home")}
     <section class="hero shell">
       <div class="hero-atmosphere" aria-hidden="true"></div>
       <div class="hero-copy">
         <p class="hero-brand">365 <em>Días</em></p>
-        <h2>Un hábito profundo, cada día del año.</h2>
-        <p>Aprende el libro de Paulo Houch a ritmo humano: insight, acción de hoy y un tip para que se quede.</p>
+        <h2>Entender, reflexionar, aplicar y cerrar.</h2>
+        <p>Un hábito por día, reescrito para practicarlo: no solo leerlo.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#/dia/${today.day}">Abrir el día de hoy</a>
+          <a class="btn btn-primary" href="#/dia/${today.dia}">Abrir el día de hoy</a>
           <a class="btn btn-ghost" href="#/calendario">Ver calendario</a>
+          ${needsWeeklyReview() ? `<a class="btn btn-ghost" href="#/semanal">Revisión semanal</a>` : ""}
         </div>
-        ${progressBar()}
+        <div class="home-stats">
+          <div class="stat"><strong>${streak}</strong><span>racha cerrada</span></div>
+          <div class="stat"><strong>${doneCount()}</strong><span>días hechos</span></div>
+        </div>
+        ${sampleNote}
       </div>
     </section>
+    ${
+      actives.length
+        ? `<section class="panel shell home-actives">
+            <div class="panel-head"><div><p class="meta">Hábitos activos</p><h1>Los que elegiste sostener</h1></div></div>
+            <ul class="active-list">
+              ${actives
+                .map(
+                  (d) =>
+                    `<li><a href="#/dia/${d.dia}"><strong>Día ${d.dia}</strong> ${escapeHtml(d.titulo)}</a></li>`,
+                )
+                .join("")}
+            </ul>
+          </section>`
+        : ""
+    }
     <footer class="footer shell">Basado en «${escapeHtml(book.title)}» · ${escapeHtml(book.author)}</footer>
   `;
 }
 
-function lessonView(day, activeNav) {
+function repasoCard(current) {
+  const targets = [current.dia - 7, current.dia - 30].filter((n) => n >= 1);
+  const items = targets
+    .map((n) => dayByNumber(n))
+    .filter((d) => d && !d.pendiente && d.repaso);
+  if (!items.length) return "";
+  return `
+    <aside class="repaso-card" aria-label="Repaso espaciado">
+      <p class="meta">Repaso</p>
+      ${items
+        .map((d) => {
+          const entry = dayEntry(current.dia);
+          const mark = entry.reviews?.[String(d.dia)] || null;
+          return `
+            <div class="repaso-item" data-repaso-for="${d.dia}">
+              <p class="repaso-title">${escapeHtml(d.titulo)}</p>
+              <p class="repaso-q">${escapeHtml(d.repaso)}</p>
+              <div class="btn-pair">
+                <button type="button" class="btn btn-ghost btn-sm" data-repaso-day="${current.dia}" data-habit="${d.dia}" data-value="keep" aria-pressed="${mark === "keep"}">Lo sigo haciendo</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-repaso-day="${current.dia}" data-habit="${d.dia}" data-value="left" aria-pressed="${mark === "left"}">Lo dejé</button>
+              </div>
+            </div>`;
+        })
+        .join("")}
+    </aside>
+  `;
+}
+
+function lessonView(day) {
   if (!day) {
     return `
-      ${nav(activeNav)}
+      ${nav("calendar")}
       <section class="panel shell"><p class="empty">No encontramos ese día.</p>
       <a class="btn btn-ghost" href="#/calendario">Volver al calendario</a></section>
     `;
   }
-  const done = isDone(day.day);
-  const prev = day.day > 1 ? day.day - 1 : null;
-  const next = day.day < book.totalDays ? day.day + 1 : null;
+
+  if (day.pendiente) {
+    const prev = day.dia > 1 ? day.dia - 1 : null;
+    const next = day.dia < book.totalDays ? day.dia + 1 : null;
+    return `
+      ${nav("calendar")}
+      <section class="panel shell">
+        <p class="meta">Día ${day.dia} de ${book.totalDays} · ${escapeHtml(day.fecha)}
+          <span class="cat-chip">${escapeHtml(day.categoria)}</span>
+        </p>
+        <h1 class="lesson-title">${escapeHtml(day.titulo)}</h1>
+        <p class="empty">Este día aún no tiene el formato nuevo. Primero aprobamos la muestra de 10 días.</p>
+        <div class="day-nav">
+          ${prev ? `<a class="btn btn-ghost" href="#/dia/${prev}">← Día anterior</a>` : ""}
+          ${next ? `<a class="btn btn-ghost" href="#/dia/${next}">Día siguiente →</a>` : ""}
+        </div>
+        <p class="source-line">${escapeHtml(day.fuente)}</p>
+      </section>
+    `;
+  }
+
+  const entry = dayEntry(day.dia);
+  const prev = day.dia > 1 ? day.dia - 1 : null;
+  const next = day.dia < book.totalDays ? day.dia + 1 : null;
+
   return `
-    ${nav(activeNav)}
-    <section class="panel shell">
-      <div class="panel-head">
-        <div>
-          <p class="meta">Día ${day.day} de ${book.totalDays} · ${escapeHtml(day.date)}</p>
-          <h1 class="lesson-title">${escapeHtml(day.title)}</h1>
+    ${nav("calendar")}
+    <section class="panel shell lesson-shell">
+      ${repasoCard(day)}
+      <header class="lesson-head">
+        <p class="meta">Día ${day.dia} de ${book.totalDays} · ${escapeHtml(day.fecha)}
+          <span class="cat-chip">${escapeHtml(day.categoria)}</span>
+        </p>
+        <h1 class="lesson-title">${escapeHtml(day.titulo)}</h1>
+      </header>
+
+      <section class="block">
+        <h3>Entender</h3>
+        <p class="idea">${escapeHtml(day.idea)}</p>
+        <p>${escapeHtml(day.por_que)}</p>
+      </section>
+
+      <section class="block">
+        <h3>Reflexionar</h3>
+        <p class="prompt">${escapeHtml(day.reflexion)}</p>
+        <blockquote class="verse">
+          <p>${escapeHtml(day.versiculo_texto)}</p>
+          <cite>${escapeHtml(day.versiculo_ref)}</cite>
+        </blockquote>
+        <p class="bridge">${escapeHtml(day.versiculo_puente)}</p>
+        <label class="field">
+          <span>Tu respuesta</span>
+          <textarea data-field="reflexion" data-day="${day.dia}" rows="3" placeholder="Opcional">${escapeHtml(entry.reflexion)}</textarea>
+        </label>
+      </section>
+
+      <section class="block">
+        <h3>Aplicar</h3>
+        <div class="apply-card">
+          <p><strong>Acción de hoy.</strong> ${escapeHtml(day.accion_hoy)}</p>
+          <p><strong>Disparador.</strong> ${escapeHtml(day.disparador)}</p>
+          <p class="trap"><strong>Error común.</strong> ${escapeHtml(day.error_comun)}</p>
         </div>
-        <p class="meta">${escapeHtml(day.chapter)}</p>
+      </section>
+
+      <section class="block close-block">
+        <h3>Cerrar</h3>
+        <p class="meta-inline">Pensado para la noche</p>
+        <div class="btn-pair">
+          <button type="button" class="btn btn-primary" data-close="${day.dia}" data-status="done" aria-pressed="${entry.status === "done"}">Lo hice</button>
+          <button type="button" class="btn btn-ghost" data-close="${day.dia}" data-status="missed" aria-pressed="${entry.status === "missed"}">No pude hoy</button>
+        </div>
+        <label class="field">
+          <span>¿Qué notaste?</span>
+          <input type="text" data-field="note" data-day="${day.dia}" value="${escapeHtml(entry.note)}" placeholder="Opcional, una línea" />
+        </label>
+      </section>
+
+      <div class="day-nav">
+        ${prev ? `<a class="btn btn-ghost" href="#/dia/${prev}">← Día anterior</a>` : ""}
+        ${next ? `<a class="btn btn-ghost" href="#/dia/${next}">Día siguiente →</a>` : ""}
       </div>
-      <article class="lesson">
-        <div class="lesson-block">
-          <h3>Frase clave · por qué importa</h3>
-          <p>${escapeHtml(day.keyPhrase)}</p>
-        </div>
-        <div class="lesson-block">
-          <h3>Cómo practicarlo hoy</h3>
-          <p>${escapeHtml(day.howToImplement)}</p>
-        </div>
-        <div class="lesson-block">
-          <h3>Tip para que se quede</h3>
-          <p>${escapeHtml(day.habitTip)}</p>
-        </div>
-        <p class="meta">Fuente: ${escapeHtml(day.source)}</p>
-        <div class="lesson-actions">
-          <button class="btn btn-primary btn-check" data-toggle-day="${day.day}" aria-pressed="${done}">
-            ${done ? "Completado ✓" : "Marcar como hecho"}
-          </button>
-          <div class="day-nav">
-            ${prev ? `<a class="btn btn-ghost" href="#/dia/${prev}">← Día ${prev}</a>` : ""}
-            ${next ? `<a class="btn btn-ghost" href="#/dia/${next}">Día ${next} →</a>` : ""}
-          </div>
-        </div>
-      </article>
+
+      <p class="source-line">${escapeHtml(day.fuente)}</p>
+      <p class="source-line">Texto bíblico: Reina-Valera 1909 (dominio público).</p>
     </section>
-    <footer class="footer shell">${progressBar()}</footer>
   `;
 }
 
-function chapterCounts() {
-  const map = new Map();
-  for (const d of days) {
-    map.set(d.chapter, (map.get(d.chapter) || 0) + 1);
-  }
-  return [...map.entries()];
+function renderCalendar() {
+  const q = state.query.trim().toLowerCase();
+  const filtered = days.filter((d) => {
+    if (state.chapter !== "all" && d.categoria !== state.chapter) return false;
+    if (!q) return true;
+    return (
+      (d.titulo || "").toLowerCase().includes(q) ||
+      String(d.dia).includes(q) ||
+      (d.categoria || "").toLowerCase().includes(q)
+    );
+  });
+  const chapters = ["all", ...(categorias.length ? categorias : [...new Set(days.map((d) => d.categoria))])];
+  const today = todayLesson().dia;
+
+  return `
+    ${nav("calendar")}
+    <section class="panel shell">
+      <div class="panel-head">
+        <div>
+          <p class="meta">Calendario</p>
+          <h1>365 días</h1>
+          <p>Colores: hecho, no pude, sin marcar. Exporta tu diario cuando quieras.</p>
+        </div>
+        <div class="calendar-tools">
+          <input class="search" type="search" placeholder="Buscar hábito" value="${escapeHtml(state.query)}" data-search />
+          <button type="button" class="btn btn-ghost" data-export>Exportar mi diario</button>
+        </div>
+      </div>
+      <div class="filters" role="group" aria-label="Categorías">
+        ${chapters
+          .map((c) => {
+            const label = c === "all" ? "Todas" : c;
+            return `<button class="chip" data-chapter="${escapeHtml(c)}" aria-pressed="${state.chapter === c}">${escapeHtml(label)}</button>`;
+          })
+          .join("")}
+      </div>
+      <div class="legend">
+        <span class="lg done">Hecho</span>
+        <span class="lg missed">No pude</span>
+        <span class="lg open">Sin marcar</span>
+      </div>
+      ${
+        filtered.length === 0
+          ? `<p class="empty">Ningún día coincide.</p>`
+          : `<div class="day-grid">
+            ${filtered
+              .map((d) => {
+                const st = dayEntry(d.dia).status;
+                return `<a class="day-cell ${statusClass(st)} ${d.dia === today ? "today" : ""} ${d.pendiente ? "pending" : ""}" href="#/dia/${d.dia}">
+                  <span class="n">${d.dia}</span>
+                  <span class="t">${escapeHtml(d.titulo)}</span>
+                  <span class="d">${escapeHtml(d.fecha)}</span>
+                </a>`;
+              })
+              .join("")}
+          </div>`
+      }
+    </section>
+  `;
+}
+
+function renderWeekly() {
+  const anchor = todayLesson().dia;
+  const week = weekDaysAround(anchor);
+  const key = `w-${week[0]?.dia || 1}-${week[week.length - 1]?.dia || 7}`;
+  const saved = state.diary.weekly[key] || { keep: null, hard: "" };
+
+  return `
+    ${nav("weekly")}
+    <section class="panel shell">
+      <div class="panel-head">
+        <div>
+          <p class="meta">Revisión semanal</p>
+          <h1>Días ${week[0]?.dia || "—"}–${week[week.length - 1]?.dia || "—"}</h1>
+          <p>Mira la semana, elige un hábito activo y nombra lo que más costó.</p>
+        </div>
+      </div>
+      <ul class="week-list">
+        ${week
+          .map((d) => {
+            const st = dayEntry(d.dia).status;
+            const label = st === "done" ? "hecho" : st === "missed" ? "no pude" : "sin marcar";
+            return `<li>
+              <a href="#/dia/${d.dia}"><strong>Día ${d.dia}</strong> ${escapeHtml(d.titulo)}</a>
+              <span class="pill ${statusClass(st)}">${label}</span>
+            </li>`;
+          })
+          .join("")}
+      </ul>
+      <label class="field">
+        <span>¿Con cuál hábito te quedas esta semana?</span>
+        <select data-weekly-keep data-week="${key}">
+          <option value="">Elige un día</option>
+          ${week
+            .filter((d) => !d.pendiente)
+            .map(
+              (d) =>
+                `<option value="${d.dia}" ${String(saved.keep) === String(d.dia) ? "selected" : ""}>Día ${d.dia} · ${escapeHtml(d.titulo)}</option>`,
+            )
+            .join("")}
+        </select>
+      </label>
+      <label class="field">
+        <span>¿Cuál te costó más y por qué?</span>
+        <textarea data-weekly-hard data-week="${key}" rows="3" placeholder="Texto libre">${escapeHtml(saved.hard || "")}</textarea>
+      </label>
+    </section>
+  `;
 }
 
 function renderBook() {
-  const chapters = chapterCounts();
+  const counts = new Map();
+  for (const d of days) counts.set(d.categoria, (counts.get(d.categoria) || 0) + 1);
   return `
     ${nav("book")}
     <section class="panel shell">
@@ -228,83 +477,13 @@ function renderBook() {
           <p>${escapeHtml(book.overview)}</p>
         </div>
       </div>
-      <div class="overview-grid">
-        <div>
-          <p class="overview-lead">${escapeHtml(book.author)}</p>
-          <p>Original en portugués · interfaz y lecciones en español.</p>
-          <div class="stat-row">
-            <div class="stat"><strong>${book.totalDays}</strong><span>días / hábitos</span></div>
-            <div class="stat"><strong>${completedCount()}</strong><span>completados</span></div>
-            <div class="stat"><strong>${chapters.length}</strong><span>capítulos</span></div>
-          </div>
-        </div>
-        <ul class="chapter-list" aria-label="Capítulos">
-          ${chapters
-            .map(
-              ([name, count]) =>
-                `<li><span>${escapeHtml(name)}</span><span>${count} días</span></li>`,
-            )
-            .join("")}
-        </ul>
-      </div>
-    </section>
-    <footer class="footer shell">
-      <a class="btn btn-primary" href="#/dia/${todayLesson().day}">Ir al día de hoy</a>
-    </footer>
-  `;
-}
-
-function renderCalendar() {
-  const q = state.query.trim().toLowerCase();
-  const filtered = days.filter((d) => {
-    if (state.chapter !== "all" && d.chapter !== state.chapter) return false;
-    if (!q) return true;
-    return (
-      d.title.toLowerCase().includes(q) ||
-      String(d.day).includes(q) ||
-      d.chapter.toLowerCase().includes(q)
-    );
-  });
-  const chapters = ["all", ...chapterCounts().map(([n]) => n)];
-  const today = todayLesson().day;
-
-  return `
-    ${nav("calendar")}
-    <section class="panel shell">
-      <div class="panel-head">
-        <div>
-          <p class="meta">Calendario de hábitos</p>
-          <h1>365 días</h1>
-          <p>Marca lo completado. Filtra por capítulo o busca un hábito.</p>
-        </div>
-        <input class="search" type="search" placeholder="Buscar hábito…" value="${escapeHtml(state.query)}" data-search />
-      </div>
-      <div class="filters" role="group" aria-label="Capítulos">
-        ${chapters
-          .map((c) => {
-            const label = c === "all" ? "Todos" : c;
-            return `<button class="chip" data-chapter="${escapeHtml(c)}" aria-pressed="${state.chapter === c}">${escapeHtml(label)}</button>`;
-          })
+      <p class="overview-lead">${escapeHtml(book.author)}</p>
+      <ul class="chapter-list">
+        ${[...counts.entries()]
+          .map(([name, count]) => `<li><span>${escapeHtml(name)}</span><span>${count} días</span></li>`)
           .join("")}
-      </div>
-      ${
-        filtered.length === 0
-          ? `<p class="empty">Ningún día coincide con tu búsqueda.</p>`
-          : `<div class="day-grid">
-            ${filtered
-              .map((d) => {
-                const done = isDone(d.day);
-                return `<a class="day-cell ${done ? "done" : ""} ${d.day === today ? "today" : ""}" href="#/dia/${d.day}">
-                  <span class="n">${d.day}${done ? " ✓" : ""}</span>
-                  <span class="t">${escapeHtml(d.title)}</span>
-                  <span class="d">${escapeHtml(d.date)}</span>
-                </a>`;
-              })
-              .join("")}
-          </div>`
-      }
+      </ul>
     </section>
-    <footer class="footer shell">${progressBar()}</footer>
   `;
 }
 
@@ -315,27 +494,53 @@ function render() {
   if (state.view === "home") html = renderHome();
   else if (state.view === "book") html = renderBook();
   else if (state.view === "calendar") html = renderCalendar();
-  else if (state.view === "day") html = lessonView(dayByNumber(state.day), "calendar");
+  else if (state.view === "weekly") html = renderWeekly();
+  else if (state.view === "day") html = lessonView(dayByNumber(state.day));
   root.innerHTML = html;
+}
 
-  // animate progress fill after paint
-  requestAnimationFrame(() => {
-    root.querySelectorAll(".progress-fill").forEach((el) => {
-      const w = el.style.width;
-      el.style.width = "0";
-      requestAnimationFrame(() => {
-        el.style.width = w;
-      });
-    });
+function exportDiary() {
+  const blob = new Blob([JSON.stringify(state.diary, null, 2)], {
+    type: "application/json",
   });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `365-dias-diario-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
 }
 
 document.addEventListener("click", (e) => {
-  const toggle = e.target.closest("[data-toggle-day]");
-  if (toggle) {
-    toggleDone(toggle.getAttribute("data-toggle-day"));
+  const closeBtn = e.target.closest("[data-close]");
+  if (closeBtn) {
+    const n = closeBtn.getAttribute("data-close");
+    const status = closeBtn.getAttribute("data-status");
+    const entry = dayEntry(n);
+    entry.status = entry.status === status ? null : status;
+    saveDiary();
+    render();
     return;
   }
+
+  const repaso = e.target.closest("[data-repaso-day]");
+  if (repaso) {
+    const dayN = repaso.getAttribute("data-repaso-day");
+    const habit = repaso.getAttribute("data-habit");
+    const value = repaso.getAttribute("data-value");
+    const entry = dayEntry(dayN);
+    if (!entry.reviews) entry.reviews = {};
+    entry.reviews[habit] = entry.reviews[habit] === value ? null : value;
+    saveDiary();
+    render();
+    return;
+  }
+
+  if (e.target.closest("[data-export]")) {
+    exportDiary();
+    return;
+  }
+
   const chip = e.target.closest("[data-chapter]");
   if (chip) {
     state.chapter = chip.getAttribute("data-chapter");
@@ -346,7 +551,6 @@ document.addEventListener("click", (e) => {
 document.addEventListener("input", (e) => {
   if (e.target.matches("[data-search]")) {
     state.query = e.target.value;
-    // re-render but keep focus value via state
     const pos = e.target.selectionStart;
     render();
     const input = document.querySelector("[data-search]");
@@ -354,6 +558,37 @@ document.addEventListener("input", (e) => {
       input.focus();
       input.setSelectionRange(pos, pos);
     }
+    return;
+  }
+
+  if (e.target.matches("[data-field]")) {
+    const day = e.target.getAttribute("data-day");
+    const field = e.target.getAttribute("data-field");
+    dayEntry(day)[field] = e.target.value;
+    saveDiary();
+    return;
+  }
+
+  if (e.target.matches("[data-weekly-hard]")) {
+    const key = e.target.getAttribute("data-week");
+    if (!state.diary.weekly[key]) state.diary.weekly[key] = { keep: null, hard: "" };
+    state.diary.weekly[key].hard = e.target.value;
+    saveDiary();
+  }
+});
+
+document.addEventListener("change", (e) => {
+  if (e.target.matches("[data-weekly-keep]")) {
+    const key = e.target.getAttribute("data-week");
+    const val = e.target.value ? Number(e.target.value) : null;
+    if (!state.diary.weekly[key]) state.diary.weekly[key] = { keep: null, hard: "" };
+    state.diary.weekly[key].keep = val;
+    if (val && !state.diary.activeHabits.includes(val)) {
+      state.diary.activeHabits.unshift(val);
+      state.diary.activeHabits = state.diary.activeHabits.slice(0, 8);
+    }
+    saveDiary();
+    render();
   }
 });
 

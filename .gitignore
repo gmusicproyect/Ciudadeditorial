@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# generated bible index (kept in Project store)
+scripts/rv1909-index.json
