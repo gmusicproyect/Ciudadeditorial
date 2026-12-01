@@ -425,6 +425,12 @@ def validate_day(d: dict, title_plain: str | None = None) -> list[str]:
         errs.append("reflexion_no_?")
     if not str(d.get("disparador", "")).startswith("Cuando"):
         errs.append("disparador")
+    # Repaso must be a single clean question — no "?." typos
+    repaso = str(d.get("repaso", ""))
+    if "?." in repaso or repaso.rstrip().endswith("?."):
+        errs.append("repaso_?.")
+    if repaso and not repaso.rstrip().endswith("?"):
+        errs.append("repaso_no_?")
 
     blob = " ".join(str(d[k]) for k in d if k != "versiculo_texto")
     if USTED_WORDS.search(blob):

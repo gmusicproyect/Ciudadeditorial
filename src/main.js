@@ -2,7 +2,36 @@ import "./style.css";
 import bookData from "./book-days.json";
 
 const STORAGE_KEY = "dias365:diario:v2";
+const LEGACY_STORAGE_KEY = "dias365:progress:v1";
 const { book, days, categorias = [] } = bookData;
+
+const MONTHS = {
+  enero: 1,
+  febrero: 2,
+  marzo: 3,
+  abril: 4,
+  mayo: 5,
+  junio: 6,
+  julio: 7,
+  agosto: 8,
+  septiembre: 9,
+  octubre: 10,
+  noviembre: 11,
+  diciembre: 12,
+};
+
+/** Map month-day → habit number from each day's fecha (fixed 365, no Feb 29). */
+const DATE_TO_DIA = (() => {
+  const map = new Map();
+  for (const d of days) {
+    const m = String(d.fecha || "").match(/^(\d+)\s+de\s+(\w+)$/i);
+    if (!m) continue;
+    const month = MONTHS[m[2].toLowerCase()];
+    const day = Number(m[1]);
+    if (month && day) map.set(`${month}-${day}`, d.dia);
+  }
+  return map;
+})();
 
 const state = {
   view: "home",
@@ -12,34 +41,78 @@ const state = {
   diary: readDiary(),
 };
 
-function readDiary() {
+function emptyDiary() {
+  return {
+    days: {},
+    activeHabits: [],
+    weekly: {},
+    startedAt: new Date().toISOString().slice(0, 10),
+    reviews: {},
+  };
+}
+
+function normalizeDiary(parsed) {
+  return {
+    days: parsed.days && typeof parsed.days === "object" ? parsed.days : {},
+    activeHabits: Array.isArray(parsed.activeHabits) ? parsed.activeHabits : [],
+    weekly: parsed.weekly && typeof parsed.weekly === "object" ? parsed.weekly : {},
+    startedAt: parsed.startedAt || new Date().toISOString().slice(0, 10),
+    reviews: parsed.reviews && typeof parsed.reviews === "object" ? parsed.reviews : {},
+  };
+}
+
+/** Copy progress:v1 completed flags into diario:v2 without deleting the legacy key. */
+function migrateFromV1() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) {
-      return {
-        days: {},
-        activeHabits: [],
-        weekly: {},
-        startedAt: new Date().toISOString().slice(0, 10),
+    const raw = localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    let completed = {};
+    if (parsed?.completed && typeof parsed.completed === "object") {
+      completed = parsed.completed;
+    } else if (parsed && typeof parsed === "object" && !parsed.bookTitle && !parsed.days) {
+      completed = parsed;
+    } else {
+      return null;
+    }
+    const diary = emptyDiary();
+    for (const [key, val] of Object.entries(completed)) {
+      if (!val) continue;
+      diary.days[String(key)] = {
+        status: "done",
+        reflexion: "",
+        note: "",
         reviews: {},
       };
     }
-    const parsed = JSON.parse(raw);
-    return {
-      days: parsed.days && typeof parsed.days === "object" ? parsed.days : {},
-      activeHabits: Array.isArray(parsed.activeHabits) ? parsed.activeHabits : [],
-      weekly: parsed.weekly && typeof parsed.weekly === "object" ? parsed.weekly : {},
-      startedAt: parsed.startedAt || new Date().toISOString().slice(0, 10),
-      reviews: parsed.reviews && typeof parsed.reviews === "object" ? parsed.reviews : {},
-    };
+    diary.migratedFrom = LEGACY_STORAGE_KEY;
+    return diary;
   } catch {
-    return {
-      days: {},
-      activeHabits: [],
-      weekly: {},
-      startedAt: new Date().toISOString().slice(0, 10),
-      reviews: {},
-    };
+    return null;
+  }
+}
+
+function readDiary() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      return normalizeDiary(JSON.parse(raw));
+    }
+    const migrated = migrateFromV1();
+    if (migrated) {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({ ...migrated, updatedAt: new Date().toISOString() }),
+        );
+      } catch {
+        /* ignore quota */
+      }
+      return migrated;
+    }
+    return emptyDiary();
+  } catch {
+    return emptyDiary();
   }
 }
 
@@ -52,6 +125,11 @@ function saveDiary() {
   } catch {
     /* ignore quota */
   }
+}
+
+/** Read-only peek — never invent empty day rows (keeps export clean). */
+function peekDayEntry(n) {
+  return state.diary.days[String(n)] || null;
 }
 
 function dayEntry(n) {
@@ -71,20 +149,30 @@ function dayByNumber(n) {
   return days.find((d) => d.dia === Number(n));
 }
 
+/**
+ * Map calendar date → habit day via fecha fields.
+ * Leap-day Feb 29 uses Feb 28's habit so the 365 calendar never shifts.
+ */
 function todayLesson() {
   const now = new Date();
-  const start = new Date(now.getFullYear(), 0, 0);
-  let doy = Math.floor((now - start) / (1000 * 60 * 60 * 24));
-  if (doy > 365) doy = 365;
-  if (doy < 1) doy = 1;
-  return dayByNumber(doy) || days[0];
+  let month = now.getMonth() + 1;
+  let day = now.getDate();
+  if (month === 2 && day === 29) day = 28;
+  const dia = DATE_TO_DIA.get(`${month}-${day}`);
+  return (dia && dayByNumber(dia)) || days[0];
 }
 
 function closedStreak() {
   let streak = 0;
   const today = todayLesson().dia;
-  for (let n = today; n >= 1; n -= 1) {
-    const st = dayEntry(n).status;
+  let n = today;
+  const todayStatus = peekDayEntry(n)?.status;
+  // Don't zero the streak all day just because today is still open.
+  if (todayStatus !== "done" && todayStatus !== "missed") {
+    n = today - 1;
+  }
+  for (; n >= 1; n -= 1) {
+    const st = peekDayEntry(n)?.status;
     if (st === "done" || st === "missed") streak += 1;
     else break;
   }
@@ -183,15 +271,6 @@ function renderHome() {
     .map((n) => dayByNumber(n))
     .filter(Boolean)
     .slice(0, 5);
-  const sampleNote =
-    book.contentStatus === "sample-approval"
-      ? `<p class="banner-note">Muestra en revisión: días ${escapeHtml(
-          (book.sampleDays || []).join(", "),
-        )} con el nuevo formato. El resto espera tu aprobación.</p>`
-      : book.contentStatus === "full-v2"
-        ? `<p class="banner-note">365 días en formato de aprendizaje. Revisa lotes en el diario y exporta cuando quieras.</p>`
-        : "";
-
   return `
     ${nav("home")}
     <section class="hero shell">
@@ -209,7 +288,6 @@ function renderHome() {
           <div class="stat"><strong>${streak}</strong><span>racha cerrada</span></div>
           <div class="stat"><strong>${doneCount()}</strong><span>días hechos</span></div>
         </div>
-        ${sampleNote}
       </div>
     </section>
     ${
@@ -278,7 +356,7 @@ function lessonView(day) {
           <span class="cat-chip">${escapeHtml(day.categoria)}</span>
         </p>
         <h1 class="lesson-title">${escapeHtml(day.titulo)}</h1>
-        <p class="empty">Este día aún no tiene el formato nuevo. Primero aprobamos la muestra de 10 días.</p>
+        <p class="empty">Este día aún no está disponible. Vuelve más tarde o elige otro del calendario.</p>
         <div class="day-nav">
           ${prev ? `<a class="btn btn-ghost" href="#/dia/${prev}">← Día anterior</a>` : ""}
           ${next ? `<a class="btn btn-ghost" href="#/dia/${next}">Día siguiente →</a>` : ""}
@@ -403,7 +481,7 @@ function renderCalendar() {
           : `<div class="day-grid">
             ${filtered
               .map((d) => {
-                const st = dayEntry(d.dia).status;
+                const st = peekDayEntry(d.dia)?.status;
                 return `<a class="day-cell ${statusClass(st)} ${d.dia === today ? "today" : ""} ${d.pendiente ? "pending" : ""}" href="#/dia/${d.dia}">
                   <span class="n">${d.dia}</span>
                   <span class="t">${escapeHtml(d.titulo)}</span>
@@ -436,7 +514,7 @@ function renderWeekly() {
       <ul class="week-list">
         ${week
           .map((d) => {
-            const st = dayEntry(d.dia).status;
+            const st = peekDayEntry(d.dia)?.status;
             const label = st === "done" ? "hecho" : st === "missed" ? "no pude" : "sin marcar";
             return `<li>
               <a href="#/dia/${d.dia}"><strong>Día ${d.dia}</strong> ${escapeHtml(d.titulo)}</a>
