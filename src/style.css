@@ -517,6 +517,111 @@ section.panel {
   margin-top: 1.5rem;
 }
 
+.library-hero {
+  min-height: auto;
+  padding: 2rem 0 1.25rem;
+  align-items: end;
+}
+
+.library-panel {
+  padding-top: 0.5rem;
+}
+
+.library-list,
+.book-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.library-row,
+.book-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid rgba(238, 244, 239, 0.12);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.library-row:hover,
+.book-row:hover {
+  transform: translateX(4px);
+}
+
+.library-row-copy,
+.book-row-copy {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.library-row-copy strong,
+.book-row-copy strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.library-row-copy span,
+.book-row-copy > span {
+  color: var(--paper-2);
+  font-size: 0.95rem;
+  max-width: 42ch;
+}
+
+.book-overview {
+  display: block;
+  margin-top: 0.2rem;
+  color: rgba(238, 244, 239, 0.72) !important;
+  font-size: 0.9rem !important;
+}
+
+.library-row-meta,
+.book-row-meta {
+  color: var(--leaf);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding-top: 0.35rem;
+  display: grid;
+  gap: 0.35rem;
+  justify-items: end;
+  text-align: right;
+}
+
+.book-open-label {
+  color: var(--ember-soft);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+.crumb {
+  color: var(--leaf);
+}
+
+.crumb:hover {
+  color: white;
+}
+
+.book-cta {
+  margin: 0.25rem 0 0.5rem;
+}
+
+.chapter-meta {
+  margin: 1.75rem 0 0.75rem;
+}
+
+.book-actives {
+  margin-top: 2rem;
+}
+
 .banner-note {
   margin-top: 1.25rem !important;
   padding: 0.75rem 0.9rem;
@@ -802,6 +907,24 @@ section.panel {
     min-height: calc(100svh - 5rem);
     align-items: center;
     padding-top: 1.5rem;
+  }
+
+  .library-hero {
+    min-height: auto;
+    padding-top: 1.25rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .library-row,
+  .book-row {
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .library-row-meta,
+  .book-row-meta {
+    justify-items: start;
+    text-align: left;
   }
 
   .topnav {

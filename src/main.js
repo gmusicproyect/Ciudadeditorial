@@ -5,6 +5,25 @@ const STORAGE_KEY = "dias365:diario:v2";
 const LEGACY_STORAGE_KEY = "dias365:progress:v1";
 const { book, days, categorias = [] } = bookData;
 
+/** Top-level library catalog (categories → books). Chapter tags stay inside the book. */
+const LIBRARY = [
+  {
+    id: "habitos",
+    name: "Hábitos",
+    blurb: "Prácticas diarias para sostener cambios reales.",
+    books: [
+      {
+        id: "365-habitos-houch",
+        title: book.title,
+        author: book.author,
+        overview: book.overview,
+        totalDays: book.totalDays,
+        openToday: true,
+      },
+    ],
+  },
+];
+
 const MONTHS = {
   enero: 1,
   febrero: 2,
@@ -36,6 +55,7 @@ const DATE_TO_DIA = (() => {
 const state = {
   view: "home",
   day: null,
+  categoryId: null,
   chapter: "all",
   query: "",
   diary: readDiary(),
@@ -197,10 +217,22 @@ function weekDaysAround(anchorDia) {
   return days.filter((d) => d.dia >= start && d.dia <= end);
 }
 
+function categoryById(id) {
+  return LIBRARY.find((c) => c.id === id) || null;
+}
+
 function parseRoute() {
   const hash = location.hash.replace(/^#\/?/, "");
-  if (!hash || hash === "home") {
+  state.categoryId = null;
+  if (!hash || hash === "home" || hash === "biblioteca") {
     state.view = "home";
+    state.day = null;
+    return;
+  }
+  const cat = hash.match(/^categoria\/([a-z0-9-]+)/i);
+  if (cat) {
+    state.view = "category";
+    state.categoryId = cat[1].toLowerCase();
     state.day = null;
     return;
   }
@@ -238,14 +270,14 @@ function escapeHtml(str) {
 
 function nav(active) {
   const links = [
-    ["home", "Inicio", "home"],
+    ["home", "Biblioteca", "home"],
     ["calendario", "Calendario", "calendar"],
     ["semanal", "Semanal", "weekly"],
     ["libro", "El libro", "book"],
   ];
   return `
     <header class="topnav shell">
-      <a class="brand-mark" href="#/home" aria-label="365 Días inicio">365 Días <span>hábitos</span></a>
+      <a class="brand-mark" href="#/home" aria-label="Libros 365 biblioteca">Libros 365 <span>biblioteca</span></a>
       <nav class="nav-links" aria-label="Principal">
         ${links
           .map(
@@ -265,47 +297,92 @@ function statusClass(status) {
 }
 
 function renderHome() {
-  const today = todayLesson();
-  const streak = closedStreak();
-  const actives = state.diary.activeHabits
-    .map((n) => dayByNumber(n))
-    .filter(Boolean)
-    .slice(0, 5);
   return `
     ${nav("home")}
-    <section class="hero shell">
+    <section class="hero shell library-hero">
       <div class="hero-atmosphere" aria-hidden="true"></div>
       <div class="hero-copy">
-        <p class="hero-brand">365 <em>Días</em></p>
-        <h2>Entender, reflexionar, aplicar y cerrar.</h2>
-        <p>Un hábito por día, reescrito para practicarlo: no solo leerlo.</p>
+        <p class="hero-brand">Libros <em>365</em></p>
+        <h2>Tu biblioteca por categorías.</h2>
+        <p>Elige un tema, abre un libro y entra al ritmo de un día a la vez.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#/dia/${today.dia}">Abrir el día de hoy</a>
-          <a class="btn btn-ghost" href="#/calendario">Ver calendario</a>
-          ${needsWeeklyReview() ? `<a class="btn btn-ghost" href="#/semanal">Revisión semanal</a>` : ""}
-        </div>
-        <div class="home-stats">
-          <div class="stat"><strong>${streak}</strong><span>racha cerrada</span></div>
-          <div class="stat"><strong>${doneCount()}</strong><span>días hechos</span></div>
+          <a class="btn btn-primary" href="#/categoria/habitos">Explorar Hábitos</a>
         </div>
       </div>
     </section>
-    ${
-      actives.length
-        ? `<section class="panel shell home-actives">
-            <div class="panel-head"><div><p class="meta">Hábitos activos</p><h1>Los que elegiste sostener</h1></div></div>
-            <ul class="active-list">
-              ${actives
-                .map(
-                  (d) =>
-                    `<li><a href="#/dia/${d.dia}"><strong>Día ${d.dia}</strong> ${escapeHtml(d.titulo)}</a></li>`,
-                )
-                .join("")}
-            </ul>
-          </section>`
-        : ""
-    }
-    <footer class="footer shell">Basado en «${escapeHtml(book.title)}» · ${escapeHtml(book.author)}</footer>
+    <section class="panel shell library-panel">
+      <div class="panel-head">
+        <div>
+          <p class="meta">Biblioteca</p>
+          <h1>Categorías</h1>
+          <p>Empieza por un tema. Los capítulos dentro de cada libro (Mente, Finanzas…) se filtran después.</p>
+        </div>
+      </div>
+      <ul class="library-list" aria-label="Categorías de la biblioteca">
+        ${LIBRARY.map(
+          (cat) => `
+            <li>
+              <a class="library-row" href="#/categoria/${escapeHtml(cat.id)}">
+                <span class="library-row-copy">
+                  <strong>${escapeHtml(cat.name)}</strong>
+                  <span>${escapeHtml(cat.blurb)}</span>
+                </span>
+                <span class="library-row-meta">${cat.books.length} ${cat.books.length === 1 ? "libro" : "libros"}</span>
+              </a>
+            </li>`,
+        ).join("")}
+      </ul>
+    </section>
+    <footer class="footer shell">Libros 365 · aprendizaje diario en español</footer>
+  `;
+}
+
+function renderCategory() {
+  const cat = categoryById(state.categoryId);
+  if (!cat) {
+    return `
+      ${nav("home")}
+      <section class="panel shell">
+        <p class="empty">No encontramos esa categoría.</p>
+        <a class="btn btn-ghost" href="#/home">Volver a la biblioteca</a>
+      </section>
+    `;
+  }
+
+  const today = todayLesson();
+  return `
+    ${nav("home")}
+    <section class="panel shell">
+      <div class="panel-head">
+        <div>
+          <p class="meta"><a class="crumb" href="#/home">Biblioteca</a> · Categoría</p>
+          <h1>${escapeHtml(cat.name)}</h1>
+          <p>${escapeHtml(cat.blurb)}</p>
+        </div>
+      </div>
+      <ul class="book-list" aria-label="Libros en ${escapeHtml(cat.name)}">
+        ${cat.books
+          .map((b) => {
+            const href = b.openToday ? `#/dia/${today.dia}` : "#/libro";
+            return `
+              <li>
+                <a class="book-row" href="${href}">
+                  <span class="book-row-copy">
+                    <strong>${escapeHtml(b.title)}</strong>
+                    <span>${escapeHtml(b.author)}</span>
+                    <span class="book-overview">${escapeHtml(b.overview)}</span>
+                  </span>
+                  <span class="book-row-meta">
+                    <span>${b.totalDays} días</span>
+                    <span class="book-open-label">Abrir el día de hoy</span>
+                  </span>
+                </a>
+              </li>`;
+          })
+          .join("")}
+      </ul>
+    </section>
+    <footer class="footer shell">${escapeHtml(cat.name)} · ${cat.books.length} ${cat.books.length === 1 ? "libro" : "libros"}</footer>
   `;
 }
 
@@ -545,24 +622,55 @@ function renderWeekly() {
 }
 
 function renderBook() {
+  const today = todayLesson();
+  const streak = closedStreak();
   const counts = new Map();
   for (const d of days) counts.set(d.categoria, (counts.get(d.categoria) || 0) + 1);
+  const actives = state.diary.activeHabits
+    .map((n) => dayByNumber(n))
+    .filter(Boolean)
+    .slice(0, 5);
   return `
     ${nav("book")}
     <section class="panel shell">
       <div class="panel-head">
         <div>
-          <p class="meta">Libro activo</p>
+          <p class="meta"><a class="crumb" href="#/categoria/habitos">Hábitos</a> · Libro activo</p>
           <h1>${escapeHtml(book.title)}</h1>
           <p>${escapeHtml(book.overview)}</p>
         </div>
       </div>
       <p class="overview-lead">${escapeHtml(book.author)}</p>
+      <div class="cta-row book-cta">
+        <a class="btn btn-primary" href="#/dia/${today.dia}">Abrir el día de hoy</a>
+        <a class="btn btn-ghost" href="#/calendario">Ver calendario</a>
+        ${needsWeeklyReview() ? `<a class="btn btn-ghost" href="#/semanal">Revisión semanal</a>` : ""}
+      </div>
+      <div class="home-stats">
+        <div class="stat"><strong>${streak}</strong><span>racha cerrada</span></div>
+        <div class="stat"><strong>${doneCount()}</strong><span>días hechos</span></div>
+      </div>
+      <p class="meta chapter-meta">Temas del libro · filtrables en el calendario</p>
       <ul class="chapter-list">
         ${[...counts.entries()]
           .map(([name, count]) => `<li><span>${escapeHtml(name)}</span><span>${count} días</span></li>`)
           .join("")}
       </ul>
+      ${
+        actives.length
+          ? `<div class="book-actives">
+              <p class="meta">Hábitos activos</p>
+              <ul class="active-list">
+                ${actives
+                  .map(
+                    (d) =>
+                      `<li><a href="#/dia/${d.dia}"><strong>Día ${d.dia}</strong> ${escapeHtml(d.titulo)}</a></li>`,
+                  )
+                  .join("")}
+              </ul>
+            </div>`
+          : ""
+      }
     </section>
   `;
 }
@@ -572,6 +680,7 @@ function render() {
   const root = document.querySelector("#app");
   let html = "";
   if (state.view === "home") html = renderHome();
+  else if (state.view === "category") html = renderCategory();
   else if (state.view === "book") html = renderBook();
   else if (state.view === "calendar") html = renderCalendar();
   else if (state.view === "weekly") html = renderWeekly();
