@@ -1,7 +1,7 @@
 {
   "note": "Human review: every restore_accents change is listed. Never silent.",
   "days_updated": 38,
-  "word_change_count": 143,
+  "word_change_count": 159,
   "by_day": {
     "5": {
       "ref": "Proverbios 16:32",
@@ -1712,6 +1712,179 @@
         }
       ],
       "batch": 9
+    },
+    "270": {
+      "ref": "Proverbios 27:10",
+      "new": "No dejes a tu amigo, ni al amigo de tu padre; ni entres en casa de tu hermano el día de tu aflicción: mejor es el vecino cerca que el hermano lejano.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 270
+        }
+      ],
+      "batch": 10
+    },
+    "271": {
+      "ref": "Gálatas 5:26",
+      "new": "No seamos codiciosos de vana gloria, irritando los unos a los otros, envidiándose los unos a los otros.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 271
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 271
+        }
+      ],
+      "batch": 10
+    },
+    "274": {
+      "ref": "Romanos 14:13",
+      "new": "Así que, no juzguemos más los unos de los otros: antes bien juzgad de no poner tropiezo o escándalo al hermano.",
+      "word_changes": [
+        {
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
+          "day": 274
+        }
+      ],
+      "batch": 10
+    },
+    "275": {
+      "ref": "Romanos 15:1",
+      "new": "Así que, los que somos más firmes debemos sobrellevar las flaquezas de los flacos, y no agradarnos a nosotros mismos.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 275
+        },
+        {
+          "from": "ASÍ",
+          "to": "Así",
+          "rule": "normalize_all_caps",
+          "day": 275
+        }
+      ],
+      "batch": 10
+    },
+    "278": {
+      "ref": "Proverbios 15:23",
+      "new": "Alégrase el hombre con la respuesta de su boca: y la palabra a su tiempo, ¡cuán buena es!",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 278
+        }
+      ],
+      "batch": 10
+    },
+    "279": {
+      "ref": "Hebreos 13:1",
+      "new": "Permanezca el amor fraternal.",
+      "word_changes": [
+        {
+          "from": "PERMANEZCA",
+          "to": "Permanezca",
+          "rule": "normalize_all_caps",
+          "day": 279
+        }
+      ],
+      "batch": 10
+    },
+    "284": {
+      "ref": "1 Pedro 4:9",
+      "new": "Hospedaos los unos a los otros sin murmuraciones.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 284
+        }
+      ],
+      "batch": 10
+    },
+    "290": {
+      "ref": "1 Samuel 18:1",
+      "new": "Y Así que él hubo acabado de hablar con Saúl, el alma de Jonathán fue ligada con la de David, y amólo Jonathán como a su alma.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 290
+        },
+        {
+          "from": "ASÍ",
+          "to": "Así",
+          "rule": "normalize_all_caps",
+          "day": 290
+        },
+        {
+          "from": "fué",
+          "to": "fue",
+          "rule": "modernize_archaic_standalone",
+          "day": 290
+        }
+      ],
+      "batch": 10
+    },
+    "292": {
+      "ref": "2 Corintios 9:7",
+      "new": "Cada uno dé como propuso en su corazón: no con tristeza, o por necesidad; porque Dios ama el dador alegre.",
+      "word_changes": [
+        {
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
+          "day": 292
+        }
+      ],
+      "batch": 10
+    },
+    "295": {
+      "ref": "Proverbios 12:26",
+      "new": "El justo hace ventaja a su prójimo: mas el camino de los impíos les hace errar.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 295
+        }
+      ],
+      "batch": 10
+    },
+    "297": {
+      "ref": "Marcos 1:35",
+      "new": "Y levantándose muy de mañana, aun muy de noche, salió y se fue a un lugar desierto, y allí oraba.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 297
+        },
+        {
+          "from": "fué",
+          "to": "fue",
+          "rule": "modernize_archaic_standalone",
+          "day": 297
+        }
+      ],
+      "batch": 10
     }
   }
 }
