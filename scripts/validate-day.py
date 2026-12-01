@@ -69,12 +69,104 @@ VOSEO_FUTURE_OR_COND = re.compile(
 VOSEO_ENCLITIC_BARE = re.compile(
     r"(?i)\b("
     r"alejate|parate|lavate|ba[nñ]ate|levantate|sacate|ponete|"
-    r"decile|decime|hacelo|terminala|"
+    r"decile|decime|decilo|hacelo|hacela|terminala|"
     r"fijate|sentate|tomalo|presentate|acordate|olvidate|callate|"
-    r"mirate|preguntale|cumplilo|cumplila|llenala|llenalo|"
-    r"ponele|mandale|dejalo|sacalo|miralo"
+    r"mirate|preguntale|preguntate|cumplilo|cumplila|llenala|llenalo|"
+    r"ponele|mandale|dejalo|sacalo|miralo|pedile|anotalos|anotalo|"
+    r"anotala|cortalo|preparala|comela|comelo|reemplazala|reemplazalo|bajalo|"
+    r"pesate|servite|esperalo|buscalo|mostrale|avisale|llamalo|"
+    r"guardalo|probalo|ponelo|traealo|cogelo|agarralo|contale"
     r")\b"
 )
+# Imperative voseante + enclitic: \b\w+(?:á|é|í)?(?:lo|la|le|los|las|les)\b
+# (also -te/-me bare enclitics). Flagged when the stem (minus clitic) is a
+# known voseante imperative root, unless the full form is a correct tú enclitic.
+VOSEO_ENCLITIC = re.compile(
+    r"(?i)\b([A-Za-záéíóúüñÁÉÍÓÚÜÑ]+?)((?:á|é|í)?(?:lo|la|le|los|las|les|te|me))\b"
+)
+# Stems that are vos imperatives (accented) or the unaccented root used in
+# bare vos-style enclitics (preparala, anotalos, cortalo, …).
+VOSEO_ENCLITIC_STEMS = {
+    "hacé",
+    "hace",
+    "pedí",
+    "pedi",
+    "decí",
+    "deci",
+    "comé",
+    "come",
+    "prepará",
+    "prepara",
+    "anotá",
+    "anota",
+    "cortá",
+    "corta",
+    "bajá",
+    "baja",
+    "reemplazá",
+    "reemplaza",
+    "preguntá",
+    "pregunta",
+    "pesá",
+    "pesa",
+    "serví",
+    "servi",
+    "esperá",
+    "espera",
+    "llená",
+    "llena",
+    "cumplí",
+    "cumpli",
+    "mandá",
+    "manda",
+    "dejá",
+    "deja",
+    # note: toma/tomá omitted — "tomate" (noun) would false-positive; "tomalo" is in BARE
+    "mirá",
+    "mira",
+    "sacá",
+    "saca",
+    "poné",
+    "pone",
+    "mostrá",
+    "mostra",
+    "avisá",
+    "avisa",
+    "llamá",
+    "llama",
+    "guardá",
+    "guarda",
+    "probá",
+    "proba",
+    "buscá",
+    "busca",
+    "contá",
+    "conta",
+    "escribí",
+    "escribi",
+    "terminá",
+    "termina",
+    "alejá",
+    "aleja",
+    "pará",
+    "para",
+    "levantá",
+    "levanta",
+    "acordá",
+    "acorda",
+    "olvidá",
+    "olvida",
+    "fijá",
+    "fija",
+    "sentá",
+    "senta",
+    "presentá",
+    "presenta",
+    "lavá",
+    "lava",
+    "bañá",
+    "baña",
+}
 # Valid words that end like voseo but are not 2nd-person voseo in this corpus.
 VOSEO_WHITELIST = {
     # adverbs / nouns / interrogatives
@@ -166,6 +258,8 @@ VOSEO_WHITELIST = {
     "acumulé",
     "superé",
     "moví",
+    # 1st person pretérito that collides with vos imperative spelling
+    "elegí",
     # correct tú imperatives / enclitics with tilde (must NOT flag)
     "levántate",
     "alékjate",
@@ -187,6 +281,7 @@ VOSEO_WHITELIST = {
     "dedícale",
     "tómalo",
     "pregúntale",
+    "pregúntate",
     "cúmplelo",
     "cúmplela",
     "llénala",
@@ -200,6 +295,24 @@ VOSEO_WHITELIST = {
     "mantén",
     "sostén",
     "sonríe",
+    "dilo",
+    "dile",
+    "dime",
+    "hazlo",
+    "hazla",
+    "pídele",
+    "anótalos",
+    "anótalo",
+    "anótala",
+    "córtalo",
+    "prepárala",
+    "cómela",
+    "cómelo",
+    "reemplázala",
+    "reemplázalo",
+    "bájalo",
+    "pésate",
+    "sírvete",
 }
 
 
@@ -224,7 +337,19 @@ def find_voseo(text: str) -> list[str]:
             continue
         hits.append(w)
     for m in VOSEO_ENCLITIC_BARE.finditer(text):
-        hits.append(m.group(0))
+        w = m.group(0)
+        if w.lower() in VOSEO_WHITELIST:
+            continue
+        hits.append(w)
+    # Voseante imperative stem + enclitic (with or without acute before clitic)
+    for m in VOSEO_ENCLITIC.finditer(text):
+        word = m.group(0)
+        low = word.lower()
+        if low in VOSEO_WHITELIST:
+            continue
+        stem = m.group(1).lower()
+        if stem in VOSEO_ENCLITIC_STEMS:
+            hits.append(word)
     # stable unique order
     seen: set[str] = set()
     out: list[str] = []
