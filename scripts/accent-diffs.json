@@ -1,7 +1,7 @@
 {
   "note": "Human review: every restore_accents change is listed. Never silent.",
   "days_updated": 38,
-  "word_change_count": 159,
+  "word_change_count": 177,
   "by_day": {
     "5": {
       "ref": "Proverbios 16:32",
@@ -1885,6 +1885,198 @@
         }
       ],
       "batch": 10
+    },
+    "301": {
+      "ref": "Malaquías 4:2",
+      "new": "Mas a vosotros los que teméis mi nombre, nacerá el Sol de justicia, y en sus alas traerá salud: y saldréis, y saltaréis como becerros de la manada.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 301
+        }
+      ],
+      "batch": 11
+    },
+    "303": {
+      "ref": "Lucas 5:16",
+      "new": "Mas él se apartaba a los desiertos, y oraba.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 303
+        }
+      ],
+      "batch": 11
+    },
+    "309": {
+      "ref": "Proverbios 3:8",
+      "new": "Porque será medicina a tu ombligo, y tuétano a tus huesos.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 309
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 309
+        }
+      ],
+      "batch": 11
+    },
+    "311": {
+      "ref": "Proverbios 20:1",
+      "new": "El vino es escarnecedor, la cerveza alborotadora; y cualquiera que por ello errare, no será sabio.",
+      "word_changes": [
+        {
+          "from": "EL",
+          "to": "El",
+          "rule": "normalize_all_caps",
+          "day": 311
+        }
+      ],
+      "batch": 11
+    },
+    "313": {
+      "ref": "Daniel 1:12",
+      "new": "Prueba, te ruego, tus siervos diez días, y dennos legumbres a comer, y agua a beber.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 313
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 313
+        }
+      ],
+      "batch": 11
+    },
+    "315": {
+      "ref": "Salmos 116:7",
+      "new": "Vuelve, oh alma mía, a tu reposo; porque Jehová te ha hecho bien.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 315
+        }
+      ],
+      "batch": 11
+    },
+    "317": {
+      "ref": "Proverbios 23:12",
+      "new": "Aplica tu corazón a la enseñanza, y tus oídos a las palabras de sabiduría.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 317
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 317
+        }
+      ],
+      "batch": 11
+    },
+    "319": {
+      "ref": "Salmos 121:5",
+      "new": "Jehová es tu guardador: Jehová es tu sombra a tu mano derecha.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 319
+        }
+      ],
+      "batch": 11
+    },
+    "321": {
+      "ref": "Proverbios 4:20-22",
+      "new": "Hijo mío, está atento a mis palabras; inclina tu oído a mis razones. no se aparten de tus ojos; guárdalas en medio de tu corazón. porque son vida a los que las hallan, y medicina a toda su carne.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 321
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 321
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 321
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 321
+        }
+      ],
+      "batch": 11
+    },
+    "323": {
+      "ref": "Mateo 6:25",
+      "new": "Por tanto os digo: No os congojéis por vuestra vida, qué habéis de comer, o qué habéis de beber; ni por vuestro cuerpo, qué habéis de vestir: ¿no es la vida más que el alimento, y el cuerpo que el vestido?",
+      "word_changes": [
+        {
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
+          "day": 323
+        }
+      ],
+      "batch": 11
+    },
+    "324": {
+      "ref": "1 Corintios 9:25",
+      "new": "Y todo aquel que lucha, de todo se abstiene: y ellos, a la verdad, para recibir una corona corruptible; mas nosotros, incorruptible.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 324
+        }
+      ],
+      "batch": 11
+    },
+    "327": {
+      "ref": "Isaías 40:31",
+      "new": "Mas los que esperan a Jehová tendrán nuevas fuerzas; levantarán las alas como águilas; correrán, y no se cansarán; caminarán, y no se fatigarán.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 327
+        }
+      ],
+      "batch": 11
     }
   }
 }
