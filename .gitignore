@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+scripts/__pycache__/
+scripts/_vendor/**/__pycache__/

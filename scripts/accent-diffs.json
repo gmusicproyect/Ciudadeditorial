@@ -1,0 +1,2282 @@
+{
+  "note": "Human review: every restore_accents change is listed. Never silent.",
+  "days_updated": 38,
+  "word_change_count": 194,
+  "by_day": {
+    "5": {
+      "ref": "Proverbios 16:32",
+      "old": "Mejor es el que tarde se airá que el fuerte; y el que se enseñorea de su espíritu, que el que toma una ciudad.",
+      "new": "Mejor es el que tarde se aíra que el fuerte; y el que se enseñorea de su espíritu, que el que toma una ciudad.",
+      "word_changes": [
+        {
+          "from": "aira",
+          "to": "aíra",
+          "rule": "explicit:aira",
+          "day": 5
+        }
+      ]
+    },
+    "7": {
+      "ref": "Proverbios 13:20",
+      "old": "El que anda con los sabios, sabio será; mas el que se allega a los necios, será quebrantado.",
+      "new": "El que anda con los sabios, sabio será; mas el que se allega a los necios, será quebrantado.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 7
+        }
+      ]
+    },
+    "8": {
+      "ref": "Proverbios 6:6",
+      "old": "Ve a la hormiga, oh perezoso, mira sus caminos, y sé sabio;",
+      "new": "Ve a la hormiga, oh perezoso, mira sus caminos, y sé sabio;",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 8
+        }
+      ]
+    },
+    "15": {
+      "ref": "Santiago 1:19",
+      "old": "Por esto, mis amados hermanos, todo hombre sea pronto para oír, tardío para hablar, tardío para airarse:",
+      "new": "Por esto, mis amados hermanos, todo hombre sea pronto para oír, tardío para hablar, tardío para airarse:",
+      "word_changes": [
+        {
+          "from": "oir",
+          "to": "oír",
+          "rule": "explicit:oir",
+          "day": 15
+        }
+      ]
+    },
+    "20": {
+      "ref": "Salmos 90:12",
+      "old": "Enséñanos de tal modo a contar nuestros días, que traigamos al corazón sabiduría.",
+      "new": "Enséñanos de tal modo a contar nuestros días, que traigamos al corazón sabiduría.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 20
+        }
+      ]
+    },
+    "21": {
+      "ref": "Proverbios 16:3",
+      "old": "Encomienda a Jehová tus obras, y tus pensamientos serán afirmados.",
+      "new": "Encomienda a Jehová tus obras, y tus pensamientos serán afirmados.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 21
+        }
+      ]
+    },
+    "23": {
+      "ref": "Romanos 12:2",
+      "old": "Y no os conforméis a este siglo; mas reformaos por la renovación de vuestro entendimiento, para que experimentéis cuál sea la buena voluntad de Dios, agradable y perfecta.",
+      "new": "Y no os conforméis a este siglo; mas reformaos por la renovación de vuestro entendimiento, para que experimentéis cuál sea la buena voluntad de Dios, agradable y perfecta.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 23
+        }
+      ]
+    },
+    "24": {
+      "ref": "2 Corintios 10:5",
+      "old": "Destruyendo consejos, y toda altura que se levanta contra la ciencia de Dios, y cautivando todo intento a la obediencia de Cristo;",
+      "new": "Destruyendo consejos, y toda altura que se levanta contra la ciencia de Dios, y cautivando todo intento a la obediencia de Cristo;",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 24
+        }
+      ]
+    },
+    "25": {
+      "ref": "Proverbios 14:29",
+      "old": "El que tarde se airá, es grande de entendimiento: mas el corto de espíritu engrandece el desatino.",
+      "new": "El que tarde se aíra, es grande de entendimiento: mas el corto de espíritu engrandece el desatino.",
+      "word_changes": [
+        {
+          "from": "aira",
+          "to": "aíra",
+          "rule": "explicit:aira",
+          "day": 25
+        }
+      ]
+    },
+    "28": {
+      "ref": "Filipenses 3:13-14",
+      "old": "Hermanos, yo mismo no hago cuenta de haberlo ya alcanzado; pero una cosa hago: olvidando ciertamente lo que queda atrás, y extendiéndome a lo que está delante, prosigo al blanco, al premio de la soberana vocación de Dios en Cristo Jesús.",
+      "new": "Hermanos, yo mismo no hago cuenta de haberlo ya alcanzado; pero una cosa hago: olvidando ciertamente lo que queda atrás, y extendiéndome a lo que está delante, prosigo al blanco, al premio de la soberana vocación de Dios en Cristo Jesús.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 28
+        }
+      ]
+    },
+    "30": {
+      "ref": "Proverbios 24:16",
+      "old": "Porque siete veces cae el justo, y se torna a levantar; mas los impíos caerán en el mal.",
+      "new": "Porque siete veces cae el justo, y se torna a levantar; mas los impíos caerán en el mal.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 30
+        }
+      ]
+    },
+    "31": {
+      "ref": "Proverbios 14:29",
+      "old": "El que tarde se airá, es grande de entendimiento: mas el corto de espíritu engrandece el desatino.",
+      "new": "El que tarde se aíra, es grande de entendimiento: mas el corto de espíritu engrandece el desatino.",
+      "word_changes": [
+        {
+          "from": "aira",
+          "to": "aíra",
+          "rule": "explicit:aira",
+          "day": 31
+        }
+      ]
+    },
+    "32": {
+      "ref": "Gálatas 6:4",
+      "old": "Así que cada uno examine su obra, y entonces tendrá gloria solo respecto de sí mismo, y no en otro.",
+      "new": "Así que cada uno examine su obra, y entonces tendrá gloria sólo respecto de sí mismo, y no en otro.",
+      "word_changes": []
+    },
+    "33": {
+      "ref": "Filipenses 3:13",
+      "old": "Hermanos, yo mismo no hago cuenta de haberlo ya alcanzado; pero una cosa hago: olvidando ciertamente lo que queda atrás, y extendiéndome a lo que está delante,",
+      "new": "Hermanos, yo mismo no hago cuenta de haberlo ya alcanzado; pero una cosa hago: olvidando ciertamente lo que queda atrás, y extendiéndome a lo que está delante,",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 33
+        }
+      ]
+    },
+    "35": {
+      "ref": "Gálatas 1:10",
+      "old": "Porque, ¿persuado yo ahora a hombres o a Dios? ¿o busco de agradar a hombres? Cierto, que si todavía agradará a los hombres, no sería siervo de Cristo.",
+      "new": "Porque, ¿persuado yo ahora a hombres o a Dios? ¿o busco de agradar a hombres? Cierto, que si todavía agradara a los hombres, no sería siervo de Cristo.",
+      "word_changes": [
+        {
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
+          "day": 35
+        },
+        {
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
+          "day": 35
+        }
+      ],
+      "note": "modernize archaic standalone forms (fué/é/ó/…)"
+    },
+    "37": {
+      "ref": "Colosenses 4:6",
+      "old": "Sea vuestra palabra siempre con gracia, sazonada con sal; para que sepais como os conviene responder a cada uno.",
+      "new": "Sea vuestra palabra siempre con gracia, sazonada con sal; para que sepáis cómo os conviene responder a cada uno.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 37
+        }
+      ]
+    },
+    "38": {
+      "ref": "Proverbios 16:32",
+      "old": "Mejor es el que tarde se airá que el fuerte; y el que se enseñorea de su espíritu, que el que toma una ciudad.",
+      "new": "Mejor es el que tarde se aíra que el fuerte; y el que se enseñorea de su espíritu, que el que toma una ciudad.",
+      "word_changes": [
+        {
+          "from": "aira",
+          "to": "aíra",
+          "rule": "explicit:aira",
+          "day": 38
+        }
+      ]
+    },
+    "40": {
+      "ref": "Eclesiastés 11:4",
+      "old": "El que al viento mira, no sembrará; y el que mira a las nubes, no segará.",
+      "new": "El que al viento mira, no sembrará; y el que mira a las nubes, no segará.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 40
+        }
+      ]
+    },
+    "41": {
+      "ref": "Proverbios 13:20",
+      "old": "El que anda con los sabios, sabio será; mas el que se allega a los necios, será quebrantado.",
+      "new": "El que anda con los sabios, sabio será; mas el que se allega a los necios, será quebrantado.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 41
+        }
+      ]
+    },
+    "42": {
+      "ref": "Lucas 14:28",
+      "old": "Porque ¿cual de vosotros, queriendo edificar una torre, no cuenta primero sentado los gastos, si tiene lo que necesita para acabarla?",
+      "new": "Porque ¿cuál de vosotros, queriendo edificar una torre, no cuenta primero sentado los gastos, si tiene lo que necesita para acabarla?",
+      "word_changes": []
+    },
+    "43": {
+      "ref": "Juan 6:12",
+      "old": "Y como fueron saciados, dijo a sus discípulos: Recoged los pedazos que han quedado, porque no se pierda nada.",
+      "new": "Y como fueron saciados, dijo a sus discípulos: Recoged los pedazos que han quedado, porque no se pierda nada.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 43
+        }
+      ]
+    },
+    "45": {
+      "ref": "Romanos 13:8",
+      "old": "No debais a nadie nada, sino amaros unos a otros; porque el que ama al projimo, cumplio la ley.",
+      "new": "No debáis a nadie nada, sino amaros unos a otros; porque el que ama al prójimo, cumplió la ley.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 45
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 45
+        }
+      ]
+    },
+    "48": {
+      "ref": "Proverbios 20:14",
+      "old": "El que compra dice: malo es, malo es: mas en apartandose, se alaba.",
+      "new": "El que compra dice: malo es, malo es: mas en apartándose, se alaba.",
+      "word_changes": []
+    },
+    "49": {
+      "ref": "Proverbios 21:5",
+      "old": "Los pensamientos del solícito ciertamente van a abundancia; mas todo presuroso, indefectiblemente a pobreza.",
+      "new": "Los pensamientos del solícito ciertamente van a abundancia; mas todo presuroso, indefectiblemente a pobreza.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 49
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 49
+        }
+      ]
+    },
+    "51": {
+      "ref": "Eclesiastés 11:1",
+      "old": "ECHA tu pan sobre las aguas; que después de muchos días lo hallaras.",
+      "new": "Echa tu pan sobre las aguas; que después de muchos días lo hallarás.",
+      "word_changes": [],
+      "note": "normalized ALL-CAPS leading word"
+    },
+    "54": {
+      "ref": "Proverbios 13:11",
+      "old": "Disminuiranse las riquezas de vanidad: empero multiplicará el que allega con su mano.",
+      "new": "Disminuiránse las riquezas de vanidad: empero multiplicará el que allega con su mano.",
+      "word_changes": []
+    },
+    "55": {
+      "ref": "Proverbios 6:6",
+      "old": "Ve a la hormiga, oh perezoso, mira sus caminos, y sé sabio;",
+      "new": "Ve a la hormiga, oh perezoso, mira sus caminos, y sé sabio;",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 55
+        }
+      ]
+    },
+    "56": {
+      "ref": "Proverbios 22:6",
+      "old": "Instruye al niño en su carrerá: aun cuando fuere viejo no se apartará de ella.",
+      "new": "Instruye al niño en su carrera: aun cuando fuere viejo no se apartará de ella.",
+      "word_changes": []
+    },
+    "58": {
+      "ref": "Proverbios 21:5",
+      "old": "Los pensamientos del solícito ciertamente van a abundancia; mas todo presuroso, indefectiblemente a pobreza.",
+      "new": "Los pensamientos del solícito ciertamente van a abundancia; mas todo presuroso, indefectiblemente a pobreza.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 58
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 58
+        }
+      ]
+    },
+    "60": {
+      "ref": "Romanos 13:7",
+      "old": "Pagad a todos lo que debéis: al que tributo, tributo; al que pecho, pecho; al que temor, temor; al que honra, honra.",
+      "new": "Pagad a todos lo que debéis: al que tributo, tributo; al que pecho, pecho; al que temor, temor; al que honra, honra.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 60
+        }
+      ]
+    },
+    "61": {
+      "ref": "Proverbios 14:15",
+      "old": "El simple cree a toda palabra: mas el avisado entiende sus pasos.",
+      "new": "El simple cree a toda palabra: mas el avisado entiende sus pasos.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 61
+        }
+      ]
+    },
+    "62": {
+      "ref": "Lucas 14:28",
+      "old": "Porque ¿cual de vosotros, queriendo edificar una torre, no cuenta primero sentado los gastos, si tiene lo que necesita para acabarla?",
+      "new": "Porque ¿cuál de vosotros, queriendo edificar una torre, no cuenta primero sentado los gastos, si tiene lo que necesita para acabarla?",
+      "word_changes": []
+    },
+    "65": {
+      "ref": "Efesios 5:15-16",
+      "old": "Mirad, pues, como andéis avisadamente; no como necios, mas como sabios; redimiendo el tiempo, porque los días son malos.",
+      "new": "Mirad, pues, cómo andéis avisadamente; no como necios, mas como sabios; redimiendo el tiempo, porque los días son malos.",
+      "word_changes": []
+    },
+    "66": {
+      "ref": "Juan 6:12",
+      "old": "Y como fueron saciados, dijo a sus discípulos: Recoged los pedazos que han quedado, porque no se pierda nada.",
+      "new": "Y como fueron saciados, dijo a sus discípulos: Recoged los pedazos que han quedado, porque no se pierda nada.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 66
+        }
+      ]
+    },
+    "67": {
+      "ref": "Eclesiastés 11:2",
+      "old": "Reparte a siete, y aun a ocho: porque no sabes el mal que vendra sobre la tierra.",
+      "new": "Reparte a siete, y aun a ocho: porque no sabes el mal que vendrá sobre la tierra.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 67
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 67
+        }
+      ]
+    },
+    "70": {
+      "ref": "Proverbios 13:11",
+      "old": "Disminuiranse las riquezas de vanidad: empero multiplicará el que allega con su mano.",
+      "new": "Disminuiránse las riquezas de vanidad: empero multiplicará el que allega con su mano.",
+      "word_changes": []
+    },
+    "71": {
+      "ref": "Lucas 16:10",
+      "old": "El que es fiel en lo muy poco, también en lo mas es fiel: y el que en lo muy poco es injusto, también en lo mas es injusto.",
+      "new": "El que es fiel en lo muy poco, también en lo más es fiel: y el que en lo muy poco es injusto, también en lo más es injusto.",
+      "word_changes": []
+    },
+    "72": {
+      "ref": "Proverbios 24:16",
+      "old": "Porque siete veces cae el justo, y se torna a levantar; mas los impíos caerán en el mal.",
+      "new": "Porque siete veces cae el justo, y se torna a levantar; mas los impíos caerán en el mal.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 72
+        }
+      ]
+    },
+    "74": {
+      "ref": "Proverbios 27:23",
+      "old": "Considerá atentamente el aspecto de tus ovejas; pon tu corazón a tus rebaños:",
+      "new": "Considera atentamente el aspecto de tus ovejas; pon tu corazón a tus rebaños:",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 74
+        }
+      ]
+    },
+    "81": {
+      "ref": "Génesis 2:15",
+      "old": "Tomo, pues, Jehová Dios al hombre, y le puso en el huerto de Edén, para que lo labrará y lo guardase.",
+      "new": "Tomó, pues, Jehová Dios al hombre, y le puso en el huerto de Edén, para que lo labrara y lo guardase.",
+      "word_changes": []
+    },
+    "84": {
+      "ref": "Romanos 5:3-4",
+      "old": "Y no solo esto, mas aun nos gloriamos en las tribulaciones, sabiendo que la tribulación produce paciencia; y la paciencia, prueba; y la prueba, esperanza;",
+      "new": "Y no sólo esto, mas aun nos gloriamos en las tribulaciones, sabiendo que la tribulación produce paciencia; y la paciencia, prueba; y la prueba, esperanza;",
+      "word_changes": []
+    },
+    "86": {
+      "ref": "Romanos 12:10",
+      "old": "Amandoos los unos a los otros con caridad fraternal; previniéndoos con honra los unos a los otros;",
+      "new": "Amándoos los unos a los otros con caridad fraternal; previniéndoos con honra los unos a los otros;",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 86
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 86
+        }
+      ]
+    },
+    "87": {
+      "ref": "Lamentaciones 3:40",
+      "old": "Escudriñemos nuestros caminos, y busquemos, y volvamonos a Jehová.",
+      "new": "Escudriñemos nuestros caminos, y busquemos, y volvámonos a Jehová.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 87
+        }
+      ]
+    },
+    "88": {
+      "ref": "Santiago 4:13-15",
+      "old": "Ea ahora, los que decís: Hoy y mañana iremos a tal ciudad, y estaremos alla un año, y compraremos mercadería, y ganaremos: y no sabéis lo que será mañana. Porque ¿qué es vuestra vida? Ciertamente es un vapor que se aparece por un poco de tiempo, y luego se desvanece. en lugar de lo cual deberíais decir: Si el Señor quisiere, y si viviéremos, haremos esto o aquello.",
+      "new": "Ea ahora, los que decís: Hoy y mañana iremos a tal ciudad, y estaremos allá un año, y compraremos mercadería, y ganaremos: y no sabéis lo que será mañana. Porque ¿qué es vuestra vida? Ciertamente es un vapor que se aparece por un poco de tiempo, y luego se desvanece. en lugar de lo cual deberíais decir: Si el Señor quisiere, y si viviéremos, haremos esto o aquello.",
+      "word_changes": [
+        {
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
+          "day": 88
+        }
+      ],
+      "note": "modernize archaic standalone forms (fué/é/ó/…)"
+    },
+    "89": {
+      "ref": "Josué 24:15",
+      "old": "Y si mal os parece servir a Jehová, escogeos hoy a quién sirvais; si a los dioses a quienes sirvieron vuestros padres, cuando estuvieron de esotra parte del río, o a los dioses de los Amorrheos en cuya tierra habitais: que yo y mi casa serviremos a Jehová.",
+      "new": "Y si mal os parece servir a Jehová, escogeos hoy a quién sirváis; si a los dioses a quienes sirvieron vuestros padres, cuando estuvieron de esotra parte del río, o a los dioses de los Amorrheos en cuya tierra habitáis: que yo y mi casa serviremos a Jehová.",
+      "word_changes": [
+        {
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
+          "day": 89
+        }
+      ],
+      "note": "modernize archaic standalone forms (fué/é/ó/…)"
+    },
+    "90": {
+      "ref": "Isaías 43:18-19",
+      "old": "No os acordéis de las cosas pasadas, ni traigais a memoria las cosas antiguas. he aquí que yo hago cosa nueva: presto saldra a luz: ¿no la sabréis? Otra vez pondré camino en el desierto, y ríos en la soledad.",
+      "new": "No os acordéis de las cosas pasadas, ni traigáis a memoria las cosas antiguas. he aquí que yo hago cosa nueva: presto saldrá a luz: ¿no la sabréis? Otra vez pondré camino en el desierto, y ríos en la soledad.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 90
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 90
+        }
+      ]
+    },
+    "93": {
+      "ref": "Proverbios 14:15",
+      "old": "El simple cree a toda palabra: mas el avisado entiende sus pasos.",
+      "new": "El simple cree a toda palabra: mas el avisado entiende sus pasos.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 93
+        }
+      ]
+    },
+    "94": {
+      "ref": "Eclesiastés 9:10",
+      "old": "Todo lo que te viniere a la mano para hacer, hazlo según tus fuerzas; porque en el sepulcro, adonde tú vas, no hay obra, ni industria, ni ciencia, ni sabiduría.",
+      "new": "Todo lo que te viniere a la mano para hacer, hazlo según tus fuerzas; porque en el sepulcro, adonde tú vas, no hay obra, ni industria, ni ciencia, ni sabiduría.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 94
+        }
+      ]
+    },
+    "95": {
+      "ref": "Mateo 25:27",
+      "old": "Por tanto te convenía dar mi dinero a los banqueros, y viniendo yo, hubierá recibido lo que es mío con usura.",
+      "new": "Por tanto te convenía dar mi dinero a los banqueros, y viniendo yo, hubiera recibido lo que es mío con usura.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 95
+        }
+      ]
+    },
+    "100": {
+      "ref": "Hechos 20:35",
+      "old": "En todo os he enseñado que, trabajando así, es necesario sobrellevar a los enfermos, y tener presente las palabras del Señor Jesús, el cual dijo: Mas bienaventurada cosa es dar que recibir.",
+      "new": "En todo os he enseñado que, trabajando así, es necesario sobrellevar a los enfermos, y tener presente las palabras del Señor Jesús, el cual dijo: Más bienaventurada cosa es dar que recibir.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 100
+        }
+      ]
+    },
+    "102": {
+      "ref": "Marcos 6:31",
+      "old": "Y él les dijo: Venid vosotros aparte al lugar desierto, y reposad un poco. Porque erán muchos los que iban y venían, que ni aun tenían lugar de comer.",
+      "new": "Y él les dijo: Venid vosotros aparte al lugar desierto, y reposad un poco. Porque eran muchos los que iban y venían, que ni aun tenían lugar de comer.",
+      "word_changes": []
+    },
+    "103": {
+      "ref": "Proverbios 15:1",
+      "old": "LA blanda respuesta quita la irá: mas la palabra asperá hace subir el furor.",
+      "new": "La blanda respuesta quita la ira: mas la palabra áspera hace subir el furor.",
+      "word_changes": [],
+      "note": "normalized ALL-CAPS leading word"
+    },
+    "104": {
+      "ref": "Proverbios 24:27",
+      "old": "Apresta tu obra de afuerá, y disponla en tu heredad; y después edificaras tu casa.",
+      "new": "Apresta tu obra de afuera, y disponla en tu heredad; y después edificarás tu casa.",
+      "word_changes": []
+    },
+    "110": {
+      "ref": "Romanos 5:3-4",
+      "old": "Y no solo esto, mas aun nos gloriamos en las tribulaciones, sabiendo que la tribulación produce paciencia; y la paciencia, prueba; y la prueba, esperanza;",
+      "new": "Y no sólo esto, mas aun nos gloriamos en las tribulaciones, sabiendo que la tribulación produce paciencia; y la paciencia, prueba; y la prueba, esperanza;",
+      "word_changes": []
+    },
+    "111": {
+      "ref": "Proverbios 2:10",
+      "old": "Cuando la sabiduría entrare en tu corazón, y la ciencia fuere dulce a tu alma,",
+      "new": "Cuando la sabiduría entrare en tu corazón, y la ciencia fuere dulce a tu alma,",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 111
+        }
+      ]
+    },
+    "114": {
+      "ref": "Éxodo 18:18",
+      "old": "Desfalleceras del todo, tú, y también este pueblo que esta contigo; porque el negocio es demasiado pesado para ti; no podras hacerlo tú solo.",
+      "new": "Desfallecerás del todo, tú, y también este pueblo que está contigo; porque el negocio es demasiado pesado para ti; no podrás hacerlo tú solo.",
+      "word_changes": []
+    },
+    "120": {
+      "ref": "Colosenses 4:6",
+      "old": "Sea vuestra palabra siempre con gracia, sazonada con sal; para que sepais como os conviene responder a cada uno.",
+      "new": "Sea vuestra palabra siempre con gracia, sazonada con sal; para que sepáis cómo os conviene responder a cada uno.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 120
+        }
+      ]
+    },
+    "126": {
+      "ref": "Proverbios 22:1",
+      "old": "De más estima es la buena fama que las muchas riquezas; y la buena gracia más que la plata y el oro.",
+      "new": "De más estima es la buena fama que las muchas riquezas; y la buena gracia más que la plata y el oro.",
+      "word_changes": [],
+      "note": "normalized ALL-CAPS leading word"
+    },
+    "203": {
+      "ref": "Lucas 12:38",
+      "old": "Y aunque venga a la segunda vigilia, y aunque venga a la tercerá vigilia, y los hallare así, bienaventurados son los tales siervos.",
+      "new": "Y aunque venga a la segunda vigilia, y aunque venga a la tercera vigilia, y los hallare así, bienaventurados son los tales siervos.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 203
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 203
+        }
+      ]
+    },
+    "210": {
+      "ref": "Salmos 90:12",
+      "old": "Enséñanos de tal modo a contar nuestros días, que traigamos al corazón sabiduría.",
+      "new": "Enséñanos de tal modo a contar nuestros días, que traigamos al corazón sabiduría.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 210
+        }
+      ]
+    },
+    "347": {
+      "ref": "1 Corintios 10:31",
+      "old": "Si pues coméis, o bebéis, o hacéis otra cosa, hacedlo todo a gloria de Dios.",
+      "new": "Si pues coméis, o bebéis, o hacéis otra cosa, hacedlo todo a gloria de Dios.",
+      "word_changes": [
+        {
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
+          "day": 347
+        },
+        {
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
+          "day": 347
+        }
+      ],
+      "note": "modernize archaic standalone forms (fué/é/ó/…)"
+    },
+    "363": {
+      "ref": "1 Corintios 10:31",
+      "old": "Si pues coméis, o bebéis, o hacéis otra cosa, hacedlo todo a gloria de Dios.",
+      "new": "Si pues coméis, o bebéis, o hacéis otra cosa, hacedlo todo a gloria de Dios.",
+      "word_changes": [
+        {
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
+          "day": 363
+        },
+        {
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
+          "day": 363
+        }
+      ],
+      "note": "modernize archaic standalone forms (fué/é/ó/…)"
+    },
+    "365": {
+      "ref": "Eclesiastés 9:10",
+      "old": "Todo lo que te viniere a la mano para hacer, hazlo según tus fuerzas; porque en el sepulcro, adonde tú vas, no hay obra, ni industria, ni ciencia, ni sabiduría.",
+      "new": "Todo lo que te viniere a la mano para hacer, hazlo según tus fuerzas; porque en el sepulcro, adonde tú vas, no hay obra, ni industria, ni ciencia, ni sabiduría.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 365
+        }
+      ]
+    },
+    "160": {
+      "ref": "Santiago 5:16",
+      "new": "Confesaos vuestras faltas unos a otros, y rogad los unos por los otros, para que seáis sanos; la oración del justo, obrando eficazmente, puede mucho.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 160
+        }
+      ],
+      "batch": 6
+    },
+    "165": {
+      "ref": "Santiago 1:19",
+      "new": "Por esto, mis amados hermanos, todo hombre sea pronto para oír, tardío para hablar, tardío para airarse:",
+      "word_changes": [
+        {
+          "from": "oir",
+          "to": "oír",
+          "rule": "explicit:oir",
+          "day": 165
+        }
+      ],
+      "batch": 6
+    },
+    "175": {
+      "ref": "Colosenses 3:23",
+      "new": "Y todo lo que hagáis, hacedlo de ánimo, como al Señor, y no a los hombres;",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 175
+        }
+      ],
+      "batch": 6
+    },
+    "178": {
+      "ref": "Romanos 8:1",
+      "new": "Ahora pues, ninguna condenación hay para los que están en Cristo Jesús, los que no andan conforme a la carne, mas conforme al espíritu.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 178
+        }
+      ],
+      "batch": 6,
+      "note": "normalized ALL-CAPS leading word"
+    },
+    "179": {
+      "ref": "Santiago 1:22",
+      "new": "Mas sed hacedores de la palabra, y no tan solamente oidores, engañándoos a vosotros mismos.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 179
+        }
+      ],
+      "batch": 6
+    },
+    "181": {
+      "ref": "Colosenses 3:15",
+      "new": "Y la paz de Dios gobierne en vuestros corazones, a la cual asimismo sois llamados en un cuerpo; y sed agradecidos.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 181
+        }
+      ],
+      "batch": 7
+    },
+    "182": {
+      "ref": "Génesis 2:24",
+      "new": "Por tanto, dejará el hombre a su padre y a su madre, y allegarse ha a su mujer, y serán una sola carne.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 182
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 182
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 182
+        }
+      ],
+      "batch": 7
+    },
+    "183": {
+      "ref": "Efesios 4:29",
+      "new": "Ninguna palabra torpe salga de vuestra boca, sino la que sea buena para edificación, para que dé gracia a los oyentes.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 183
+        }
+      ],
+      "batch": 7
+    },
+    "185": {
+      "ref": "Proverbios 16:24",
+      "new": "Panal de miel son los dichos suaves: suavidad al alma y medicina a los huesos.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 185
+        }
+      ],
+      "batch": 7
+    },
+    "186": {
+      "ref": "Génesis 33:4",
+      "new": "Y Esaú corrió a su encuentro, y abrazóle, y echóse sobre su cuello, y le besó; y lloraron.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 186
+        }
+      ],
+      "batch": 7
+    },
+    "187": {
+      "ref": "Efesios 5:33",
+      "new": "Cada uno empero de vosotros de por sí, ame también a su mujer como a sí mismo; y la mujer reverencie a su marido.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 187
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 187
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 187
+        }
+      ],
+      "batch": 7
+    },
+    "189": {
+      "ref": "Nehemías 8:10",
+      "new": "Díjoles luego: Id, comed grosuras, y bebed vino dulce, y enviad porciones a los que no tienen prevenido; porque día santo es a nuestro Señor: y no os entristezcáis, porque el gozo de Jehová es vuestra fortaleza.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 189
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 189
+        }
+      ],
+      "batch": 7
+    },
+    "193": {
+      "ref": "Colosenses 3:14",
+      "new": "Y sobre todas estás cosas vestíos de caridad, la cuál es el vínculo de la perfección.",
+      "word_changes": [
+        {
+          "from": "estas",
+          "to": "estás",
+          "rule": "context:estas",
+          "day": 193
+        },
+        {
+          "from": "cual",
+          "to": "cuál",
+          "rule": "context:cual",
+          "day": 193
+        }
+      ],
+      "batch": 7
+    },
+    "195": {
+      "ref": "Efesios 4:2",
+      "new": "Con toda humildad y mansedumbre, con paciencia soportando los unos a los otros en amor;",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 195
+        }
+      ],
+      "batch": 7
+    },
+    "201": {
+      "ref": "Hebreos 10:24",
+      "new": "Y considerémonos los unos a los otros para provocarnos al amor y a las buenas obras;",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 201
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 201
+        }
+      ],
+      "batch": 7
+    },
+    "204": {
+      "ref": "Filipenses 2:4",
+      "new": "No mirando cada uno a lo suyo propio, sino cada cual también a lo de los otros.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 204
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 204
+        }
+      ],
+      "batch": 7
+    },
+    "207": {
+      "ref": "Eclesiastés 3:1",
+      "new": "Para todas las cosas hay sazón, y todo lo que se quiere debajo del cielo, tiene su tiempo:",
+      "word_changes": [
+        {
+          "from": "PARA",
+          "to": "Para",
+          "rule": "normalize_all_caps",
+          "day": 207
+        }
+      ],
+      "batch": 7
+    },
+    "208": {
+      "ref": "Proverbios 18:13",
+      "new": "El que responde palabra antes de oír, le es fatuidad y oprobio.",
+      "word_changes": [
+        {
+          "from": "oir",
+          "to": "oír",
+          "rule": "explicit:oir",
+          "day": 208
+        }
+      ],
+      "batch": 7
+    },
+    "123": {
+      "ref": "1 Corintios 9:27",
+      "new": "Antes hiero mi cuerpo, y lo pongo en servidumbre; no sea que, habiendo predicado a otros, yo mismo venga a ser reprobado.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 123
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 123
+        }
+      ],
+      "batch": 5
+    },
+    "125": {
+      "ref": "Colosenses 3:23",
+      "new": "Y todo lo que hagáis, hacedlo de ánimo, como al Señor, y no a los hombres;",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 125
+        }
+      ],
+      "batch": 5
+    },
+    "128": {
+      "ref": "Mateo 11:28",
+      "new": "Venid a mí todos los que estáis trabajados y cargados, que yo os haré descansar.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 128
+        }
+      ],
+      "batch": 5
+    },
+    "129": {
+      "ref": "Gálatas 6:9",
+      "new": "No nos cansemos, pues, de hacer bien; que a su tiempo segaremos, si no hubiéremos desmayado.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 129
+        }
+      ],
+      "batch": 5
+    },
+    "130": {
+      "ref": "1 Tesalonicenses 5:11",
+      "new": "Por lo cual, consolaos los unos a los otros, y edificaos los unos a los otros, así como lo hacéis.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 130
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 130
+        }
+      ],
+      "batch": 5
+    },
+    "131": {
+      "ref": "Eclesiastés 3:1",
+      "new": "Para todas las cosas hay sazón, y todo lo que se quiere debajo del cielo, tiene su tiempo:",
+      "word_changes": [
+        {
+          "from": "PARA",
+          "to": "Para",
+          "rule": "normalize_all_caps",
+          "day": 131
+        }
+      ],
+      "batch": 5
+    },
+    "135": {
+      "ref": "Proverbios 12:22",
+      "new": "Los labios mentirosos son abominación a Jehová: mas los obradores de verdad su contentamiento.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 135
+        }
+      ],
+      "batch": 5
+    },
+    "136": {
+      "ref": "Hebreos 12:1",
+      "new": "Por tanto nosotros también, teniendo en derredor nuestro una tan grande nube de testigos, dejando todo el peso del pecado que nos rodea, corramos con paciencia la carrera que nos es propuesta,",
+      "word_changes": [
+        {
+          "from": "POR",
+          "to": "Por",
+          "rule": "normalize_all_caps",
+          "day": 136
+        }
+      ],
+      "batch": 5
+    },
+    "137": {
+      "ref": "Filipenses 4:11",
+      "new": "No lo digo en razón de indigencia, pues he aprendido a contentarme con lo que tengo.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 137
+        }
+      ],
+      "batch": 5
+    },
+    "138": {
+      "ref": "Salmos 103:2",
+      "new": "Bendice, alma mía a Jehová, y no olvides ninguno de sus beneficios.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 138
+        }
+      ],
+      "batch": 5
+    },
+    "143": {
+      "ref": "1 Samuel 16:7",
+      "new": "Y Jehová respondió a Samuel: No mires a su parecer, ni a lo grande de su estatura, porque yo lo desecho; porque Jehová mira no lo que el hombre mira; pues que el hombre mira lo que está delante de sus ojos, mas Jehová mira el corazón.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 143
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 143
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 143
+        }
+      ],
+      "batch": 5
+    },
+    "144": {
+      "ref": "Salmos 78:4",
+      "new": "No las encubriremos a sus hijos, contando a la generación venidera las alabanzas de Jehová, y su fortaleza, y sus maravillas que hizo.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 144
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 144
+        }
+      ],
+      "batch": 5
+    },
+    "146": {
+      "ref": "Colosenses 3:13",
+      "new": "Sufriéndoos los unos a los otros, y perdonándoos los unos a los otros si alguno tuviere queja del otro: de la manera que Cristo os perdonó, así también hacedlo vosotros.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 146
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 146
+        }
+      ],
+      "batch": 5
+    },
+    "147": {
+      "ref": "Eclesiastés 7:9",
+      "new": "No te apresures en tu espíritu a enojarte: porque la ira en el seno de los necios reposa.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 147
+        }
+      ],
+      "batch": 5
+    },
+    "132": {
+      "ref": "Mateo 25:16",
+      "new": "Y el que había recibido cinco talentos se fue, y granjeó con ellos, e hizo otros cinco talentos.",
+      "word_changes": [
+        {
+          "from": "fué",
+          "to": "fue",
+          "rule": "modernize_archaic_standalone",
+          "day": 132
+        },
+        {
+          "from": "é",
+          "to": "e",
+          "rule": "modernize_archaic_standalone",
+          "day": 132
+        }
+      ],
+      "note": "modernize archaic standalone forms (fué/é/ó/…)"
+    },
+    "163": {
+      "ref": "Efesios 4:31",
+      "new": "Toda amargura, y enojo, e ira, y voces, y maledicencia sea quitada de vosotros, y toda malicia:",
+      "word_changes": [
+        {
+          "from": "é",
+          "to": "e",
+          "rule": "modernize_archaic_standalone",
+          "day": 163
+        }
+      ],
+      "note": "modernize archaic standalone forms (fué/é/ó/…)"
+    },
+    "211": {
+      "ref": "Proverbios 27:4",
+      "new": "Cruel es la ira, e impetuoso el furor; mas ¿quién parará delante de la envidia?",
+      "word_changes": [
+        {
+          "from": "é",
+          "to": "e",
+          "rule": "modernize_archaic_standalone",
+          "day": 211
+        }
+      ],
+      "batch": 8
+    },
+    "212": {
+      "ref": "Efesios 6:4",
+      "new": "Y vosotros, padres, no provoquéis a ira a vuestros hijos; sino criadlos en disciplina y amonestación del Señor.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 212
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 212
+        }
+      ],
+      "batch": 8
+    },
+    "214": {
+      "ref": "Génesis 13:8",
+      "new": "Entonces Abram dijo a Lot: No haya ahora altercado entre mí y ti, entre mis pastores y los tuyos, porque somos hermanos.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 214
+        }
+      ],
+      "batch": 8
+    },
+    "215": {
+      "ref": "Éxodo 12:14",
+      "new": "Y este día os ha de ser en memoria, y habéis de celebrarlo como solemne a Jehová durante vuestras generaciones: por estatuto perpetuo lo celebraréis.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 215
+        }
+      ],
+      "batch": 8
+    },
+    "216": {
+      "ref": "Éxodo 23:2",
+      "new": "No seguirás a los muchos para mal hacer; ni responderás en litigio inclinándote a los más para hacer agravios;",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 216
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 216
+        }
+      ],
+      "batch": 8
+    },
+    "222": {
+      "ref": "1 Corintios 11:1",
+      "new": "Sed imitadores de mí, así como yo de Cristo.",
+      "word_changes": [
+        {
+          "from": "SED",
+          "to": "Sed",
+          "rule": "normalize_all_caps",
+          "day": 222
+        }
+      ],
+      "batch": 8
+    },
+    "228": {
+      "ref": "Éxodo 17:14",
+      "new": "Y Jehová dijo a Moisés: Escribe esto para memoria en un libro, y di a Josué que del todo tengo de raer la memoria de Amalec de debajo del cielo.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 228
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 228
+        }
+      ],
+      "batch": 8
+    },
+    "229": {
+      "ref": "Filipenses 3:13-14",
+      "new": "Hermanos, yo mismo no hago cuenta de haberlo ya alcanzado; pero una cosa hago: olvidando ciertamente lo que queda atrás, y extendiéndome a lo que está delante, prosigo al blanco, al premio de la soberana vocación de Dios en Cristo Jesús.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 229
+        }
+      ],
+      "batch": 8
+    },
+    "232": {
+      "ref": "Hebreos 10:24",
+      "new": "Y considerémonos los unos a los otros para provocarnos al amor y a las buenas obras;",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 232
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 232
+        }
+      ],
+      "batch": 8
+    },
+    "233": {
+      "ref": "Santiago 1:22",
+      "new": "Mas sed hacedores de la palabra, y no tan solamente oidores, engañándoos a vosotros mismos.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 233
+        }
+      ],
+      "batch": 8
+    },
+    "234": {
+      "ref": "Isaías 43:19",
+      "new": "He aquí que yo hago cosa nueva: presto saldrá a luz: ¿no la sabréis? Otra vez pondré camino en el desierto, y ríos en la soledad.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 234
+        }
+      ],
+      "batch": 8
+    },
+    "235": {
+      "ref": "Romanos 14:1",
+      "new": "Recibid al flaco en la fe, pero no para contiendas de disputas.",
+      "word_changes": [
+        {
+          "from": "RECIBID",
+          "to": "Recibid",
+          "rule": "normalize_all_caps",
+          "day": 235
+        }
+      ],
+      "batch": 8
+    },
+    "236": {
+      "ref": "Gálatas 6:9",
+      "new": "No nos cansemos, pues, de hacer bien; que a su tiempo segaremos, si no hubiéremos desmayado.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 236
+        }
+      ],
+      "batch": 8
+    },
+    "237": {
+      "ref": "Gálatas 6:10",
+      "new": "Así que, entre tanto que tenemos tiempo, hagamos bien a todos, y mayormente a los domésticos de la fe.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 237
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 237
+        }
+      ],
+      "batch": 8
+    },
+    "244": {
+      "ref": "Éxodo 20:12",
+      "new": "Honra a tu padre y a tu madre, porque tus días se alarguen en la tierra que Jehová tu Dios te da.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 244
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 244
+        }
+      ],
+      "batch": 9
+    },
+    "245": {
+      "ref": "Eclesiastés 4:9-10",
+      "new": "Mejores son dos que uno; porque tienen mejor paga de su trabajo. porque si cayeren, el uno levantará a su compañero: mas ¡ay del solo! que cuando cayere, no habrá segundo que lo levante.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 245
+        }
+      ],
+      "batch": 9
+    },
+    "246": {
+      "ref": "Filipenses 2:3",
+      "new": "Nada hagáis por contienda o por vanagloria; antes bien en humildad, estimándoos inferiores los unos a los otros:",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 246
+        },
+        {
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
+          "day": 246
+        }
+      ],
+      "batch": 9
+    },
+    "247": {
+      "ref": "Mateo 6:14",
+      "new": "Porque si perdonareis a los hombres sus ofensas, os perdonará también a vosotros vuestro Padre celestial.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 247
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 247
+        }
+      ],
+      "batch": 9
+    },
+    "251": {
+      "ref": "Mateo 22:39",
+      "new": "Y el segundo es semejante a éste: Amarás a tu prójimo como a ti mismo.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 251
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 251
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 251
+        }
+      ],
+      "batch": 9
+    },
+    "252": {
+      "ref": "Santiago 4:6",
+      "new": "Mas él da mayor gracia. Por esto dice: Dios resiste a los soberbios, y da gracia a los humildes.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 252
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 252
+        }
+      ],
+      "batch": 9
+    },
+    "256": {
+      "ref": "Gálatas 5:13",
+      "new": "Porque vosotros, hermanos, a libertad habéis sido llamados; solamente que no uséis la libertad como ocasión a la carne, sino servíos por amor los unos a los otros.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 256
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 256
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 256
+        }
+      ],
+      "batch": 9
+    },
+    "257": {
+      "ref": "Romanos 12:9",
+      "new": "El amor sea sin fingimiento: aborreciendo lo malo, llegándoos a lo bueno;",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 257
+        }
+      ],
+      "batch": 9
+    },
+    "260": {
+      "ref": "Tito 3:2",
+      "new": "Que a nadie infamen, que no sean pendencieros, sino modestos, mostrando toda mansedumbre para con todos los hombres.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 260
+        }
+      ],
+      "batch": 9
+    },
+    "261": {
+      "ref": "Efesios 4:32",
+      "new": "Antes sed los unos con los otros benignos, misericordiosos, perdonándoos los unos a los otros, como también Dios os perdonó en Cristo.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 261
+        }
+      ],
+      "batch": 9
+    },
+    "262": {
+      "ref": "Proverbios 27:19",
+      "new": "Como un agua se parece a otra, así el corazón del hombre al otro.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 262
+        }
+      ],
+      "batch": 9
+    },
+    "265": {
+      "ref": "Proverbios 23:7",
+      "new": "Porque cuál es su pensamiento en su alma, tal es él. Come y bebe, te dirá; mas su corazón no está contigo.",
+      "word_changes": [
+        {
+          "from": "cual",
+          "to": "cuál",
+          "rule": "context:cual",
+          "day": 265
+        }
+      ],
+      "batch": 9
+    },
+    "270": {
+      "ref": "Proverbios 27:10",
+      "new": "No dejes a tu amigo, ni al amigo de tu padre; ni entres en casa de tu hermano el día de tu aflicción: mejor es el vecino cerca que el hermano lejano.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 270
+        }
+      ],
+      "batch": 10
+    },
+    "271": {
+      "ref": "Gálatas 5:26",
+      "new": "No seamos codiciosos de vana gloria, irritando los unos a los otros, envidiándose los unos a los otros.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 271
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 271
+        }
+      ],
+      "batch": 10
+    },
+    "274": {
+      "ref": "Romanos 14:13",
+      "new": "Así que, no juzguemos más los unos de los otros: antes bien juzgad de no poner tropiezo o escándalo al hermano.",
+      "word_changes": [
+        {
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
+          "day": 274
+        }
+      ],
+      "batch": 10
+    },
+    "275": {
+      "ref": "Romanos 15:1",
+      "new": "Así que, los que somos más firmes debemos sobrellevar las flaquezas de los flacos, y no agradarnos a nosotros mismos.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 275
+        },
+        {
+          "from": "ASÍ",
+          "to": "Así",
+          "rule": "normalize_all_caps",
+          "day": 275
+        }
+      ],
+      "batch": 10
+    },
+    "278": {
+      "ref": "Proverbios 15:23",
+      "new": "Alégrase el hombre con la respuesta de su boca: y la palabra a su tiempo, ¡cuán buena es!",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 278
+        }
+      ],
+      "batch": 10
+    },
+    "279": {
+      "ref": "Hebreos 13:1",
+      "new": "Permanezca el amor fraternal.",
+      "word_changes": [
+        {
+          "from": "PERMANEZCA",
+          "to": "Permanezca",
+          "rule": "normalize_all_caps",
+          "day": 279
+        }
+      ],
+      "batch": 10
+    },
+    "284": {
+      "ref": "1 Pedro 4:9",
+      "new": "Hospedaos los unos a los otros sin murmuraciones.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 284
+        }
+      ],
+      "batch": 10
+    },
+    "290": {
+      "ref": "1 Samuel 18:1",
+      "new": "Y Así que él hubo acabado de hablar con Saúl, el alma de Jonathán fue ligada con la de David, y amólo Jonathán como a su alma.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 290
+        },
+        {
+          "from": "ASÍ",
+          "to": "Así",
+          "rule": "normalize_all_caps",
+          "day": 290
+        },
+        {
+          "from": "fué",
+          "to": "fue",
+          "rule": "modernize_archaic_standalone",
+          "day": 290
+        }
+      ],
+      "batch": 10
+    },
+    "292": {
+      "ref": "2 Corintios 9:7",
+      "new": "Cada uno dé como propuso en su corazón: no con tristeza, o por necesidad; porque Dios ama el dador alegre.",
+      "word_changes": [
+        {
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
+          "day": 292
+        }
+      ],
+      "batch": 10
+    },
+    "295": {
+      "ref": "Proverbios 12:26",
+      "new": "El justo hace ventaja a su prójimo: mas el camino de los impíos les hace errar.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 295
+        }
+      ],
+      "batch": 10
+    },
+    "297": {
+      "ref": "Marcos 1:35",
+      "new": "Y levantándose muy de mañana, aun muy de noche, salió y se fue a un lugar desierto, y allí oraba.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 297
+        },
+        {
+          "from": "fué",
+          "to": "fue",
+          "rule": "modernize_archaic_standalone",
+          "day": 297
+        }
+      ],
+      "batch": 10
+    },
+    "301": {
+      "ref": "Malaquías 4:2",
+      "new": "Mas a vosotros los que teméis mi nombre, nacerá el Sol de justicia, y en sus alas traerá salud: y saldréis, y saltaréis como becerros de la manada.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 301
+        }
+      ],
+      "batch": 11
+    },
+    "303": {
+      "ref": "Lucas 5:16",
+      "new": "Mas él se apartaba a los desiertos, y oraba.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 303
+        }
+      ],
+      "batch": 11
+    },
+    "309": {
+      "ref": "Proverbios 3:8",
+      "new": "Porque será medicina a tu ombligo, y tuétano a tus huesos.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 309
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 309
+        }
+      ],
+      "batch": 11
+    },
+    "311": {
+      "ref": "Proverbios 20:1",
+      "new": "El vino es escarnecedor, la cerveza alborotadora; y cualquiera que por ello errare, no será sabio.",
+      "word_changes": [
+        {
+          "from": "EL",
+          "to": "El",
+          "rule": "normalize_all_caps",
+          "day": 311
+        }
+      ],
+      "batch": 11
+    },
+    "313": {
+      "ref": "Daniel 1:12",
+      "new": "Prueba, te ruego, tus siervos diez días, y dennos legumbres a comer, y agua a beber.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 313
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 313
+        }
+      ],
+      "batch": 11
+    },
+    "315": {
+      "ref": "Salmos 116:7",
+      "new": "Vuelve, oh alma mía, a tu reposo; porque Jehová te ha hecho bien.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 315
+        }
+      ],
+      "batch": 11
+    },
+    "317": {
+      "ref": "Proverbios 23:12",
+      "new": "Aplica tu corazón a la enseñanza, y tus oídos a las palabras de sabiduría.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 317
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 317
+        }
+      ],
+      "batch": 11
+    },
+    "319": {
+      "ref": "Salmos 121:5",
+      "new": "Jehová es tu guardador: Jehová es tu sombra a tu mano derecha.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 319
+        }
+      ],
+      "batch": 11
+    },
+    "321": {
+      "ref": "Proverbios 4:20-22",
+      "new": "Hijo mío, está atento a mis palabras; inclina tu oído a mis razones. no se aparten de tus ojos; guárdalas en medio de tu corazón. porque son vida a los que las hallan, y medicina a toda su carne.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 321
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 321
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 321
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 321
+        }
+      ],
+      "batch": 11
+    },
+    "323": {
+      "ref": "Mateo 6:25",
+      "new": "Por tanto os digo: No os congojéis por vuestra vida, qué habéis de comer, o qué habéis de beber; ni por vuestro cuerpo, qué habéis de vestir: ¿no es la vida más que el alimento, y el cuerpo que el vestido?",
+      "word_changes": [
+        {
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
+          "day": 323
+        }
+      ],
+      "batch": 11
+    },
+    "324": {
+      "ref": "1 Corintios 9:25",
+      "new": "Y todo aquel que lucha, de todo se abstiene: y ellos, a la verdad, para recibir una corona corruptible; mas nosotros, incorruptible.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 324
+        }
+      ],
+      "batch": 11
+    },
+    "327": {
+      "ref": "Isaías 40:31",
+      "new": "Mas los que esperan a Jehová tendrán nuevas fuerzas; levantarán las alas como águilas; correrán, y no se cansarán; caminarán, y no se fatigarán.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 327
+        }
+      ],
+      "batch": 11
+    },
+    "330": {
+      "ref": "Eclesiastés 5:12",
+      "new": "Dulce es el sueño del trabajador, ora coma mucho o poco; mas al rico no le deja dormir la hartura.",
+      "word_changes": [
+        {
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
+          "day": 330
+        }
+      ],
+      "batch": 12
+    },
+    "331": {
+      "ref": "Proverbios 23:1",
+      "new": "Cuando te sentares a comer con algún señor, considera bien lo que estuviere delante de ti;",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 331
+        },
+        {
+          "from": "CUANDO",
+          "to": "Cuando",
+          "rule": "normalize_all_caps",
+          "day": 331
+        }
+      ],
+      "batch": 12
+    },
+    "332": {
+      "ref": "Eclesiastés 7:18",
+      "new": "Bueno es que tomes esto, y también de estotro no apartes tu mano; porque el que a Dios teme, saldrá con todo.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 332
+        }
+      ],
+      "batch": 12
+    },
+    "335": {
+      "ref": "Deuteronomio 8:10",
+      "new": "Y comerás y te hartarás, y bendecirás a Jehová tu Dios por la buena tierra que te habrá dado.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 335
+        }
+      ],
+      "batch": 12
+    },
+    "337": {
+      "ref": "Isaías 55:1",
+      "new": "A Todos los sedientos: Venid a las aguas; y los que no tienen dinero, venid, comprad, y comed. Venid, comprad, sin dinero y sin precio, vino y leche.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 337
+        },
+        {
+          "from": "TODOS",
+          "to": "Todos",
+          "rule": "normalize_all_caps",
+          "day": 337
+        }
+      ],
+      "batch": 12
+    },
+    "340": {
+      "ref": "Juan 4:13",
+      "new": "Respondió Jesús y díjole: Cualquiera que bebiere de esta agua, volverá a tener sed;",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 340
+        }
+      ],
+      "batch": 12
+    },
+    "343": {
+      "ref": "Job 6:6",
+      "new": "¿Comeráse lo desabrido sin sal? ¿o habrá gusto en la clara del huevo?",
+      "word_changes": [
+        {
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
+          "day": 343
+        }
+      ],
+      "batch": 12
+    },
+    "345": {
+      "ref": "1 Corintios 6:13",
+      "new": "Las viandas para el vientre, y el vientre para las viandas; empero y a él y a ellas deshará Dios. Mas el cuerpo no es para la fornicación, sino para el Señor; y el Señor para el cuerpo:",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 345
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 345
+        }
+      ],
+      "batch": 12
+    },
+    "346": {
+      "ref": "Proverbios 23:2",
+      "new": "Y pon cuchillo a tu garganta, si tienes gran apetito.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 346
+        }
+      ],
+      "batch": 12
+    },
+    "348": {
+      "ref": "Nehemías 9:15",
+      "new": "Y dísteles pan del cielo en su hambre, y en su sed les sacaste aguas de la piedra; y dijísteles que entrasen a poseer la tierra, por la cual alzaste tu mano que se la habías de dar.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 348
+        }
+      ],
+      "batch": 12
+    },
+    "349": {
+      "ref": "Proverbios 24:13",
+      "new": "Come, hijo mío, de la miel, porque es buena, y del panal dulce a tu paladar:",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 349
+        }
+      ],
+      "batch": 12
+    },
+    "352": {
+      "ref": "Eclesiastés 9:7",
+      "new": "Anda, y come tu pan con gozo, y bebe tu vino con alegre corazón: porque tus obras ya son agradables a Dios.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 352
+        }
+      ],
+      "batch": 12
+    },
+    "353": {
+      "ref": "Proverbios 28:7",
+      "new": "El que guarda la ley es hijo prudente: mas el que es compañero de glotones, avergüenza a su padre.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 353
+        }
+      ],
+      "batch": 12
+    },
+    "354": {
+      "ref": "Hebreos 13:9",
+      "new": "No seáis llevados de acá para allá por doctrinas diversas y extrañas; porque buena cosa es afirmar el corazón en la gracia, no en viandas, que nunca aprovecharon a los que anduvieron en ellas.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 354
+        }
+      ],
+      "batch": 12
+    }
+  }
+}
