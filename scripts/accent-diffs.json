@@ -1,7 +1,7 @@
 {
   "note": "Human review: every restore_accents change is listed. Never silent.",
   "days_updated": 38,
-  "word_change_count": 177,
+  "word_change_count": 194,
   "by_day": {
     "5": {
       "ref": "Proverbios 16:32",
@@ -2077,6 +2077,206 @@
         }
       ],
       "batch": 11
+    },
+    "330": {
+      "ref": "Eclesiastés 5:12",
+      "new": "Dulce es el sueño del trabajador, ora coma mucho o poco; mas al rico no le deja dormir la hartura.",
+      "word_changes": [
+        {
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
+          "day": 330
+        }
+      ],
+      "batch": 12
+    },
+    "331": {
+      "ref": "Proverbios 23:1",
+      "new": "Cuando te sentares a comer con algún señor, considera bien lo que estuviere delante de ti;",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 331
+        },
+        {
+          "from": "CUANDO",
+          "to": "Cuando",
+          "rule": "normalize_all_caps",
+          "day": 331
+        }
+      ],
+      "batch": 12
+    },
+    "332": {
+      "ref": "Eclesiastés 7:18",
+      "new": "Bueno es que tomes esto, y también de estotro no apartes tu mano; porque el que a Dios teme, saldrá con todo.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 332
+        }
+      ],
+      "batch": 12
+    },
+    "335": {
+      "ref": "Deuteronomio 8:10",
+      "new": "Y comerás y te hartarás, y bendecirás a Jehová tu Dios por la buena tierra que te habrá dado.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 335
+        }
+      ],
+      "batch": 12
+    },
+    "337": {
+      "ref": "Isaías 55:1",
+      "new": "A Todos los sedientos: Venid a las aguas; y los que no tienen dinero, venid, comprad, y comed. Venid, comprad, sin dinero y sin precio, vino y leche.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 337
+        },
+        {
+          "from": "TODOS",
+          "to": "Todos",
+          "rule": "normalize_all_caps",
+          "day": 337
+        }
+      ],
+      "batch": 12
+    },
+    "340": {
+      "ref": "Juan 4:13",
+      "new": "Respondió Jesús y díjole: Cualquiera que bebiere de esta agua, volverá a tener sed;",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 340
+        }
+      ],
+      "batch": 12
+    },
+    "343": {
+      "ref": "Job 6:6",
+      "new": "¿Comeráse lo desabrido sin sal? ¿o habrá gusto en la clara del huevo?",
+      "word_changes": [
+        {
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
+          "day": 343
+        }
+      ],
+      "batch": 12
+    },
+    "345": {
+      "ref": "1 Corintios 6:13",
+      "new": "Las viandas para el vientre, y el vientre para las viandas; empero y a él y a ellas deshará Dios. Mas el cuerpo no es para la fornicación, sino para el Señor; y el Señor para el cuerpo:",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 345
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 345
+        }
+      ],
+      "batch": 12
+    },
+    "346": {
+      "ref": "Proverbios 23:2",
+      "new": "Y pon cuchillo a tu garganta, si tienes gran apetito.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 346
+        }
+      ],
+      "batch": 12
+    },
+    "348": {
+      "ref": "Nehemías 9:15",
+      "new": "Y dísteles pan del cielo en su hambre, y en su sed les sacaste aguas de la piedra; y dijísteles que entrasen a poseer la tierra, por la cual alzaste tu mano que se la habías de dar.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 348
+        }
+      ],
+      "batch": 12
+    },
+    "349": {
+      "ref": "Proverbios 24:13",
+      "new": "Come, hijo mío, de la miel, porque es buena, y del panal dulce a tu paladar:",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 349
+        }
+      ],
+      "batch": 12
+    },
+    "352": {
+      "ref": "Eclesiastés 9:7",
+      "new": "Anda, y come tu pan con gozo, y bebe tu vino con alegre corazón: porque tus obras ya son agradables a Dios.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 352
+        }
+      ],
+      "batch": 12
+    },
+    "353": {
+      "ref": "Proverbios 28:7",
+      "new": "El que guarda la ley es hijo prudente: mas el que es compañero de glotones, avergüenza a su padre.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 353
+        }
+      ],
+      "batch": 12
+    },
+    "354": {
+      "ref": "Hebreos 13:9",
+      "new": "No seáis llevados de acá para allá por doctrinas diversas y extrañas; porque buena cosa es afirmar el corazón en la gracia, no en viandas, que nunca aprovecharon a los que anduvieron en ellas.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 354
+        }
+      ],
+      "batch": 12
     }
   }
 }
