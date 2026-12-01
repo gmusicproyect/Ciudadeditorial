@@ -145,19 +145,45 @@ def validate_day(d: dict, title_plain: str | None = None) -> list[str]:
     return errs
 
 
+MAX_REF_USES = 2
+
+
 def validate_corpus(days: list[dict]) -> dict:
     bad = []
     refs = Counter()
+    ref_days: dict[str, list[int]] = {}
     minutes = 0
     for d in days:
         if d.get("pendiente"):
             continue
-        refs[d.get("versiculo_ref")] += 1
+        ref = d.get("versiculo_ref")
+        refs[ref] += 1
+        ref_days.setdefault(ref, []).append(d.get("dia"))
         if re.search(r"(?i)10 minutos", d.get("accion_hoy", "")):
             minutes += 1
         errs = validate_day(d)
         if errs:
             bad.append({"dia": d.get("dia"), "errs": errs})
+
+    # Global hard rule: no reference may appear more than MAX_REF_USES times
+    # across the whole book-days corpus (not only within a batch).
+    refs_over = []
+    for ref, count in sorted(refs.items(), key=lambda x: (-x[1], x[0] or "")):
+        if count > MAX_REF_USES:
+            refs_over.append(
+                {
+                    "ref": ref,
+                    "count": count,
+                    "days": sorted(ref_days.get(ref, [])),
+                }
+            )
+            for dia in ref_days.get(ref, []):
+                bad.append(
+                    {
+                        "dia": dia,
+                        "errs": [f"ref_used_gt{MAX_REF_USES}:{ref}({count}x)"],
+                    }
+                )
 
     # pairwise similarity > 0.6 for disparador/error/accion
     sim_errs = []
@@ -181,18 +207,30 @@ def validate_corpus(days: list[dict]) -> dict:
                 break
 
     n = len(ready) or 1
+    # Deduplicate day error rows (same dia may get day errs + ref errs)
+    seen = set()
+    uniq_bad = []
+    for row in bad:
+        key = (row.get("dia"), tuple(row.get("errs", [])))
+        if key in seen:
+            continue
+        seen.add(key)
+        uniq_bad.append(row)
+
     return {
         "days": len(ready),
-        "validated_ok": len(ready) - len(bad),
-        "errorCount": len(bad),
-        "errors": bad[:60],
-        "refs_repeated_gt2": [r for r, c in refs.items() if c > 2],
+        "validated_ok": len(ready) - len({r.get("dia") for r in uniq_bad}),
+        "errorCount": len(uniq_bad),
+        "errors": uniq_bad[:80],
+        "refs_repeated_gt2": [r["ref"] for r in refs_over],
+        "refs_over_limit": refs_over,
         "maxRefUses": max(refs.values()) if refs else 0,
         "uniqueRefs": len(refs),
         "acciones10min": minutes,
         "ratio10min": round(minutes / n, 3),
         "similarityFlags": sim_errs[:40],
         "similarityFlagCount": len(sim_errs),
+        "failed": bool(uniq_bad) or bool(refs_over),
     }
 
 
@@ -202,7 +240,11 @@ def main():
     args = ap.parse_args()
     data = json.loads(args.path.read_text(encoding="utf-8"))
     days = data.get("days", data if isinstance(data, list) else [])
-    print(json.dumps(validate_corpus(days), ensure_ascii=False, indent=2))
+    report = validate_corpus(days)
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    # Hard fail: any day errors OR any reference used more than twice globally
+    if report.get("failed") or report.get("refs_repeated_gt2"):
+        sys.exit(1)
 
 
 if __name__ == "__main__":
