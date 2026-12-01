@@ -8,8 +8,15 @@ import unicodedata
 from functools import lru_cache
 from pathlib import Path
 
-INDEX_PATH = Path("/cursor/stores/self/internal/rv1909/verse-index.json")
+ROOT = Path(__file__).resolve().parents[1]
+INDEX_PATH = Path(__file__).resolve().parent / "rv1909-index.json"
+# Legacy fallback only if someone still has the store copy locally.
+_LEGACY_INDEX = Path("/cursor/stores/self/internal/rv1909/verse-index.json")
+WHITELIST_PATH = Path(__file__).resolve().parent / "rv1909-whitelist.json"
+HUNSPELL_DIR = ROOT / "data" / "hunspell"
+ACCENT_DIFFS_PATH = Path(__file__).resolve().parent / "accent-diffs.json"
 
+# Explicit fold(word) → accented display form. No heuristic "-ra → -rá".
 EXPLICIT_ACCENTS = {
     "disipara": "disipará",
     "caeran": "caerán",
@@ -28,7 +35,7 @@ EXPLICIT_ACCENTS = {
     "haras": "harás",
     "dara": "dará",
     "daran": "darán",
-    "ira": "irá",
+    # NOT "ira" → "irá": ira (wrath) must stay; future "irá" comes from raw or context.
     "iran": "irán",
     "tendra": "tendrá",
     "podra": "podrá",
@@ -75,22 +82,12 @@ EXPLICIT_ACCENTS = {
     "pais": "país",
     "interes": "interés",
     "numero": "número",
+    "aspera": "áspera",
+    "aira": "aíra",
+    "edificaras": "edificarás",
+    "apartara": "apartará",
+    "convenia": "convenía",
 }
-
-SKIP_ARA = {"para", "cara", "rara", "vara", "sara", "ahora", "camara"}
-SKIP_ERA = {
-    "era",
-    "fuera",
-    "quiera",
-    "primera",
-    "manera",
-    "tierra",
-    "guerra",
-    "espera",
-    "entera",
-    "vera",
-}
-SKIP_IRA = {"mira", "gira", "tira", "pira"}
 
 BOOK_ALIASES = {
     "génesis": 1,
@@ -140,12 +137,17 @@ def fold(s: str) -> str:
 
 @lru_cache(maxsize=1)
 def load_index():
-    data = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
+    path = INDEX_PATH if INDEX_PATH.exists() else _LEGACY_INDEX
+    if not path.exists():
+        raise FileNotFoundError(
+            f"RV1909 index not found at {INDEX_PATH} (repo) or {_LEGACY_INDEX}"
+        )
+    data = json.loads(path.read_text(encoding="utf-8"))
     books = {int(k): v for k, v in data["books"].items()}
     return books, data["verses"]
 
 
-def _capfix(original: str, fixed: str) -> str:
+def _capform(original: str, fixed: str) -> str:
     if original.isupper():
         return fixed.upper()
     if original[:1].isupper():
@@ -153,48 +155,117 @@ def _capfix(original: str, fixed: str) -> str:
     return fixed
 
 
-def restore_accents(text: str) -> str:
+_LAST_ACCENT_DIFFS: list[dict] = []
+
+
+def restore_accents(
+    text: str,
+    *,
+    diffs: list[dict] | None = None,
+    day: int | None = None,
+) -> str:
     """Restore modern accents on RV1909 display text.
 
-    Must keep fold(restore_accents(t)) == fold(t). Never changes stems.
+    - Never applies heuristic ``-ra → -rá`` (false tildes).
+    - Only explicit dictionary maps + safe ``-ción/-sión`` and a few contexts.
+    - Modernizes preposition ``á`` → ``a`` without stripping other accents.
+    - Always records word changes (never silent): into ``diffs`` if given,
+      otherwise into module ``_LAST_ACCENT_DIFFS`` and a stderr notice.
     """
-    t = text.replace("á", "a").replace("Á", "A").replace("ó", "o").replace("Ó", "O")
+    import sys
+
+    global _LAST_ACCENT_DIFFS
+    owned = diffs is None
+    if owned:
+        diffs = []
+
+    def record(src: str, dst: str, rule: str) -> None:
+        if src == dst:
+            return
+        entry = {"from": src, "to": dst, "rule": rule}
+        if day is not None:
+            entry["day"] = day
+        diffs.append(entry)
+
+    # reset module log when caller did not pass a list
+    if owned:
+        _LAST_ACCENT_DIFFS = []
+
+    # Preposition á (RV1909) → modern a. Do NOT strip other á/ó.
+    def prep_repl(m: re.Match) -> str:
+        record(m.group(0), "a", "preposition_á")
+        return "a"
+
+    t = re.sub(r"(?i)\bá\b", prep_repl, text)
 
     def word_repl(m: re.Match) -> str:
         w = m.group(0)
         low = fold(w)
         if low in EXPLICIT_ACCENTS:
-            return _capfix(w, EXPLICIT_ACCENTS[low])
-        if low.endswith("cion"):
-            return _capfix(w, w[:-4] + "ción")
-        if low.endswith("sion"):
-            return _capfix(w, w[:-4] + "sión")
-        if low.endswith("aran") and low not in SKIP_ARA:
-            return _capfix(w, w[:-4] + "arán")
-        if low.endswith("ara") and low not in SKIP_ARA:
-            return _capfix(w, w[:-1] + "á")
-        if low.endswith("eran") and low not in SKIP_ERA:
-            return _capfix(w, w[:-4] + "erán")
-        if low.endswith("era") and low not in SKIP_ERA and len(low) > 4:
-            return _capfix(w, w[:-1] + "á")
-        if low.endswith("iran") and low not in SKIP_IRA:
-            return _capfix(w, w[:-4] + "irán")
-        if low.endswith("ira") and low not in SKIP_IRA and low != "ira":
-            return _capfix(w, w[:-1] + "á")
+            fixed = _capform(w, EXPLICIT_ACCENTS[low])
+            if fold(fixed) != low:
+                return w  # safety: never change stem
+            if fixed != w:
+                record(w, fixed, f"explicit:{low}")
+            return fixed
+        # -ción / -sión only when bare (no tilde yet)
+        if low.endswith("cion") and "ó" not in w.lower() and "á" not in w.lower():
+            fixed = _capform(w, w[:-4] + "ción")
+            record(w, fixed, "cion")
+            return fixed
+        if low.endswith("sion") and "ó" not in w.lower() and "á" not in w.lower():
+            fixed = _capform(w, w[:-4] + "sión")
+            record(w, fixed, "sion")
+            return fixed
         return w
 
     t = re.sub(r"[A-Za-zÁÉÍÓÚÜáéíóúüñÑ]+", word_repl, t)
-    t = re.sub(
+
+    def ctx_sub(pattern: str, repl: str, rule: str) -> None:
+        nonlocal t
+
+        def r(m: re.Match) -> str:
+            record(m.group(0), repl if "\\" not in repl else m.expand(repl), rule)
+            return repl if "\\" not in repl else m.expand(repl)
+
+        t = re.sub(pattern, r, t)
+
+    # Contextual fixes (word already fold-equal)
+    before = t
+    t2 = re.sub(
         r"(?i)\besta\b(?=\s+(en|con|de|a|sobre|delante|confiado|escrito)\b)",
         "está",
         t,
     )
-    t = re.sub(r"(?i)\bestas\b", "estás", t)
-    t = re.sub(r"(?i)\bcual\b(?=\s+(sea|es|fue|sera|será)\b)", "cuál", t)
-    t = re.sub(r"(?i)\bmas que\b", "más que", t)
-    t = re.sub(r"(?i)\bde mas\b", "de más", t)
-    t = re.sub(r"(?i)\bpor lo demas\b", "por lo demás", t)
-    t = re.sub(r"(?i)\blo demas\b", "lo demás", t)
+    if t2 != t:
+        record("esta", "está", "context:esta")
+        t = t2
+    t2 = re.sub(r"(?i)\bestas\b", "estás", t)
+    if t2 != t:
+        record("estas", "estás", "context:estas")
+        t = t2
+    t2 = re.sub(r"(?i)\bcual\b(?=\s+(sea|es|fue|sera|será)\b)", "cuál", t)
+    if t2 != t:
+        record("cual", "cuál", "context:cual")
+        t = t2
+    for pat, rep, rule in [
+        (r"(?i)\bmas que\b", "más que", "context:mas_que"),
+        (r"(?i)\bde mas\b", "de más", "context:de_mas"),
+        (r"(?i)\bpor lo demas\b", "por lo demás", "context:por_lo_demas"),
+        (r"(?i)\blo demas\b", "lo demás", "context:lo_demas"),
+    ]:
+        t2 = re.sub(pat, rep, t)
+        if t2 != t:
+            record(pat, rep, rule)
+            t = t2
+    _ = before  # keep for readability / future whole-text diff
+    if owned and diffs:
+        _LAST_ACCENT_DIFFS = list(diffs)
+        print(
+            f"[restore_accents] {len(diffs)} word change(s) — "
+            f"pass diffs=[] to capture for review: {diffs[:5]}{'…' if len(diffs) > 5 else ''}",
+            file=sys.stderr,
+        )
     return t
 
 
@@ -203,30 +274,22 @@ def modernize_display(text: str) -> str:
 
 
 def missing_tilde_errors(text: str) -> list[str]:
-    """Reject bare forms that must carry accents in versiculo_texto."""
+    """Reject bare forms that must carry accents in versiculo_texto.
+
+    Only explicit map + -ción/-sión + a few contexts. No ``-ra`` heuristic.
+    """
     errs: list[str] = []
     for m in re.finditer(r"(?i)\b([A-Za-záéíóúüñ]+)\b", text):
         w = m.group(1)
         low = fold(w)
         has_tilde = bool(re.search(r"[áéíóúüÁÉÍÓÚÜ]", w))
-        if low in EXPLICIT_ACCENTS and fold(w) == low:
+        if low in EXPLICIT_ACCENTS:
             expected = EXPLICIT_ACCENTS[low]
-            if fold(expected) == low and fold(w) == fold(expected) and w.lower() != expected.lower() and not has_tilde:
+            if fold(expected) == low and w.lower() != expected.lower() and not has_tilde:
                 errs.append(f"missing_tilde:{w}")
         if not has_tilde:
             if low.endswith("cion") or low.endswith("sion"):
                 errs.append(f"missing_tilde_cion:{w}")
-            if low.endswith("aran") and low not in SKIP_ARA:
-                errs.append(f"missing_tilde_future:{w}")
-            elif low.endswith("ara") and low not in SKIP_ARA:
-                errs.append(f"missing_tilde_future:{w}")
-            elif low.endswith("eran") and low not in SKIP_ERA:
-                errs.append(f"missing_tilde_future:{w}")
-            elif low.endswith("iran") and low not in SKIP_IRA:
-                errs.append(f"missing_tilde_future:{w}")
-            elif low.endswith("ira") and low not in SKIP_IRA and low != "ira":
-                errs.append(f"missing_tilde_future:{w}")
-    # contextual bares
     if re.search(r"(?i)\besta\b(?=\s+(en|con|de|a|sobre|delante|confiado)\b)", text):
         errs.append("missing_tilde:esta")
     if re.search(r"(?i)\bcual\b(?=\s+(sea|es|fue)\b)", text):
@@ -243,6 +306,26 @@ def missing_tilde_errors(text: str) -> list[str]:
         errs.append("missing_tilde:respondio")
     if re.search(r"(?i)\bescondese\b", text):
         errs.append("missing_tilde:escondese")
+    # Reject known false tildes from the old -ra heuristic
+    for bad in (
+        "hubierá",
+        "afuerá",
+        "carrerá",
+        "considerá",
+        "tercerá",
+        "asperá",
+        "airá",
+        "irá",
+    ):
+        # "irá" as verb is valid; only flag "la irá" pattern via separate check
+        if bad == "irá":
+            continue
+        if re.search(rf"(?i)\b{bad}\b", text):
+            errs.append(f"false_tilde:{bad}")
+    if re.search(r"(?i)\bla\s+irá\b", text):
+        errs.append("false_tilde:irá(noun_ira)")
+    if re.search(r"(?i)\bse\s+airá\b", text):
+        errs.append("false_tilde:airá(should_be_aíra)")
     return sorted(set(errs))
 
 
@@ -262,12 +345,12 @@ def parse_ref(ref: str):
     return num, ch, a, b
 
 
-def verse_text(ref: str) -> str:
+def verse_text(ref: str, *, diffs: list[dict] | None = None, day: int | None = None) -> str:
     _, verses = load_index()
     num, ch, a, b = parse_ref(ref)
     parts = []
     for v in range(a, b + 1):
-        parts.append(restore_accents(verses[f"{num}:{ch}:{v}"]))
+        parts.append(restore_accents(verses[f"{num}:{ch}:{v}"], diffs=diffs, day=day))
     text = parts[0]
     for p in parts[1:]:
         if p and p[0].isupper():
@@ -319,3 +402,50 @@ def ref_label(book_num: int, ch: int, a: int, b: int | None = None) -> str:
     if b and b != a:
         return f"{name} {ch}:{a}-{b}"
     return f"{name} {ch}:{a}"
+
+
+# --- Spellcheck (hunspell via vendored spylls) ---------------------------------
+
+@lru_cache(maxsize=1)
+def load_whitelist() -> set[str]:
+    if not WHITELIST_PATH.exists():
+        return set()
+    data = json.loads(WHITELIST_PATH.read_text(encoding="utf-8"))
+    words = data.get("words", data if isinstance(data, list) else [])
+    return {fold(w) for w in words}
+
+
+@lru_cache(maxsize=1)
+def load_dictionary():
+    """Load Spanish hunspell dictionary from repo data/hunspell/."""
+    import sys
+
+    vendor = str(Path(__file__).resolve().parent / "_vendor")
+    if vendor not in sys.path:
+        sys.path.insert(0, vendor)
+    from spylls.hunspell import Dictionary
+
+    base = HUNSPELL_DIR / "es_ES"
+    if not (HUNSPELL_DIR / "es_ES.dic").exists():
+        raise FileNotFoundError(
+            f"Spanish hunspell dictionary missing under {HUNSPELL_DIR}. "
+            "Expected es_ES.dic and es_ES.aff in the repo."
+        )
+    return Dictionary.from_files(str(base))
+
+
+def spellcheck_verse_text(text: str) -> list[str]:
+    """Return unknown words in versiculo_texto (fail unless whitelisted)."""
+    dic = load_dictionary()
+    wl = load_whitelist()
+    bad: list[str] = []
+    for m in re.finditer(r"[A-Za-zÁÉÍÓÚÜáéíóúüñÑ]+", text):
+        w = m.group(0)
+        if len(w) == 1:
+            continue
+        if fold(w) in wl:
+            continue
+        if dic.lookup(w) or dic.lookup(w.lower()) or dic.lookup(w.capitalize()):
+            continue
+        bad.append(w)
+    return bad

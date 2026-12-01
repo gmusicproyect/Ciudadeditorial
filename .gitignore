@@ -23,7 +23,5 @@ dist-ssr
 *.sln
 *.sw?
 
-# generated bible index (kept in Project store)
-scripts/rv1909-index.json
-
 scripts/__pycache__/
+scripts/_vendor/**/__pycache__/

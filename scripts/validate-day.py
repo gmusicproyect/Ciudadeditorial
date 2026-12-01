@@ -11,7 +11,13 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from rv_text import fold, missing_tilde_errors, raw_verse_text, verse_text
+from rv_text import (
+    fold,
+    missing_tilde_errors,
+    raw_verse_text,
+    spellcheck_verse_text,
+    verse_text,
+)
 
 USTED_WORDS = re.compile(
     r"\b("
@@ -133,6 +139,9 @@ def validate_day(d: dict, title_plain: str | None = None) -> list[str]:
         if fold(d["versiculo_texto"]) != fold(raw):
             errs.append("verse_mismatch")
         errs.extend(missing_tilde_errors(d["versiculo_texto"]))
+        # Real dictionary spellcheck (hunspell es via vendored spylls)
+        for bad in spellcheck_verse_text(d["versiculo_texto"]):
+            errs.append(f"spell:{bad}")
     except Exception as exc:  # noqa: BLE001
         errs.append(f"verse_error:{exc}")
 
