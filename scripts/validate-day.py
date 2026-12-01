@@ -13,6 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from rv_text import (
     all_caps_word_errors,
+    archaic_standalone_errors,
     fold,
     missing_tilde_errors,
     raw_verse_text,
@@ -141,6 +142,7 @@ def validate_day(d: dict, title_plain: str | None = None) -> list[str]:
             errs.append("verse_mismatch")
         errs.extend(missing_tilde_errors(d["versiculo_texto"]))
         errs.extend(all_caps_word_errors(d["versiculo_texto"]))
+        errs.extend(archaic_standalone_errors(d["versiculo_texto"]))
         # Real dictionary spellcheck (hunspell es via vendored spylls)
         for bad_word in spellcheck_verse_text(d["versiculo_texto"]):
             errs.append(f"spell:{bad_word}")

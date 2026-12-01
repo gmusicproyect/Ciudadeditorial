@@ -391,6 +391,52 @@ def all_caps_word_errors(text: str) -> list[str]:
     return errs
 
 
+# Standalone archaic RV1909 forms → modern spelling (word boundaries only).
+ARCHAIC_STANDALONE = {
+    "fué": "fue",
+    "fuí": "fui",
+    "dió": "dio",
+    "vió": "vio",
+    "é": "e",
+    "ó": "o",
+    "á": "a",
+    "ú": "u",
+}
+ARCHAIC_STANDALONE_RE = re.compile(
+    r"\b(" + "|".join(re.escape(k) for k in sorted(ARCHAIC_STANDALONE, key=len, reverse=True)) + r")\b",
+    re.IGNORECASE,
+)
+
+
+def modernize_archaic_standalone(
+    text: str,
+    *,
+    diffs: list[dict] | None = None,
+    day: int | None = None,
+) -> str:
+    """Modernize standalone fué/fuí/dió/vió and lone é/ó/á/ú."""
+
+    def repl(m: re.Match) -> str:
+        src = m.group(0)
+        key = src.lower()
+        # Preserve lowercase map keys; handle Fué → Fue via _capform
+        dst_base = ARCHAIC_STANDALONE[key]
+        dst = _capform(src, dst_base)
+        if diffs is not None and dst != src:
+            entry = {"from": src, "to": dst, "rule": "modernize_archaic_standalone"}
+            if day is not None:
+                entry["day"] = day
+            diffs.append(entry)
+        return dst
+
+    return ARCHAIC_STANDALONE_RE.sub(repl, text)
+
+
+def archaic_standalone_errors(text: str) -> list[str]:
+    """Fail if banned standalone archaic forms remain in versiculo_texto."""
+    return [f"archaic_standalone:{m.group(0)}" for m in ARCHAIC_STANDALONE_RE.finditer(text)]
+
+
 def verse_text(ref: str, *, diffs: list[dict] | None = None, day: int | None = None) -> str:
     _, verses = load_index()
     num, ch, a, b = parse_ref(ref)
@@ -404,7 +450,8 @@ def verse_text(ref: str, *, diffs: list[dict] | None = None, day: int | None = N
         text += " " + p
     if text:
         text = text[0].upper() + text[1:]
-    return normalize_all_caps_words(text, diffs=diffs, day=day)
+    text = normalize_all_caps_words(text, diffs=diffs, day=day)
+    return modernize_archaic_standalone(text, diffs=diffs, day=day)
 
 
 def raw_verse_text(ref: str) -> str:

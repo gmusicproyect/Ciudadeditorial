@@ -1,7 +1,7 @@
 {
   "note": "Human review: every restore_accents change is listed. Never silent.",
   "days_updated": 38,
-  "word_change_count": 106,
+  "word_change_count": 104,
   "by_day": {
     "5": {
       "ref": "Proverbios 16:32",
@@ -181,33 +181,22 @@
     "35": {
       "ref": "Gálatas 1:10",
       "old": "Porque, ¿persuado yo ahora a hombres o a Dios? ¿o busco de agradar a hombres? Cierto, que si todavía agradará a los hombres, no sería siervo de Cristo.",
-      "new": "Porque, ¿persuado yo ahora a hombres ó a Dios? ¿ó busco de agradar a hombres? Cierto, que si todavía agradara a los hombres, no sería siervo de Cristo.",
+      "new": "Porque, ¿persuado yo ahora a hombres o a Dios? ¿o busco de agradar a hombres? Cierto, que si todavía agradara a los hombres, no sería siervo de Cristo.",
       "word_changes": [
         {
-          "from": "á",
-          "to": "a",
-          "rule": "preposition_á",
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
           "day": 35
         },
         {
-          "from": "á",
-          "to": "a",
-          "rule": "preposition_á",
-          "day": 35
-        },
-        {
-          "from": "á",
-          "to": "a",
-          "rule": "preposition_á",
-          "day": 35
-        },
-        {
-          "from": "á",
-          "to": "a",
-          "rule": "preposition_á",
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
           "day": 35
         }
-      ]
+      ],
+      "note": "modernize archaic standalone forms (fué/é/ó/…)"
     },
     "37": {
       "ref": "Colosenses 4:6",
@@ -530,58 +519,30 @@
     "88": {
       "ref": "Santiago 4:13-15",
       "old": "Ea ahora, los que decís: Hoy y mañana iremos a tal ciudad, y estaremos alla un año, y compraremos mercadería, y ganaremos: y no sabéis lo que será mañana. Porque ¿qué es vuestra vida? Ciertamente es un vapor que se aparece por un poco de tiempo, y luego se desvanece. en lugar de lo cual deberíais decir: Si el Señor quisiere, y si viviéremos, haremos esto o aquello.",
-      "new": "Ea ahora, los que decís: Hoy y mañana iremos a tal ciudad, y estaremos allá un año, y compraremos mercadería, y ganaremos: y no sabéis lo que será mañana. Porque ¿qué es vuestra vida? Ciertamente es un vapor que se aparece por un poco de tiempo, y luego se desvanece. en lugar de lo cual deberíais decir: Si el Señor quisiere, y si viviéremos, haremos esto ó aquello.",
+      "new": "Ea ahora, los que decís: Hoy y mañana iremos a tal ciudad, y estaremos allá un año, y compraremos mercadería, y ganaremos: y no sabéis lo que será mañana. Porque ¿qué es vuestra vida? Ciertamente es un vapor que se aparece por un poco de tiempo, y luego se desvanece. en lugar de lo cual deberíais decir: Si el Señor quisiere, y si viviéremos, haremos esto o aquello.",
       "word_changes": [
         {
-          "from": "á",
-          "to": "a",
-          "rule": "preposition_á",
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
           "day": 88
         }
-      ]
+      ],
+      "note": "modernize archaic standalone forms (fué/é/ó/…)"
     },
     "89": {
       "ref": "Josué 24:15",
       "old": "Y si mal os parece servir a Jehová, escogeos hoy a quién sirvais; si a los dioses a quienes sirvieron vuestros padres, cuando estuvieron de esotra parte del río, o a los dioses de los Amorrheos en cuya tierra habitais: que yo y mi casa serviremos a Jehová.",
-      "new": "Y si mal os parece servir a Jehová, escogeos hoy a quién sirváis; si a los dioses a quienes sirvieron vuestros padres, cuando estuvieron de esotra parte del río, ó a los dioses de los Amorrheos en cuya tierra habitáis: que yo y mi casa serviremos a Jehová.",
+      "new": "Y si mal os parece servir a Jehová, escogeos hoy a quién sirváis; si a los dioses a quienes sirvieron vuestros padres, cuando estuvieron de esotra parte del río, o a los dioses de los Amorrheos en cuya tierra habitáis: que yo y mi casa serviremos a Jehová.",
       "word_changes": [
         {
-          "from": "á",
-          "to": "a",
-          "rule": "preposition_á",
-          "day": 89
-        },
-        {
-          "from": "á",
-          "to": "a",
-          "rule": "preposition_á",
-          "day": 89
-        },
-        {
-          "from": "á",
-          "to": "a",
-          "rule": "preposition_á",
-          "day": 89
-        },
-        {
-          "from": "á",
-          "to": "a",
-          "rule": "preposition_á",
-          "day": 89
-        },
-        {
-          "from": "á",
-          "to": "a",
-          "rule": "preposition_á",
-          "day": 89
-        },
-        {
-          "from": "á",
-          "to": "a",
-          "rule": "preposition_á",
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
           "day": 89
         }
-      ]
+      ],
+      "note": "modernize archaic standalone forms (fué/é/ó/…)"
     },
     "90": {
       "ref": "Isaías 43:18-19",
@@ -753,28 +714,42 @@
     "347": {
       "ref": "1 Corintios 10:31",
       "old": "Si pues coméis, o bebéis, o hacéis otra cosa, hacedlo todo a gloria de Dios.",
-      "new": "Si pues coméis, ó bebéis, ó hacéis otra cosa, hacedlo todo a gloria de Dios.",
+      "new": "Si pues coméis, o bebéis, o hacéis otra cosa, hacedlo todo a gloria de Dios.",
       "word_changes": [
         {
-          "from": "á",
-          "to": "a",
-          "rule": "preposition_á",
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
+          "day": 347
+        },
+        {
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
           "day": 347
         }
-      ]
+      ],
+      "note": "modernize archaic standalone forms (fué/é/ó/…)"
     },
     "363": {
       "ref": "1 Corintios 10:31",
       "old": "Si pues coméis, o bebéis, o hacéis otra cosa, hacedlo todo a gloria de Dios.",
-      "new": "Si pues coméis, ó bebéis, ó hacéis otra cosa, hacedlo todo a gloria de Dios.",
+      "new": "Si pues coméis, o bebéis, o hacéis otra cosa, hacedlo todo a gloria de Dios.",
       "word_changes": [
         {
-          "from": "á",
-          "to": "a",
-          "rule": "preposition_á",
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
+          "day": 363
+        },
+        {
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
           "day": 363
         }
-      ]
+      ],
+      "note": "modernize archaic standalone forms (fué/é/ó/…)"
     },
     "365": {
       "ref": "Eclesiastés 9:10",
@@ -1289,6 +1264,38 @@
         }
       ],
       "batch": 5
+    },
+    "132": {
+      "ref": "Mateo 25:16",
+      "new": "Y el que había recibido cinco talentos se fue, y granjeó con ellos, e hizo otros cinco talentos.",
+      "word_changes": [
+        {
+          "from": "fué",
+          "to": "fue",
+          "rule": "modernize_archaic_standalone",
+          "day": 132
+        },
+        {
+          "from": "é",
+          "to": "e",
+          "rule": "modernize_archaic_standalone",
+          "day": 132
+        }
+      ],
+      "note": "modernize archaic standalone forms (fué/é/ó/…)"
+    },
+    "163": {
+      "ref": "Efesios 4:31",
+      "new": "Toda amargura, y enojo, e ira, y voces, y maledicencia sea quitada de vosotros, y toda malicia:",
+      "word_changes": [
+        {
+          "from": "é",
+          "to": "e",
+          "rule": "modernize_archaic_standalone",
+          "day": 163
+        }
+      ],
+      "note": "modernize archaic standalone forms (fué/é/ó/…)"
     }
   }
 }
