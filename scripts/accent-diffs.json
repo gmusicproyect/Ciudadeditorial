@@ -1,7 +1,7 @@
 {
   "note": "Human review: every restore_accents change is listed. Never silent.",
   "days_updated": 38,
-  "word_change_count": 60,
+  "word_change_count": 65,
   "by_day": {
     "5": {
       "ref": "Proverbios 16:32",
@@ -785,6 +785,71 @@
           "day": 365
         }
       ]
+    },
+    "160": {
+      "ref": "Santiago 5:16",
+      "new": "Confesaos vuestras faltas unos a otros, y rogad los unos por los otros, para que seáis sanos; la oración del justo, obrando eficazmente, puede mucho.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 160
+        }
+      ],
+      "batch": 6
+    },
+    "165": {
+      "ref": "Santiago 1:19",
+      "new": "Por esto, mis amados hermanos, todo hombre sea pronto para oír, tardío para hablar, tardío para airarse:",
+      "word_changes": [
+        {
+          "from": "oir",
+          "to": "oír",
+          "rule": "explicit:oir",
+          "day": 165
+        }
+      ],
+      "batch": 6
+    },
+    "175": {
+      "ref": "Colosenses 3:23",
+      "new": "Y todo lo que hagáis, hacedlo de ánimo, como al Señor, y no a los hombres;",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 175
+        }
+      ],
+      "batch": 6
+    },
+    "178": {
+      "ref": "Romanos 8:1",
+      "new": "AHORA pues, ninguna condenación hay para los que están en Cristo Jesús, los que no andan conforme a la carne, mas conforme al espíritu.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 178
+        }
+      ],
+      "batch": 6
+    },
+    "179": {
+      "ref": "Santiago 1:22",
+      "new": "Mas sed hacedores de la palabra, y no tan solamente oidores, engañándoos a vosotros mismos.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 179
+        }
+      ],
+      "batch": 6
     }
   }
 }
