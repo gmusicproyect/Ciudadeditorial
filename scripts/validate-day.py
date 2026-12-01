@@ -50,6 +50,192 @@ MISSING_COMMON = re.compile(
 )
 # "mas" when it should be "más" in comparative contexts checked separately
 
+# --- Voseo detection (Latin American TÚ only; fail hard) ---
+# Explicit 2nd-person voseo + present endings -ás/-és/-ís (whitelist excludes
+# non-verbs, futures, and valid tú forms). Acute vos imperatives (-á/-é/-í)
+# and bare enclitics without tilde (Alejate, Parate, …) also fail.
+VOSEO_EXPLICIT = re.compile(
+    r"(?i)\b(vos|pod[eé]s|quer[eé]s|ten[eé]s|sabés|sos)\b"
+)
+VOSEO_PRESENT = re.compile(
+    r"(?i)\b([A-Za-záéíóúüñÁÉÍÓÚÜÑ]+(?:ás|és|ís))\b"
+)
+VOSEO_ACUTE = re.compile(
+    r"(?i)\b([A-Za-záéíóúüñÁÉÍÓÚÜÑ]{2,}[áéí])\b"
+)
+VOSEO_FUTURE_OR_COND = re.compile(
+    r"(?i)(ará|erá|irá|aría|ería|iría)$"
+)
+VOSEO_ENCLITIC_BARE = re.compile(
+    r"(?i)\b("
+    r"alejate|parate|lavate|ba[nñ]ate|levantate|sacate|ponete|"
+    r"decile|decime|hacelo|terminala|"
+    r"fijate|sentate|tomalo|presentate|acordate|olvidate|callate|"
+    r"mirate|preguntale|cumplilo|cumplila|llenala|llenalo|"
+    r"ponele|mandale|dejalo|sacalo|miralo"
+    r")\b"
+)
+# Valid words that end like voseo but are not 2nd-person voseo in this corpus.
+VOSEO_WHITELIST = {
+    # adverbs / nouns / interrogatives
+    "más",
+    "demás",
+    "detrás",
+    "atrás",
+    "después",
+    "además",
+    "jamás",
+    "interés",
+    "desinterés",
+    "estrés",
+    "inglés",
+    "revés",
+    "través",
+    "café",
+    "sofá",
+    "categoría",
+    "día",
+    "días",
+    "menú",
+    "país",
+    "raíz",
+    "qué",
+    "quién",
+    "quiénes",
+    "cuándo",
+    "cómo",
+    "dónde",
+    "porqué",
+    "jehová",
+    "té",
+    "tentempié",
+    # ser/estar/saber/dar monosyllables and short forms (tú or 1st)
+    "sé",
+    "dé",
+    "dí",
+    "oí",
+    "fuí",
+    "está",
+    "estás",
+    "estés",
+    "esté",
+    "acá",
+    "allá",
+    "aquí",
+    "ahí",
+    "así",
+    "sí",
+    "mí",
+    "tí",
+    # futures / 1st person (not voseo)
+    "harás",
+    "serás",
+    "estarás",
+    "podrás",
+    "tendrás",
+    "darás",
+    "verás",
+    "sabrás",
+    "querrás",
+    "vivirás",
+    "comerás",
+    "beberás",
+    "irás",
+    "acostarás",
+    "saciarás",
+    "dirás",
+    "saldrás",
+    "vendrás",
+    "pondrás",
+    "hallarás",
+    "aplicarás",
+    "bendecirás",
+    "seré",
+    "haré",
+    "usaré",
+    "ajustaré",
+    "iré",
+    "dejaré",
+    "comeré",
+    "saldrá",
+    "anoté",
+    "dejé",
+    "usé",
+    "cuidé",
+    "cerré",
+    "acumulé",
+    "superé",
+    "moví",
+    # correct tú imperatives / enclitics with tilde (must NOT flag)
+    "levántate",
+    "alékjate",
+    "alvéjate",
+    "lávate",
+    "báñate",
+    "párate",
+    "fíjate",
+    "siéntate",
+    "termínala",
+    "escríbele",
+    "acuérdate",
+    "olvídate",
+    "cállate",
+    "vístete",
+    "muévete",
+    "mándale",
+    "cuéntale",
+    "dedícale",
+    "tómalo",
+    "pregúntale",
+    "cúmplelo",
+    "cúmplela",
+    "llénala",
+    "llénalo",
+    "ofrécele",
+    "preséntate",
+    "actúa",
+    "desafía",
+    "varía",
+    "continúa",
+    "mantén",
+    "sostén",
+    "sonríe",
+}
+
+
+def find_voseo(text: str) -> list[str]:
+    """Return voseo tokens that violate Latin American TÚ standard."""
+    hits: list[str] = []
+    if not text:
+        return hits
+    for m in VOSEO_EXPLICIT.finditer(text):
+        hits.append(m.group(0))
+    for m in VOSEO_PRESENT.finditer(text):
+        w = m.group(1)
+        if w.lower() in VOSEO_WHITELIST:
+            continue
+        hits.append(w)
+    for m in VOSEO_ACUTE.finditer(text):
+        w = m.group(1)
+        low = w.lower()
+        if low in VOSEO_WHITELIST:
+            continue
+        if VOSEO_FUTURE_OR_COND.search(low):
+            continue
+        hits.append(w)
+    for m in VOSEO_ENCLITIC_BARE.finditer(text):
+        hits.append(m.group(0))
+    # stable unique order
+    seen: set[str] = set()
+    out: list[str] = []
+    for h in hits:
+        key = h.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(h)
+    return out
+
 
 def wc(s: str) -> int:
     return len(s.split())
@@ -120,6 +306,13 @@ def validate_day(d: dict, title_plain: str | None = None) -> list[str]:
         errs.append(f"usted:{USTED_WORDS.search(blob).group(0)}")
     if USTED_TITLE.search(d.get("titulo", "")):
         errs.append(f"usted_title:{USTED_TITLE.search(d['titulo']).group(0)}")
+
+    # Learning copy must be Latin American TÚ — no voseo (skip verse text).
+    for k, val in d.items():
+        if k in ("versiculo_texto", "versiculo_ref", "fuente", "fecha", "categoria"):
+            continue
+        for tok in find_voseo(str(val)):
+            errs.append(f"voseo:{k}:{tok}")
 
     por = d.get("por_que", "")
     if SCIENCE.search(por):
