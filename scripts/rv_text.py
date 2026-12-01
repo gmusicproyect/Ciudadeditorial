@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RV1909 lookup, modern display accents, context helpers."""
+"""RV1909 lookup, accent restoration for display, context helpers."""
 from __future__ import annotations
 
 import json
@@ -10,8 +10,7 @@ from pathlib import Path
 
 INDEX_PATH = Path("/cursor/stores/self/internal/rv1909/verse-index.json")
 
-# Unaccented forms that MUST appear accented in display text.
-SAFE_ACCENTS = {
+EXPLICIT_ACCENTS = {
     "disipara": "disipará",
     "caeran": "caerán",
     "caera": "caerá",
@@ -22,31 +21,50 @@ SAFE_ACCENTS = {
     "posesion": "posesión",
     "disposicion": "disposición",
     "multiplicara": "multiplicará",
-    "disminuiranse": "disminuiránse",
-    "ignorais": "ignoráis",
-    "demandela": "demándela",
     "sera": "será",
     "seran": "serán",
     "hara": "hará",
     "haran": "harán",
+    "haras": "harás",
     "dara": "dará",
     "daran": "darán",
     "ira": "irá",
     "iran": "irán",
     "tendra": "tendrá",
-    "tendran": "tendrán",
     "podra": "podrá",
-    "podran": "podrán",
-    "volvera": "volverá",
-    "guardara": "guardará",
     "corazon": "corazón",
     "espiritu": "espíritu",
     "animo": "ánimo",
     "solicito": "solícito",
     "pingue": "pingüe",
-    "comeis": "coméis",
-    "bebeis": "bebéis",
-    "haceis": "hacéis",
+    "tambien": "también",
+    "despues": "después",
+    "ademas": "además",
+    "asi": "así",
+    "levantate": "levántate",
+    "jehova": "jehová",
+    "bendicion": "bendición",
+    "salvacion": "salvación",
+    "nacion": "nación",
+    "renovacion": "renovación",
+    "vision": "visión",
+    "oir": "oír",
+    "oira": "oirá",
+    "oiran": "oirán",
+    "demas": "demás",
+    "atras": "atrás",
+    "respondio": "respondió",
+    "escondese": "escóndese",
+    "prosperara": "prosperará",
+    "alcanzara": "alcanzará",
+    "llevara": "llevará",
+    "alegraran": "alegrarán",
+    "veran": "verán",
+    "aumentara": "aumentará",
+    "adquirira": "adquirirá",
+    "ensenoreara": "enseñoreará",
+    "enseñoreara": "enseñoreará",
+    "declarala": "declárala",
     "proposito": "propósito",
     "unico": "único",
     "unica": "única",
@@ -54,36 +72,25 @@ SAFE_ACCENTS = {
     "rapido": "rápido",
     "facil": "fácil",
     "dificil": "difícil",
-    "tambien": "también",
-    "despues": "después",
-    "ademas": "además",
     "pais": "país",
     "interes": "interés",
-    "jardin": "jardín",
     "numero": "número",
-    "arbol": "árbol",
-    "angel": "ángel",
-    "musica": "música",
-    "metodo": "método",
-    "capitulo": "capítulo",
-    "titulo": "título",
-    "practica": "práctica",
-    "publico": "público",
-    "area": "área",
-    "heroes": "héroes",
-    "heroe": "héroe",
-    "ningun": "ningún",
-    "algun": "algún",
-    "asi": "así",
-    "levantate": "levántate",
-    "jehova": "jehová",
-    "bendicion": "bendición",
-    "salvacion": "salvación",
-    "nacion": "nación",
 }
 
-# Forms that if present without tilde → validation error (subset of common agudas/esdrújulas).
-MISSING_TILDE_BAN = sorted(SAFE_ACCENTS.keys())
+SKIP_ARA = {"para", "cara", "rara", "vara", "sara", "ahora", "camara"}
+SKIP_ERA = {
+    "era",
+    "fuera",
+    "quiera",
+    "primera",
+    "manera",
+    "tierra",
+    "guerra",
+    "espera",
+    "entera",
+    "vera",
+}
+SKIP_IRA = {"mira", "gira", "tira", "pira"}
 
 BOOK_ALIASES = {
     "génesis": 1,
@@ -95,8 +102,10 @@ BOOK_ALIASES = {
     "santiago": 59,
     "mateo": 40,
     "1 corintios": 46,
+    "2 corintios": 47,
     "colosenses": 51,
     "1 timoteo": 54,
+    "2 timoteo": 55,
     "3 juan": 64,
     "1 juan": 62,
     "2 juan": 63,
@@ -106,8 +115,18 @@ BOOK_ALIASES = {
     "romanos": 45,
     "efesios": 49,
     "filipenses": 50,
+    "gálatas": 48,
+    "galatas": 48,
     "hebreos": 58,
-    "ecclesiastés": 21,
+    "josué": 6,
+    "josue": 6,
+    "zacarías": 38,
+    "zacarias": 38,
+    "habacuc": 35,
+    "miqueas": 33,
+    "isaías": 23,
+    "isaias": 23,
+    "lamentaciones": 25,
 }
 
 
@@ -126,51 +145,104 @@ def load_index():
     return books, data["verses"]
 
 
-def modernize_display(text: str) -> str:
-    """Exact RV words with old á/ó orthography fixed + modern tildes on known forms."""
+def _capfix(original: str, fixed: str) -> str:
+    if original.isupper():
+        return fixed.upper()
+    if original[:1].isupper():
+        return fixed[0].upper() + fixed[1:]
+    return fixed
+
+
+def restore_accents(text: str) -> str:
+    """Restore modern accents on RV1909 display text.
+
+    Must keep fold(restore_accents(t)) == fold(t). Never changes stems.
+    """
     t = text.replace("á", "a").replace("Á", "A").replace("ó", "o").replace("Ó", "O")
 
-    def repl(m: re.Match) -> str:
+    def word_repl(m: re.Match) -> str:
         w = m.group(0)
         low = fold(w)
-        if low in SAFE_ACCENTS:
-            fixed = SAFE_ACCENTS[low]
-            if w.isupper():
-                return fixed.upper()
-            if w[0].isupper():
-                return fixed[0].upper() + fixed[1:]
-            return fixed
+        if low in EXPLICIT_ACCENTS:
+            return _capfix(w, EXPLICIT_ACCENTS[low])
+        if low.endswith("cion"):
+            return _capfix(w, w[:-4] + "ción")
+        if low.endswith("sion"):
+            return _capfix(w, w[:-4] + "sión")
+        if low.endswith("aran") and low not in SKIP_ARA:
+            return _capfix(w, w[:-4] + "arán")
+        if low.endswith("ara") and low not in SKIP_ARA:
+            return _capfix(w, w[:-1] + "á")
+        if low.endswith("eran") and low not in SKIP_ERA:
+            return _capfix(w, w[:-4] + "erán")
+        if low.endswith("era") and low not in SKIP_ERA and len(low) > 4:
+            return _capfix(w, w[:-1] + "á")
+        if low.endswith("iran") and low not in SKIP_IRA:
+            return _capfix(w, w[:-4] + "irán")
+        if low.endswith("ira") and low not in SKIP_IRA and low != "ira":
+            return _capfix(w, w[:-1] + "á")
         return w
 
-    t = re.sub(r"[A-Za-zÁÉÍÓÚÜáéíóúüñÑ]+", repl, t)
-    # verb está when followed by en/con/de/a (common RV pattern)
-    t = re.sub(r"\besta\b(?=\s+(en|con|de|a|sobre)\b)", "está", t, flags=re.I)
-    # más de cantidad: "de mas", "mas estima", "mas que la/el/las/los" when comparative
-    t = re.sub(r"\bDE mas\b", "De más", t)
-    t = re.sub(r"\bde mas\b", "de más", t)
-    t = re.sub(r"\bmas estima\b", "más estima", t, flags=re.I)
-    t = re.sub(r"\bmas que la\b", "más que la", t, flags=re.I)
-    t = re.sub(r"\bmas que el\b", "más que el", t, flags=re.I)
-    t = re.sub(r"\bmas que las\b", "más que las", t, flags=re.I)
-    t = re.sub(r"\bmas que los\b", "más que los", t, flags=re.I)
-    t = re.sub(r"\bmas que\b", "más que", t, flags=re.I)
+    t = re.sub(r"[A-Za-zÁÉÍÓÚÜáéíóúüñÑ]+", word_repl, t)
+    t = re.sub(
+        r"(?i)\besta\b(?=\s+(en|con|de|a|sobre|delante|confiado|escrito)\b)",
+        "está",
+        t,
+    )
+    t = re.sub(r"(?i)\bestas\b", "estás", t)
+    t = re.sub(r"(?i)\bcual\b(?=\s+(sea|es|fue|sera|será)\b)", "cuál", t)
+    t = re.sub(r"(?i)\bmas que\b", "más que", t)
+    t = re.sub(r"(?i)\bde mas\b", "de más", t)
+    t = re.sub(r"(?i)\bpor lo demas\b", "por lo demás", t)
+    t = re.sub(r"(?i)\blo demas\b", "lo demás", t)
     return t
 
 
+def modernize_display(text: str) -> str:
+    return restore_accents(text)
+
+
 def missing_tilde_errors(text: str) -> list[str]:
-    errs = []
-    for w in re.findall(r"[A-Za-zÁÉÍÓÚÜáéíóúüñÑ]+", text):
+    """Reject bare forms that must carry accents in versiculo_texto."""
+    errs: list[str] = []
+    for m in re.finditer(r"(?i)\b([A-Za-záéíóúüñ]+)\b", text):
+        w = m.group(1)
         low = fold(w)
-        if low in SAFE_ACCENTS and fold(SAFE_ACCENTS[low]) == low and w != SAFE_ACCENTS[low]:
-            # word is the unaccented form
-            if fold(w) == low and "´" not in w and not any(c in w for c in "áéíóúÁÉÍÓÚ"):
-                # if expected accented form differs from fold-only
-                if SAFE_ACCENTS[low] != low and fold(SAFE_ACCENTS[low]) == low:
-                    # present without required tilde characters
-                    if w.lower() == low or fold(w) == low:
-                        # Check: displayed token equals unaccented key
-                        if fold(w) == low and not re.search(r"[áéíóúÁÉÍÓÚ]", w):
-                            errs.append(f"missing_tilde:{w}")
+        has_tilde = bool(re.search(r"[áéíóúüÁÉÍÓÚÜ]", w))
+        if low in EXPLICIT_ACCENTS and fold(w) == low:
+            expected = EXPLICIT_ACCENTS[low]
+            if fold(expected) == low and fold(w) == fold(expected) and w.lower() != expected.lower() and not has_tilde:
+                errs.append(f"missing_tilde:{w}")
+        if not has_tilde:
+            if low.endswith("cion") or low.endswith("sion"):
+                errs.append(f"missing_tilde_cion:{w}")
+            if low.endswith("aran") and low not in SKIP_ARA:
+                errs.append(f"missing_tilde_future:{w}")
+            elif low.endswith("ara") and low not in SKIP_ARA:
+                errs.append(f"missing_tilde_future:{w}")
+            elif low.endswith("eran") and low not in SKIP_ERA:
+                errs.append(f"missing_tilde_future:{w}")
+            elif low.endswith("iran") and low not in SKIP_IRA:
+                errs.append(f"missing_tilde_future:{w}")
+            elif low.endswith("ira") and low not in SKIP_IRA and low != "ira":
+                errs.append(f"missing_tilde_future:{w}")
+    # contextual bares
+    if re.search(r"(?i)\besta\b(?=\s+(en|con|de|a|sobre|delante|confiado)\b)", text):
+        errs.append("missing_tilde:esta")
+    if re.search(r"(?i)\bcual\b(?=\s+(sea|es|fue)\b)", text):
+        errs.append("missing_tilde:cual")
+    if re.search(r"(?i)\bmas que\b", text) and "más que" not in text:
+        errs.append("missing_tilde:mas")
+    if re.search(r"(?i)\boir\b", text):
+        errs.append("missing_tilde:oir")
+    if re.search(r"(?i)\batras\b", text):
+        errs.append("missing_tilde:atras")
+    if re.search(r"(?i)\b(demas)\b", text) and "demás" not in text:
+        errs.append("missing_tilde:demas")
+    if re.search(r"(?i)\brespondio\b", text):
+        errs.append("missing_tilde:respondio")
+    if re.search(r"(?i)\bescondese\b", text):
+        errs.append("missing_tilde:escondese")
     return sorted(set(errs))
 
 
@@ -195,7 +267,22 @@ def verse_text(ref: str) -> str:
     num, ch, a, b = parse_ref(ref)
     parts = []
     for v in range(a, b + 1):
-        parts.append(modernize_display(verses[f"{num}:{ch}:{v}"]))
+        parts.append(restore_accents(verses[f"{num}:{ch}:{v}"]))
+    text = parts[0]
+    for p in parts[1:]:
+        if p and p[0].isupper():
+            p = p[0].lower() + p[1:]
+        text += " " + p
+    return text[0].upper() + text[1:] if text else text
+
+
+def raw_verse_text(ref: str) -> str:
+    """RV1909 text before accent restoration (for fold comparison)."""
+    _, verses = load_index()
+    num, ch, a, b = parse_ref(ref)
+    parts = []
+    for v in range(a, b + 1):
+        parts.append(verses[f"{num}:{ch}:{v}"])
     text = parts[0]
     for p in parts[1:]:
         if p and p[0].isupper():
@@ -216,7 +303,6 @@ def context_window(ref: str) -> str:
 
 
 def context_supports(ref: str, theme_tags: list[str], ban_tags: list[str] | None = None) -> bool:
-    """Require soft thematic overlap in prev+verse+next; reject ban themes."""
     blob = fold(context_window(ref))
     ban_tags = ban_tags or []
     for b in ban_tags:
@@ -224,8 +310,7 @@ def context_supports(ref: str, theme_tags: list[str], ban_tags: list[str] | None
             return False
     if not theme_tags:
         return True
-    hits = sum(1 for t in theme_tags if fold(t) in blob)
-    return hits >= 1
+    return sum(1 for t in theme_tags if fold(t) in blob) >= 1
 
 
 def ref_label(book_num: int, ch: int, a: int, b: int | None = None) -> str:

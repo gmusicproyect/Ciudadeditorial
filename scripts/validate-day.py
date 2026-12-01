@@ -11,7 +11,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from rv_text import fold, missing_tilde_errors, verse_text
+from rv_text import fold, missing_tilde_errors, raw_verse_text, verse_text
 
 USTED_WORDS = re.compile(
     r"\b("
@@ -127,29 +127,12 @@ def validate_day(d: dict, title_plain: str | None = None) -> list[str]:
     if BRIDGE_BAD.search(d.get("versiculo_puente", "").strip()):
         errs.append("bridge_template")
 
-    # verse display tilde checks
+    # verse: fold-equal to RV1909 raw, plus required modern accents in display
     try:
-        expected = verse_text(d["versiculo_ref"])
-        if fold(d["versiculo_texto"]) != fold(expected):
+        raw = raw_verse_text(d["versiculo_ref"])
+        if fold(d["versiculo_texto"]) != fold(raw):
             errs.append("verse_mismatch")
         errs.extend(missing_tilde_errors(d["versiculo_texto"]))
-        vt = d["versiculo_texto"]
-        # common missing tildes
-        if re.search(r"(?i)\besta\b(?=\s+(en|con|de|a|sobre)\b)", vt) and "está" not in vt.lower():
-            # if raw form 'esta' remains as verb
-            if re.search(r"(?i)\besta\s+(en|con|de|a|sobre)\b", vt):
-                errs.append("tilde:esta")
-        if re.search(r"(?i)\brazon\b", vt):
-            errs.append("tilde:razon")
-        if re.search(r"(?i)\balla\b", vt):
-            errs.append("tilde:alla")
-        if re.search(r"(?i)\bgocense\b", vt):
-            errs.append("tilde:gocense")
-        if re.search(r"(?i)\bjehova\b", vt):
-            errs.append("tilde:jehova")
-        # más comparative without accent
-        if re.search(r"(?i)\bmas que\b", vt) and "más que" not in vt:
-            errs.append("tilde:mas")
     except Exception as exc:  # noqa: BLE001
         errs.append(f"verse_error:{exc}")
 
