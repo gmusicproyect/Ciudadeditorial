@@ -297,18 +297,32 @@ function statusClass(status) {
 }
 
 function renderHome() {
+  const today = todayLesson();
+  const streak = closedStreak();
   return `
     ${nav("home")}
     <section class="hero shell library-hero">
       <div class="hero-atmosphere" aria-hidden="true"></div>
       <div class="hero-copy">
         <p class="hero-brand">Libros <em>365</em></p>
-        <h2>Tu biblioteca por categorías.</h2>
-        <p>Elige un tema, abre un libro y entra al ritmo de un día a la vez.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#/categoria/habitos">Explorar Hábitos</a>
-        </div>
+        <h2>Un día a la vez.</h2>
+        <p>Empieza por hoy o explora la biblioteca por categorías.</p>
       </div>
+    </section>
+    <section class="panel shell today-panel">
+      <article class="today-card">
+        <p class="meta">Hoy · ${escapeHtml(today.fecha)} · día ${today.dia}</p>
+        <h1 class="today-title">${escapeHtml(today.titulo)}</h1>
+        <p class="today-book">${escapeHtml(book.title)}</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#/dia/${today.dia}">Abrir el día de hoy</a>
+          ${needsWeeklyReview() ? `<a class="btn btn-ghost" href="#/semanal">Revisión semanal</a>` : ""}
+        </div>
+        <div class="home-stats">
+          <div class="stat"><strong>${streak}</strong><span>racha cerrada</span></div>
+          <div class="stat"><strong>${doneCount()}</strong><span>días hechos</span></div>
+        </div>
+      </article>
     </section>
     <section class="panel shell library-panel">
       <div class="panel-head">

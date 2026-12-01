@@ -519,12 +519,66 @@ section.panel {
 
 .library-hero {
   min-height: auto;
-  padding: 2rem 0 1.25rem;
+  padding: 1.25rem 0 0.5rem;
   align-items: end;
 }
 
+.library-hero .hero-brand {
+  font-size: clamp(2.4rem, 9vw, 4.2rem);
+  margin-bottom: 0.55rem;
+}
+
+.library-hero h2 {
+  font-size: clamp(1.15rem, 3vw, 1.55rem);
+  margin-bottom: 0.45rem;
+  max-width: 16ch;
+}
+
+.library-hero .hero-copy > p:not(.hero-brand) {
+  margin-bottom: 0;
+  font-size: 0.95rem;
+  max-width: 30ch;
+}
+
+.today-panel {
+  padding-top: 0.75rem;
+  padding-bottom: 1.25rem;
+}
+
+.today-card {
+  padding: 1.15rem 1.2rem 1.25rem;
+  border-radius: var(--radius);
+  background: rgba(238, 244, 239, 0.05);
+  border: 1px solid rgba(238, 244, 239, 0.12);
+  box-shadow: var(--shadow);
+  animation: rise-in 0.7s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.today-card .meta {
+  margin: 0 0 0.55rem;
+}
+
+.today-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 4vw, 2.1rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.4rem;
+  max-width: 18ch;
+}
+
+.today-book {
+  margin: 0 0 1rem;
+  color: var(--paper-2);
+  font-size: 0.95rem;
+}
+
+.today-card .home-stats {
+  margin-top: 1.15rem;
+}
+
 .library-panel {
-  padding-top: 0.5rem;
+  padding-top: 0.25rem;
 }
 
 .library-list,
@@ -911,8 +965,22 @@ section.panel {
 
   .library-hero {
     min-height: auto;
-    padding-top: 1.25rem;
-    padding-bottom: 0.75rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.35rem;
+  }
+
+  .today-panel {
+    padding-top: 0.5rem;
+    padding-bottom: 0.85rem;
+  }
+
+  .today-card {
+    padding: 1rem 0.95rem 1.05rem;
+  }
+
+  .today-card .home-stats {
+    gap: 1.1rem;
+    margin-top: 1rem;
   }
 
   .library-row,
