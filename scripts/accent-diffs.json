@@ -1,7 +1,7 @@
 {
   "note": "Human review: every restore_accents change is listed. Never silent.",
   "days_updated": 38,
-  "word_change_count": 123,
+  "word_change_count": 143,
   "by_day": {
     "5": {
       "ref": "Proverbios 16:32",
@@ -1508,6 +1508,210 @@
         }
       ],
       "batch": 8
+    },
+    "244": {
+      "ref": "Éxodo 20:12",
+      "new": "Honra a tu padre y a tu madre, porque tus días se alarguen en la tierra que Jehová tu Dios te da.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 244
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 244
+        }
+      ],
+      "batch": 9
+    },
+    "245": {
+      "ref": "Eclesiastés 4:9-10",
+      "new": "Mejores son dos que uno; porque tienen mejor paga de su trabajo. porque si cayeren, el uno levantará a su compañero: mas ¡ay del solo! que cuando cayere, no habrá segundo que lo levante.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 245
+        }
+      ],
+      "batch": 9
+    },
+    "246": {
+      "ref": "Filipenses 2:3",
+      "new": "Nada hagáis por contienda o por vanagloria; antes bien en humildad, estimándoos inferiores los unos a los otros:",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 246
+        },
+        {
+          "from": "ó",
+          "to": "o",
+          "rule": "modernize_archaic_standalone",
+          "day": 246
+        }
+      ],
+      "batch": 9
+    },
+    "247": {
+      "ref": "Mateo 6:14",
+      "new": "Porque si perdonareis a los hombres sus ofensas, os perdonará también a vosotros vuestro Padre celestial.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 247
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 247
+        }
+      ],
+      "batch": 9
+    },
+    "251": {
+      "ref": "Mateo 22:39",
+      "new": "Y el segundo es semejante a éste: Amarás a tu prójimo como a ti mismo.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 251
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 251
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 251
+        }
+      ],
+      "batch": 9
+    },
+    "252": {
+      "ref": "Santiago 4:6",
+      "new": "Mas él da mayor gracia. Por esto dice: Dios resiste a los soberbios, y da gracia a los humildes.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 252
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 252
+        }
+      ],
+      "batch": 9
+    },
+    "256": {
+      "ref": "Gálatas 5:13",
+      "new": "Porque vosotros, hermanos, a libertad habéis sido llamados; solamente que no uséis la libertad como ocasión a la carne, sino servíos por amor los unos a los otros.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 256
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 256
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 256
+        }
+      ],
+      "batch": 9
+    },
+    "257": {
+      "ref": "Romanos 12:9",
+      "new": "El amor sea sin fingimiento: aborreciendo lo malo, llegándoos a lo bueno;",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 257
+        }
+      ],
+      "batch": 9
+    },
+    "260": {
+      "ref": "Tito 3:2",
+      "new": "Que a nadie infamen, que no sean pendencieros, sino modestos, mostrando toda mansedumbre para con todos los hombres.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 260
+        }
+      ],
+      "batch": 9
+    },
+    "261": {
+      "ref": "Efesios 4:32",
+      "new": "Antes sed los unos con los otros benignos, misericordiosos, perdonándoos los unos a los otros, como también Dios os perdonó en Cristo.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 261
+        }
+      ],
+      "batch": 9
+    },
+    "262": {
+      "ref": "Proverbios 27:19",
+      "new": "Como un agua se parece a otra, así el corazón del hombre al otro.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 262
+        }
+      ],
+      "batch": 9
+    },
+    "265": {
+      "ref": "Proverbios 23:7",
+      "new": "Porque cuál es su pensamiento en su alma, tal es él. Come y bebe, te dirá; mas su corazón no está contigo.",
+      "word_changes": [
+        {
+          "from": "cual",
+          "to": "cuál",
+          "rule": "context:cual",
+          "day": 265
+        }
+      ],
+      "batch": 9
     }
   }
 }
