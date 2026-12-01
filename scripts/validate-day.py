@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from rv_text import (
+    all_caps_word_errors,
     fold,
     missing_tilde_errors,
     raw_verse_text,
@@ -139,9 +140,10 @@ def validate_day(d: dict, title_plain: str | None = None) -> list[str]:
         if fold(d["versiculo_texto"]) != fold(raw):
             errs.append("verse_mismatch")
         errs.extend(missing_tilde_errors(d["versiculo_texto"]))
+        errs.extend(all_caps_word_errors(d["versiculo_texto"]))
         # Real dictionary spellcheck (hunspell es via vendored spylls)
-        for bad in spellcheck_verse_text(d["versiculo_texto"]):
-            errs.append(f"spell:{bad}")
+        for bad_word in spellcheck_verse_text(d["versiculo_texto"]):
+            errs.append(f"spell:{bad_word}")
     except Exception as exc:  # noqa: BLE001
         errs.append(f"verse_error:{exc}")
 
@@ -194,25 +196,46 @@ def validate_corpus(days: list[dict]) -> dict:
                     }
                 )
 
-    # pairwise similarity > 0.6 for disparador/error/accion
-    sim_errs = []
+    # Pairwise similarity for disparador/error/accion:
+    #   ≥ 0.9 → hard fail; 0.7–<0.9 → warn only; <0.7 → ignore
+    sim_fails: list[dict] = []
+    sim_warns: list[dict] = []
     ready = [d for d in days if not d.get("pendiente")]
     for field in ("disparador", "error_comun", "accion_hoy"):
         for i in range(len(ready)):
             for j in range(i + 1, len(ready)):
                 s = similarity(ready[i].get(field, ""), ready[j].get(field, ""))
-                if s > 0.6:
-                    sim_errs.append(
+                if s < 0.7:
+                    continue
+                row = {
+                    "field": field,
+                    "a": ready[i]["dia"],
+                    "b": ready[j]["dia"],
+                    "sim": round(s, 3),
+                }
+                if s >= 0.9:
+                    sim_fails.append(row)
+                    bad.append(
                         {
-                            "field": field,
-                            "a": ready[i]["dia"],
-                            "b": ready[j]["dia"],
-                            "sim": round(s, 3),
+                            "dia": ready[i]["dia"],
+                            "errs": [
+                                f"similarity>={0.9}:{field}:dia{ready[j]['dia']}({round(s, 3)})"
+                            ],
                         }
                     )
-                    if len(sim_errs) > 40:
-                        break
-            if len(sim_errs) > 40:
+                    bad.append(
+                        {
+                            "dia": ready[j]["dia"],
+                            "errs": [
+                                f"similarity>={0.9}:{field}:dia{ready[i]['dia']}({round(s, 3)})"
+                            ],
+                        }
+                    )
+                else:
+                    sim_warns.append(row)
+                if len(sim_fails) + len(sim_warns) > 80:
+                    break
+            if len(sim_fails) + len(sim_warns) > 80:
                 break
 
     n = len(ready) or 1
@@ -237,9 +260,14 @@ def validate_corpus(days: list[dict]) -> dict:
         "uniqueRefs": len(refs),
         "acciones10min": minutes,
         "ratio10min": round(minutes / n, 3),
-        "similarityFlags": sim_errs[:40],
-        "similarityFlagCount": len(sim_errs),
-        "failed": bool(uniq_bad) or bool(refs_over),
+        "similarityFails": sim_fails[:40],
+        "similarityFailCount": len(sim_fails),
+        "similarityWarnings": sim_warns[:40],
+        "similarityWarningCount": len(sim_warns),
+        # Back-compat alias: flags = warnings only (fails are in errors)
+        "similarityFlags": sim_warns[:40],
+        "similarityFlagCount": len(sim_warns),
+        "failed": bool(uniq_bad) or bool(refs_over) or bool(sim_fails),
     }
 
 
@@ -251,8 +279,8 @@ def main():
     days = data.get("days", data if isinstance(data, list) else [])
     report = validate_corpus(days)
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    # Hard fail: any day errors OR any reference used more than twice globally
-    if report.get("failed") or report.get("refs_repeated_gt2"):
+    # Hard fail: day errors, ref over-use, or similarity ≥ 0.9
+    if report.get("failed") or report.get("refs_repeated_gt2") or report.get("similarityFailCount"):
         sys.exit(1)
 
 

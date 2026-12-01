@@ -122,6 +122,8 @@ BOOK_ALIASES = {
     "isaías": 23,
     "isaias": 23,
     "lamentaciones": 25,
+    "nehemías": 16,
+    "nehemias": 16,
 }
 
 
@@ -343,6 +345,51 @@ def parse_ref(ref: str):
     return num, ch, a, b
 
 
+def load_all_caps_allowed() -> set[str]:
+    """Exact ALL-CAPS tokens allowed in versiculo_texto (from whitelist file)."""
+    if not WHITELIST_PATH.exists():
+        return set()
+    data = json.loads(WHITELIST_PATH.read_text(encoding="utf-8"))
+    return {str(w) for w in data.get("all_caps_allowed", [])}
+
+
+def normalize_all_caps_words(
+    text: str,
+    *,
+    diffs: list[dict] | None = None,
+    day: int | None = None,
+) -> str:
+    """Turn ALL-CAPS tokens (len≥2) into normal capitalization, unless whitelisted."""
+    allowed = load_all_caps_allowed()
+
+    def repl(m: re.Match) -> str:
+        w = m.group(0)
+        if len(w) < 2 or not w.isupper():
+            return w
+        if w in allowed:
+            return w
+        fixed = w[0] + w[1:].lower()
+        if diffs is not None and fixed != w:
+            entry = {"from": w, "to": fixed, "rule": "normalize_all_caps"}
+            if day is not None:
+                entry["day"] = day
+            diffs.append(entry)
+        return fixed
+
+    return re.sub(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+", repl, text)
+
+
+def all_caps_word_errors(text: str) -> list[str]:
+    """Fail on 2+ letter ALL-CAPS words unless listed in all_caps_allowed."""
+    allowed = load_all_caps_allowed()
+    errs: list[str] = []
+    for m in re.finditer(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+", text):
+        w = m.group(0)
+        if len(w) >= 2 and w.isupper() and w not in allowed:
+            errs.append(f"all_caps:{w}")
+    return errs
+
+
 def verse_text(ref: str, *, diffs: list[dict] | None = None, day: int | None = None) -> str:
     _, verses = load_index()
     num, ch, a, b = parse_ref(ref)
@@ -354,7 +401,9 @@ def verse_text(ref: str, *, diffs: list[dict] | None = None, day: int | None = N
         if p and p[0].isupper():
             p = p[0].lower() + p[1:]
         text += " " + p
-    return text[0].upper() + text[1:] if text else text
+    if text:
+        text = text[0].upper() + text[1:]
+    return normalize_all_caps_words(text, diffs=diffs, day=day)
 
 
 def raw_verse_text(ref: str) -> str:

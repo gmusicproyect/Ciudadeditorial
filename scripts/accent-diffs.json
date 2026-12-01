@@ -1,7 +1,7 @@
 {
   "note": "Human review: every restore_accents change is listed. Never silent.",
   "days_updated": 38,
-  "word_change_count": 65,
+  "word_change_count": 86,
   "by_day": {
     "5": {
       "ref": "Proverbios 16:32",
@@ -327,8 +327,9 @@
     "51": {
       "ref": "Eclesiastés 11:1",
       "old": "ECHA tu pan sobre las aguas; que después de muchos días lo hallaras.",
-      "new": "ECHA tu pan sobre las aguas; que después de muchos días lo hallarás.",
-      "word_changes": []
+      "new": "Echa tu pan sobre las aguas; que después de muchos días lo hallarás.",
+      "word_changes": [],
+      "note": "normalized ALL-CAPS leading word"
     },
     "54": {
       "ref": "Proverbios 13:11",
@@ -662,8 +663,9 @@
     "103": {
       "ref": "Proverbios 15:1",
       "old": "LA blanda respuesta quita la irá: mas la palabra asperá hace subir el furor.",
-      "new": "LA blanda respuesta quita la ira: mas la palabra áspera hace subir el furor.",
-      "word_changes": []
+      "new": "La blanda respuesta quita la ira: mas la palabra áspera hace subir el furor.",
+      "word_changes": [],
+      "note": "normalized ALL-CAPS leading word"
     },
     "104": {
       "ref": "Proverbios 24:27",
@@ -712,8 +714,9 @@
     "126": {
       "ref": "Proverbios 22:1",
       "old": "De más estima es la buena fama que las muchas riquezas; y la buena gracia más que la plata y el oro.",
-      "new": "DE más estima es la buena fama que las muchas riquezas; y la buena gracia más que la plata y el oro.",
-      "word_changes": []
+      "new": "De más estima es la buena fama que las muchas riquezas; y la buena gracia más que la plata y el oro.",
+      "word_changes": [],
+      "note": "normalized ALL-CAPS leading word"
     },
     "203": {
       "ref": "Lucas 12:38",
@@ -827,7 +830,7 @@
     },
     "178": {
       "ref": "Romanos 8:1",
-      "new": "AHORA pues, ninguna condenación hay para los que están en Cristo Jesús, los que no andan conforme a la carne, mas conforme al espíritu.",
+      "new": "Ahora pues, ninguna condenación hay para los que están en Cristo Jesús, los que no andan conforme a la carne, mas conforme al espíritu.",
       "word_changes": [
         {
           "from": "á",
@@ -836,7 +839,8 @@
           "day": 178
         }
       ],
-      "batch": 6
+      "batch": 6,
+      "note": "normalized ALL-CAPS leading word"
     },
     "179": {
       "ref": "Santiago 1:22",
@@ -850,6 +854,223 @@
         }
       ],
       "batch": 6
+    },
+    "181": {
+      "ref": "Colosenses 3:15",
+      "new": "Y la paz de Dios gobierne en vuestros corazones, a la cual asimismo sois llamados en un cuerpo; y sed agradecidos.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 181
+        }
+      ],
+      "batch": 7
+    },
+    "182": {
+      "ref": "Génesis 2:24",
+      "new": "Por tanto, dejará el hombre a su padre y a su madre, y allegarse ha a su mujer, y serán una sola carne.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 182
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 182
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 182
+        }
+      ],
+      "batch": 7
+    },
+    "183": {
+      "ref": "Efesios 4:29",
+      "new": "Ninguna palabra torpe salga de vuestra boca, sino la que sea buena para edificación, para que dé gracia a los oyentes.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 183
+        }
+      ],
+      "batch": 7
+    },
+    "185": {
+      "ref": "Proverbios 16:24",
+      "new": "Panal de miel son los dichos suaves: suavidad al alma y medicina a los huesos.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 185
+        }
+      ],
+      "batch": 7
+    },
+    "186": {
+      "ref": "Génesis 33:4",
+      "new": "Y Esaú corrió a su encuentro, y abrazóle, y echóse sobre su cuello, y le besó; y lloraron.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 186
+        }
+      ],
+      "batch": 7
+    },
+    "187": {
+      "ref": "Efesios 5:33",
+      "new": "Cada uno empero de vosotros de por sí, ame también a su mujer como a sí mismo; y la mujer reverencie a su marido.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 187
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 187
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 187
+        }
+      ],
+      "batch": 7
+    },
+    "189": {
+      "ref": "Nehemías 8:10",
+      "new": "Díjoles luego: Id, comed grosuras, y bebed vino dulce, y enviad porciones a los que no tienen prevenido; porque día santo es a nuestro Señor: y no os entristezcáis, porque el gozo de Jehová es vuestra fortaleza.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 189
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 189
+        }
+      ],
+      "batch": 7
+    },
+    "193": {
+      "ref": "Colosenses 3:14",
+      "new": "Y sobre todas estás cosas vestíos de caridad, la cuál es el vínculo de la perfección.",
+      "word_changes": [
+        {
+          "from": "estas",
+          "to": "estás",
+          "rule": "context:estas",
+          "day": 193
+        },
+        {
+          "from": "cual",
+          "to": "cuál",
+          "rule": "context:cual",
+          "day": 193
+        }
+      ],
+      "batch": 7
+    },
+    "195": {
+      "ref": "Efesios 4:2",
+      "new": "Con toda humildad y mansedumbre, con paciencia soportando los unos a los otros en amor;",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 195
+        }
+      ],
+      "batch": 7
+    },
+    "201": {
+      "ref": "Hebreos 10:24",
+      "new": "Y considerémonos los unos a los otros para provocarnos al amor y a las buenas obras;",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 201
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 201
+        }
+      ],
+      "batch": 7
+    },
+    "204": {
+      "ref": "Filipenses 2:4",
+      "new": "No mirando cada uno a lo suyo propio, sino cada cual también a lo de los otros.",
+      "word_changes": [
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 204
+        },
+        {
+          "from": "á",
+          "to": "a",
+          "rule": "preposition_á",
+          "day": 204
+        }
+      ],
+      "batch": 7
+    },
+    "207": {
+      "ref": "Eclesiastés 3:1",
+      "new": "Para todas las cosas hay sazón, y todo lo que se quiere debajo del cielo, tiene su tiempo:",
+      "word_changes": [
+        {
+          "from": "PARA",
+          "to": "Para",
+          "rule": "normalize_all_caps",
+          "day": 207
+        }
+      ],
+      "batch": 7
+    },
+    "208": {
+      "ref": "Proverbios 18:13",
+      "new": "El que responde palabra antes de oír, le es fatuidad y oprobio.",
+      "word_changes": [
+        {
+          "from": "oir",
+          "to": "oír",
+          "rule": "explicit:oir",
+          "day": 208
+        }
+      ],
+      "batch": 7
     }
   }
 }

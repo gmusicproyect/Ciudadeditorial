@@ -1,6 +1,9 @@
 {
   "note": "Proper names and RV1909 archaisms rejected by modern es_ES hunspell.",
   "words": [
+    "abrazóle",
+    "airaos",
+    "Airaos",
     "Amorrheos",
     "andéis",
     "avisadamente",
@@ -8,6 +11,9 @@
     "Disminuiránse",
     "disponla",
     "díjoles",
+    "echóse",
+    "Esaú",
+    "esaú",
     "escogeos",
     "escóndese",
     "Examíname",
@@ -16,5 +22,6 @@
     "previniéndoos",
     "pruébame",
     "Zorobabel"
-  ]
+  ],
+  "all_caps_allowed": []
 }
