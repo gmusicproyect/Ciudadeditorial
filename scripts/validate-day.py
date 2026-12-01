@@ -1,32 +1,65 @@
 #!/usr/bin/env python3
-"""Validate learning-day JSON against style rules + RV1909 verse index."""
+"""Strict validator for 365 learning days."""
 from __future__ import annotations
 
 import argparse
 import json
 import re
 import sys
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from rv_text import fold, missing_tilde_errors, verse_text
 
-USTED = re.compile(
-    r"\b(usted|ustedes|alim[eé]ntese|h[aá]galo|ahorree|pedalee|consuma|esfu[eé]rcese|cu[ií]dese|fortalezca|medite|conozcan|hagan)\b",
+USTED_WORDS = re.compile(
+    r"\b("
+    r"usted|ustedes|alim[eé]ntese|h[aá]galo|ahorree|pedalee|consuma|"
+    r"esfu[eé]rcese|cu[ií]dese|fortalezca|medite|conozcan|hagan|"
+    r"comprenda|ejercite|anualice|respete|cultive|enfrente|t[oó]mese|"
+    r"aproveche|organice|prepare|evite|mantenga|recuerde|dedique|"
+    r"practique|alimentese|valorice|discipline"
+    r")\b",
     re.I,
+)
+# Imperative usted heuristic: capitalized verb ending in -e/-a that looks like usted form of -ar/-er
+USTED_TITLE = re.compile(
+    r"\b(Comprenda|Ejercite|Anualice|Respete|Cultive|Enfrente|T[oó]mese|"
+    r"Alim[eé]ntese|Ahorre|Cuide|Fortalezca|Pedalee|Consuma|Esfu[eé]rcese|"
+    r"Medite|Organice|Prepare|Evite|Mantenga|Recuerde|Dedique|Practique|"
+    r"Aproveche|Valorice|Discipline|Modele|Finalize|Administre|Defina|"
+    r"Busque|Pague|Evolua|Cumprimente|Quebre)\b"
 )
 SCIENCE = re.compile(
     r"(?i)\b(cerebro|neurona|dopamina|cortisol|estudio cient|investigaci[oó]n)\w*"
 )
+TITLE_QUOTES = re.compile(r"[«»\"“”].+[«»\"“”]")
+BRIDGE_BAD = re.compile(r"(?i)^este texto acompa[nñ]a")
+LOWER_AFTER_PERIOD = re.compile(r"\.\s+[a-záéíóúñ]")
+MISSING_COMMON = re.compile(
+    r"(?i)\b(esta|razon|razón|alla|allá|gocense|gócense|levantate|jehova)\b"
+)
+# "mas" when it should be "más" in comparative contexts checked separately
 
 
 def wc(s: str) -> int:
     return len(s.split())
 
 
-def validate_day(d: dict) -> list[str]:
-    errs = []
+def tokens(s: str) -> set[str]:
+    return set(re.findall(r"[a-záéíóúñ]{3,}", fold(s)))
+
+
+def similarity(a: str, b: str) -> float:
+    ta, tb = tokens(a), tokens(b)
+    if not ta or not tb:
+        return 0.0
+    return len(ta & tb) / len(ta | tb)
+
+
+def validate_day(d: dict, title_plain: str | None = None) -> list[str]:
+    errs: list[str] = []
     required = [
         "titulo",
         "idea",
@@ -49,7 +82,19 @@ def validate_day(d: dict) -> list[str]:
             errs.append(f"empty:{k}")
         if "…" in val or val.endswith("..."):
             errs.append(f"ellipsis:{k}")
-    if wc(d.get("titulo", "")) > 7:
+        # title quoted in any field
+        if "«" in val or "»" in val:
+            errs.append(f"quoted_title_chars:{k}")
+        # quoted substring that equals title
+    title = d.get("titulo", "")
+    for k, val in d.items():
+        if k in ("versiculo_texto", "versiculo_ref", "fuente"):
+            continue
+        s = str(val)
+        if title and (f"«{title}»" in s or f'"{title}"' in s or f"“{title}”" in s):
+            errs.append(f"title_quoted_in:{k}")
+
+    if wc(title) > 7:
         errs.append("titulo>7")
     if wc(d.get("idea", "")) > 20:
         errs.append("idea>20")
@@ -61,19 +106,111 @@ def validate_day(d: dict) -> list[str]:
         errs.append("reflexion_no_?")
     if not str(d.get("disparador", "")).startswith("Cuando"):
         errs.append("disparador")
+
     blob = " ".join(str(d[k]) for k in d if k != "versiculo_texto")
-    if USTED.search(blob):
-        errs.append(f"usted:{USTED.search(blob).group(0)}")
-    if SCIENCE.search(d.get("por_que", "")):
+    if USTED_WORDS.search(blob):
+        errs.append(f"usted:{USTED_WORDS.search(blob).group(0)}")
+    if USTED_TITLE.search(d.get("titulo", "")):
+        errs.append(f"usted_title:{USTED_TITLE.search(d['titulo']).group(0)}")
+
+    por = d.get("por_que", "")
+    if SCIENCE.search(por):
         errs.append("ciencia_por_que")
+    idea = d.get("idea", "")
+    if idea and fold(idea.rstrip(".")) in fold(por):
+        errs.append("por_que_contains_idea")
+    if title and fold(title) in fold(por):
+        errs.append("por_que_contains_title")
+    if LOWER_AFTER_PERIOD.search(por):
+        errs.append("por_que_lower_after_period")
+
+    if BRIDGE_BAD.search(d.get("versiculo_puente", "").strip()):
+        errs.append("bridge_template")
+
+    # verse display tilde checks
     try:
         expected = verse_text(d["versiculo_ref"])
         if fold(d["versiculo_texto"]) != fold(expected):
             errs.append("verse_mismatch")
         errs.extend(missing_tilde_errors(d["versiculo_texto"]))
+        vt = d["versiculo_texto"]
+        # common missing tildes
+        if re.search(r"(?i)\besta\b(?=\s+(en|con|de|a|sobre)\b)", vt) and "está" not in vt.lower():
+            # if raw form 'esta' remains as verb
+            if re.search(r"(?i)\besta\s+(en|con|de|a|sobre)\b", vt):
+                errs.append("tilde:esta")
+        if re.search(r"(?i)\brazon\b", vt):
+            errs.append("tilde:razon")
+        if re.search(r"(?i)\balla\b", vt):
+            errs.append("tilde:alla")
+        if re.search(r"(?i)\bgocense\b", vt):
+            errs.append("tilde:gocense")
+        if re.search(r"(?i)\bjehova\b", vt):
+            errs.append("tilde:jehova")
+        # más comparative without accent
+        if re.search(r"(?i)\bmas que\b", vt) and "más que" not in vt:
+            errs.append("tilde:mas")
     except Exception as exc:  # noqa: BLE001
         errs.append(f"verse_error:{exc}")
+
+    # banned passage types by ref heuristics
+    ref = d.get("versiculo_ref", "")
+    if re.search(r"(?i)^salmos\s+\d+:1$", ref):
+        # psalm headers often verse 1 - soft flag if text looks like title
+        if re.search(r"(?i)(salmo de|para el m[uú]sico|al jefe)", d.get("versiculo_texto", "")):
+            errs.append("psalm_header")
     return errs
+
+
+def validate_corpus(days: list[dict]) -> dict:
+    bad = []
+    refs = Counter()
+    minutes = 0
+    for d in days:
+        if d.get("pendiente"):
+            continue
+        refs[d.get("versiculo_ref")] += 1
+        if re.search(r"(?i)10 minutos", d.get("accion_hoy", "")):
+            minutes += 1
+        errs = validate_day(d)
+        if errs:
+            bad.append({"dia": d.get("dia"), "errs": errs})
+
+    # pairwise similarity > 0.6 for disparador/error/accion
+    sim_errs = []
+    ready = [d for d in days if not d.get("pendiente")]
+    for field in ("disparador", "error_comun", "accion_hoy"):
+        for i in range(len(ready)):
+            for j in range(i + 1, len(ready)):
+                s = similarity(ready[i].get(field, ""), ready[j].get(field, ""))
+                if s > 0.6:
+                    sim_errs.append(
+                        {
+                            "field": field,
+                            "a": ready[i]["dia"],
+                            "b": ready[j]["dia"],
+                            "sim": round(s, 3),
+                        }
+                    )
+                    if len(sim_errs) > 40:
+                        break
+            if len(sim_errs) > 40:
+                break
+
+    n = len(ready) or 1
+    return {
+        "days": len(ready),
+        "validated_ok": len(ready) - len(bad),
+        "errorCount": len(bad),
+        "errors": bad[:60],
+        "refs_repeated_gt2": [r for r, c in refs.items() if c > 2],
+        "maxRefUses": max(refs.values()) if refs else 0,
+        "uniqueRefs": len(refs),
+        "acciones10min": minutes,
+        "ratio10min": round(minutes / n, 3),
+        "similarityFlags": sim_errs[:40],
+        "similarityFlagCount": len(sim_errs),
+    }
 
 
 def main():
@@ -81,37 +218,8 @@ def main():
     ap.add_argument("path", type=Path)
     args = ap.parse_args()
     data = json.loads(args.path.read_text(encoding="utf-8"))
-    days = [
-        d
-        for d in data.get("days", data if isinstance(data, list) else [])
-        if not d.get("pendiente")
-    ]
-    bad = []
-    refs = Counter()
-    minutes = 0
-    for d in days:
-        refs[d.get("versiculo_ref")] += 1
-        if re.search(r"(?i)10 minutos", d.get("accion_hoy", "")):
-            minutes += 1
-        errs = validate_day(d)
-        if errs:
-            bad.append({"dia": d.get("dia"), "errs": errs})
-    print(
-        json.dumps(
-            {
-                "days": len(days),
-                "validated_ok": len(days) - len(bad),
-                "errors": bad[:40],
-                "errorCount": len(bad),
-                "refs_repeated_gt2": [r for r, c in refs.items() if c > 2],
-                "maxRefUses": max(refs.values()) if refs else 0,
-                "uniqueRefs": len(refs),
-                "acciones10min": minutes,
-            },
-            ensure_ascii=False,
-            indent=2,
-        )
-    )
+    days = data.get("days", data if isinstance(data, list) else [])
+    print(json.dumps(validate_corpus(days), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
