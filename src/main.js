@@ -10,15 +10,12 @@ const LIBRARY = [
   {
     id: "habitos",
     name: "Hábitos",
-    blurb: "Prácticas diarias para sostener cambios reales.",
     books: [
       {
-        id: "365-habitos-houch",
         title: book.title,
         author: book.author,
-        overview: book.overview,
-        totalDays: book.totalDays,
-        openToday: true,
+        href: "#/libro",
+        cover: "habitos",
       },
     ],
   },
@@ -278,14 +275,14 @@ function nav(active) {
   return `
     <header class="topnav shell">
       <a class="brand-mark" href="#/home" aria-label="Libros 365 biblioteca">Libros 365 <span>biblioteca</span></a>
-      <nav class="nav-links" aria-label="Principal">
+      ${active === "home" ? "" : `<nav class="nav-links" aria-label="Principal">
         ${links
           .map(
             ([href, label, key]) =>
               `<a href="#/${href}" ${active === key ? 'aria-current="page"' : ""}>${label}</a>`,
           )
           .join("")}
-      </nav>
+      </nav>`}
     </header>
   `;
 }
@@ -296,107 +293,58 @@ function statusClass(status) {
   return "open";
 }
 
-function renderHome() {
-  const today = todayLesson();
-  const streak = closedStreak();
+function bookCover({ title, author, cover }) {
+  return `
+    <span class="book-cover cover-${escapeHtml(cover)}">
+      <span class="cover-title">${escapeHtml(title)}</span>
+      ${cover === "habitos" ? `
+        <svg class="cover-art" viewBox="0 0 180 100" fill="none" aria-hidden="true">
+          <circle cx="118" cy="34" r="24" fill="#ee9864"/>
+          <path d="M0 91C28 91 35 63 62 63S95 79 118 73 150 48 180 48V100H0Z" fill="#387561"/>
+          <path d="M0 100C35 100 46 77 73 77S104 91 127 84 158 63 180 63V100Z" fill="#215342"/>
+          <path d="M0 99C34 105 46 86 72 86S106 100 130 92 158 74 180 74" stroke="#a6c6a6"/>
+          <path d="M78 26v12m-6-6h12M152 12v8m-4-4h8" stroke="#f3e2c0" stroke-linecap="round"/>
+        </svg>` : ""}
+      <span class="cover-author">${escapeHtml(author)}</span>
+    </span>
+  `;
+}
+
+function renderShelf(category = null) {
+  const categories = category ? [category] : LIBRARY;
   return `
     ${nav("home")}
-    <section class="hero shell library-hero">
-      <div class="hero-atmosphere" aria-hidden="true"></div>
-      <div class="hero-copy">
-        <p class="hero-brand">Libros <em>365</em></p>
-        <h2>Un día a la vez.</h2>
-        <p>Empieza por hoy o explora la biblioteca por categorías.</p>
-      </div>
-    </section>
-    <section class="panel shell today-panel">
-      <article class="today-card">
-        <p class="meta">Hoy · ${escapeHtml(today.fecha)} · día ${today.dia}</p>
-        <h1 class="today-title">${escapeHtml(today.titulo)}</h1>
-        <p class="today-book">${escapeHtml(book.title)}</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#/dia/${today.dia}">Abrir el día de hoy</a>
-          ${needsWeeklyReview() ? `<a class="btn btn-ghost" href="#/semanal">Revisión semanal</a>` : ""}
-        </div>
-        <div class="home-stats">
-          <div class="stat"><strong>${streak}</strong><span>racha cerrada</span></div>
-          <div class="stat"><strong>${doneCount()}</strong><span>días hechos</span></div>
-        </div>
-      </article>
-    </section>
-    <section class="panel shell library-panel">
-      <div class="panel-head">
-        <div>
-          <p class="meta">Biblioteca</p>
-          <h1>Categorías</h1>
-          <p>Empieza por un tema. Los capítulos dentro de cada libro (Mente, Finanzas…) se filtran después.</p>
-        </div>
-      </div>
-      <ul class="library-list" aria-label="Categorías de la biblioteca">
-        ${LIBRARY.map(
-          (cat) => `
-            <li>
-              <a class="library-row" href="#/categoria/${escapeHtml(cat.id)}">
-                <span class="library-row-copy">
-                  <strong>${escapeHtml(cat.name)}</strong>
-                  <span>${escapeHtml(cat.blurb)}</span>
-                </span>
-                <span class="library-row-meta">${cat.books.length} ${cat.books.length === 1 ? "libro" : "libros"}</span>
-              </a>
-            </li>`,
-        ).join("")}
+    <main class="shell library">
+      <h1>${category ? escapeHtml(category.name) : "Biblioteca"}</h1>
+      <nav class="filters library-filters" aria-label="Categorías">
+        <a class="chip" href="#/home" ${category ? "" : 'aria-current="page"'}>Todas</a>
+        ${LIBRARY.map((item) => `
+          <a class="chip" href="#/categoria/${escapeHtml(item.id)}"
+            ${item === category ? 'aria-current="page"' : ""}>${escapeHtml(item.name)}</a>
+        `).join("")}
+      </nav>
+      <ul class="bookshelf" aria-label="Libros">
+        ${categories.flatMap((item) => item.books.map((entry) => `
+          <li>
+            <a class="shelf-book" href="${escapeHtml(entry.href)}" data-shelf-book>
+              ${bookCover(entry)}
+            </a>
+          </li>
+        `)).join("")}
       </ul>
-    </section>
-    <footer class="footer shell">Libros 365 · aprendizaje diario en español</footer>
+    </main>
   `;
 }
 
 function renderCategory() {
-  const cat = categoryById(state.categoryId);
-  if (!cat) {
-    return `
-      ${nav("home")}
-      <section class="panel shell">
-        <p class="empty">No encontramos esa categoría.</p>
-        <a class="btn btn-ghost" href="#/home">Volver a la biblioteca</a>
-      </section>
-    `;
-  }
-
-  const today = todayLesson();
+  const category = categoryById(state.categoryId);
+  if (category) return renderShelf(category);
   return `
     ${nav("home")}
-    <section class="panel shell">
-      <div class="panel-head">
-        <div>
-          <p class="meta"><a class="crumb" href="#/home">Biblioteca</a> · Categoría</p>
-          <h1>${escapeHtml(cat.name)}</h1>
-          <p>${escapeHtml(cat.blurb)}</p>
-        </div>
-      </div>
-      <ul class="book-list" aria-label="Libros en ${escapeHtml(cat.name)}">
-        ${cat.books
-          .map((b) => {
-            const href = b.openToday ? `#/dia/${today.dia}` : "#/libro";
-            return `
-              <li>
-                <a class="book-row" href="${href}">
-                  <span class="book-row-copy">
-                    <strong>${escapeHtml(b.title)}</strong>
-                    <span>${escapeHtml(b.author)}</span>
-                    <span class="book-overview">${escapeHtml(b.overview)}</span>
-                  </span>
-                  <span class="book-row-meta">
-                    <span>${b.totalDays} días</span>
-                    <span class="book-open-label">Abrir el día de hoy</span>
-                  </span>
-                </a>
-              </li>`;
-          })
-          .join("")}
-      </ul>
-    </section>
-    <footer class="footer shell">${escapeHtml(cat.name)} · ${cat.books.length} ${cat.books.length === 1 ? "libro" : "libros"}</footer>
+    <main class="panel shell">
+      <p class="empty">No encontramos esa categoría.</p>
+      <a class="btn btn-ghost" href="#/home">Volver a la biblioteca</a>
+    </main>
   `;
 }
 
@@ -646,23 +594,28 @@ function renderBook() {
     .slice(0, 5);
   return `
     ${nav("book")}
-    <section class="panel shell">
-      <div class="panel-head">
+    <main class="shell book-page">
+      <p class="meta"><a class="crumb" href="#/categoria/habitos">Hábitos</a></p>
+      <div class="book-layout">
+        <div class="book-art" aria-hidden="true">${bookCover(LIBRARY[0].books[0])}</div>
         <div>
-          <p class="meta"><a class="crumb" href="#/categoria/habitos">Hábitos</a> · Libro activo</p>
-          <h1>${escapeHtml(book.title)}</h1>
-          <p>${escapeHtml(book.overview)}</p>
+          <h1 tabindex="-1">365 Hábitos</h1>
+          <p class="book-byline">${escapeHtml(book.title)} · ${escapeHtml(book.author)}</p>
+          <p>Recorre el libro en un año, con un hábito para practicar cada día.</p>
+          <article class="today-card">
+            <p class="meta">Hoy · ${escapeHtml(today.fecha)} · día ${today.dia}</p>
+            <h2 class="today-title">${escapeHtml(today.titulo)}</h2>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#/dia/${today.dia}">Abrir el día de hoy</a>
+              <a class="btn btn-ghost" href="#/calendario">Ver calendario</a>
+              ${needsWeeklyReview() ? `<a class="btn btn-ghost" href="#/semanal">Revisión semanal</a>` : ""}
+            </div>
+            <div class="stat-row">
+              <div class="stat"><strong>${streak}</strong><span>racha cerrada</span></div>
+              <div class="stat"><strong>${doneCount()}</strong><span>días hechos</span></div>
+            </div>
+          </article>
         </div>
-      </div>
-      <p class="overview-lead">${escapeHtml(book.author)}</p>
-      <div class="cta-row book-cta">
-        <a class="btn btn-primary" href="#/dia/${today.dia}">Abrir el día de hoy</a>
-        <a class="btn btn-ghost" href="#/calendario">Ver calendario</a>
-        ${needsWeeklyReview() ? `<a class="btn btn-ghost" href="#/semanal">Revisión semanal</a>` : ""}
-      </div>
-      <div class="home-stats">
-        <div class="stat"><strong>${streak}</strong><span>racha cerrada</span></div>
-        <div class="stat"><strong>${doneCount()}</strong><span>días hechos</span></div>
       </div>
       <p class="meta chapter-meta">Temas del libro · filtrables en el calendario</p>
       <ul class="chapter-list">
@@ -685,7 +638,7 @@ function renderBook() {
             </div>`
           : ""
       }
-    </section>
+    </main>
   `;
 }
 
@@ -693,7 +646,7 @@ function render() {
   parseRoute();
   const root = document.querySelector("#app");
   let html = "";
-  if (state.view === "home") html = renderHome();
+  if (state.view === "home") html = renderShelf();
   else if (state.view === "category") html = renderCategory();
   else if (state.view === "book") html = renderBook();
   else if (state.view === "calendar") html = renderCalendar();
@@ -714,7 +667,19 @@ function exportDiary() {
   URL.revokeObjectURL(url);
 }
 
+let shelfSelection = null;
+
 document.addEventListener("click", (e) => {
+  const shelfBook = e.target.closest("[data-shelf-book]");
+  if (shelfBook && !e.defaultPrevented && e.button === 0 &&
+      !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+    shelfSelection = {
+      hash: shelfBook.hash,
+      cover: shelfBook.querySelector(".book-cover"),
+    };
+    return;
+  }
+
   const closeBtn = e.target.closest("[data-close]");
   if (closeBtn) {
     const n = closeBtn.getAttribute("data-close");
@@ -795,7 +760,31 @@ document.addEventListener("change", (e) => {
   }
 });
 
-window.addEventListener("hashchange", render);
+window.addEventListener("hashchange", () => {
+  const selection = shelfSelection;
+  shelfSelection = null;
+  const fromCover = selection?.hash === location.hash && selection.cover.isConnected
+    ? selection.cover.getBoundingClientRect()
+    : null;
+
+  render();
+  if (!fromCover) return;
+
+  window.scrollTo({ top: 0, behavior: "instant" });
+  document.querySelector(".book-page h1")?.focus({ preventScroll: true });
+
+  const cover = document.querySelector(".book-art .book-cover");
+  if (!cover?.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const destination = cover.getBoundingClientRect();
+  cover.animate([
+    {
+      transform: `translate(${fromCover.left - destination.left}px, ${fromCover.top - destination.top}px)
+        scale(${fromCover.width / destination.width})`,
+    },
+    { transform: "none" },
+  ], { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+});
 
 if (!location.hash) location.hash = "#/home";
 else render();
