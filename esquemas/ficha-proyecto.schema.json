@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ciudad-editorial/ficha-proyecto.schema.json",
+  "title": "Ficha central de proyecto (BORRADOR, propuesto 2026-12-09, sin validador implementado)",
+  "type": "object",
+  "required": ["proyecto_id", "libro", "concepto", "objetivo", "producto_esperado", "etapa_activa", "responsables"],
+  "properties": {
+    "proyecto_id": {"type": "string"},
+    "libro": {
+      "type": "object",
+      "required": ["titulo", "autor"],
+      "properties": {"titulo": {"type": "string"}, "autor": {"type": "string"}, "edicion": {"type": "string"}, "procedencia": {"type": "string"}, "permisos": {"type": "string"}}
+    },
+    "concepto": {"type": "string"},
+    "objetivo": {"type": "string"},
+    "producto_esperado": {"type": "string"},
+    "etapa_activa": {"enum": ["registro", "biblioteca", "investigacion", "editorial", "derechos-de-autor", "auditoria", "experiencia-aprendizaje", "validacion-final", "piloto", "producto-final"]},
+    "responsables": {"type": "object", "additionalProperties": {"type": "string"}},
+    "prioridad": {"enum": ["esencial", "importante", "opcional"]},
+    "ventana": {"type": "string", "description": "Por defecto 22:00-10:00 America/Santiago"}
+  }
+}

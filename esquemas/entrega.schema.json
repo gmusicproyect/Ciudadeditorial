@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ciudad-editorial/entrega.schema.json",
+  "title": "Sobre de entrega entre casas (BORRADOR, propuesto 2026-12-09, sin validador implementado)",
+  "type": "object",
+  "required": ["version_protocolo", "proyecto_id", "mision_id", "tarea_id", "casa_origen", "casa_destino", "objetivo", "estado", "responsable_validacion"],
+  "properties": {
+    "version_protocolo": {"type": "string"},
+    "proyecto_id": {"type": "string"},
+    "mision_id": {"type": "string"},
+    "tarea_id": {"type": "string"},
+    "casa_origen": {"$ref": "#/$defs/casa"},
+    "casa_destino": {"$ref": "#/$defs/casa"},
+    "objetivo": {"type": "string"},
+    "entradas": {"type": "array", "items": {"$ref": "#/$defs/referencia"}},
+    "requisitos": {"type": "array", "items": {"type": "string"}},
+    "entregables": {"type": "array", "items": {"$ref": "#/$defs/referencia"}},
+    "evidencias": {"type": "array", "items": {"$ref": "#/$defs/referencia"}},
+    "estado": {"enum": ["pending", "running", "paused", "blocked", "review", "rejected", "approved", "completed"]},
+    "errores": {"type": "array", "items": {"type": "string"}},
+    "observaciones": {"type": "string"},
+    "proximo_paso": {"type": "string"},
+    "versiones_documentos": {"type": "object", "additionalProperties": {"type": "string"}},
+    "responsable_validacion": {"type": "string"},
+    "punto_recuperacion": {"type": "string"}
+  },
+  "$defs": {
+    "casa": {"enum": ["direccion", "municipalidad", "biblioteca", "investigacion", "editorial", "derechos-de-autor", "auditoria", "experiencia-aprendizaje", "laboratorio", "fabrica-de-agentes", "innovacion"]},
+    "referencia": {
+      "type": "object",
+      "required": ["ruta"],
+      "properties": {"ruta": {"type": "string"}, "sha256": {"type": "string"}, "descripcion": {"type": "string"}}
+    }
+  }
+}

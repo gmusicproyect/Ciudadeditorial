@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ciudad-editorial/casas/<id-de-la-casa>/schema.json",
+  "title": "Contratos de entrada y salida de la casa (plantilla, propuesta 2026-12-09)",
+  "$defs": {
+    "entrada": {
+      "type": "object",
+      "description": "Lo que la casa exige para aceptar una entrega. Se valida además el sobre esquemas/entrega.schema.json.",
+      "required": [],
+      "properties": {}
+    },
+    "salida": {
+      "type": "object",
+      "description": "Lo que la casa entrega a la siguiente.",
+      "required": [],
+      "properties": {}
+    }
+  }
+}
