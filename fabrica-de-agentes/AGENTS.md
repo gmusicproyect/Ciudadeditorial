@@ -36,5 +36,19 @@ Aprovechar las suscripciones existentes antes de contratar servicios. No asumir 
 
 **Consecuencia:** ninguno de estos agentes carga automáticamente las Skills ubicadas en `municipalidad/skills/` o `casas/*/skills/`. Las Skills institucionales son la fuente oficial; para que un agente las use hará falta un adaptador (por ejemplo, enlaces o una copia generada en `.claude/skills/` y `.agents/skills/`) o que Municipalidad indique explícitamente qué Skill leer. Esta decisión queda pendiente del Experimento 1.
 
+## Hipótesis del Experimento 1: adaptador universal de agentes (propuesto, no implementar todavía)
+Recomendación técnica de Codex del 9 de diciembre de 2026, a validar en el [Laboratorio](../laboratorio/AGENTS.md).
+
+**Hipótesis:** un adaptador universal permite que Claude Code, Codex, Gemini CLI y Cursor accedan a las mismas instrucciones institucionales sin duplicarlas a mano, manteniendo una **fuente oficial única** por Skill (`municipalidad/skills/` y `casas/*/skills/`).
+
+**Alternativas a comparar:**
+| Alternativa | Cómo funciona | A observar |
+|---|---|---|
+| Carga explícita | Municipalidad indica en cada tarea la ruta de `AGENTS.md` y de las Skills a leer | Sin archivos extra; depende de que la instrucción se cumpla |
+| Enlaces simbólicos | `.claude/skills/<nombre>` y `.agents/skills/<nombre>` apuntan a la Skill oficial | Compatibilidad de cada agente con enlaces, comportamiento en Git y en macOS |
+| Copias generadas | Un script regenera las carpetas de cada agente desde la fuente oficial y comprueba que no difieran | Riesgo de copias desactualizadas; necesidad de control automático |
+
+**Criterios:** el agente carga la Skill correcta y solo la necesaria, no hay instrucciones duplicadas a mano, un cambio en la fuente oficial llega a todos los agentes, y el mecanismo se puede auditar. Ninguna alternativa se implementa antes del experimento.
+
 ## Pendiente
 Roles definitivos, estrategia de permisos, adaptadores por agente, registro de consumo, recuperación al alcanzar límites y comunicación estructurada entre agentes.

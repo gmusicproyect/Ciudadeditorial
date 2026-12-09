@@ -13,7 +13,7 @@ Entorno aislado de experimentación. Comprueba propuestas antes de que lleguen a
 ## Experimentos
 | # | Experimento | Qué comprueba | Registro | Estado |
 |---|---|---|---|---|
-| 1 | Conexión de agentes | Claude Code, Codex, Gemini CLI, Cursor y DeepSeek por terminal, autenticación oficial y comunicación estructurada; cómo descubre cada uno `AGENTS.md` y Skills | Pendiente de crear | Pendiente |
+| 1 | Conexión de agentes | Claude Code, Codex, Gemini CLI, Cursor y DeepSeek por terminal, autenticación oficial y comunicación estructurada; cómo descubre cada uno `AGENTS.md` y Skills; hipótesis del adaptador universal ([Fábrica de Agentes](../fabrica-de-agentes/AGENTS.md)); M004 como banco de pruebas | Pendiente de crear | Pendiente |
 | 2 | Suscripciones | Si las suscripciones actuales permiten el trabajo sin costos adicionales; límites y mecanismos autorizados | Pendiente de crear | Pendiente |
 | 3 | Orquestación | Motores candidatos: ejecución local, dependencias, recuperación, reintentos, estados, programación, registros, activación bajo demanda, macOS | [investigaciones](../investigaciones/REGISTRO.md) | Pendiente |
 | 4 | Procesamiento documental | MinerU, Docling, PyMuPDF4LLM y OCRmyPDF/Tesseract con los mismos documentos | [exp-04](experimentos/exp-04-procesamiento-documental.md) | Pendiente |
@@ -24,4 +24,4 @@ Entorno aislado de experimentación. Comprueba propuestas antes de que lleguen a
 | 9 | Mejora continua | Comparar una Skill modificada con su versión anterior sobre un libro de referencia | Pendiente de crear | Pendiente |
 
 ## Antecedentes
-- [M004 — evaluación de agentes con tareas controladas](antecedentes/m004.md) (4 de diciembre de 2026). Candidato para reutilizar en el Experimento 1.
+- [M004 — evaluación de agentes con tareas controladas](antecedentes/m004.md) (4 de diciembre de 2026). Antecedente parcialmente verificado; candidato para reutilizar en el Experimento 1. Su incorporación se propondrá en un PR independiente.

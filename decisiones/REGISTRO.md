@@ -2,9 +2,24 @@
 
 Fuente única del estado de cada decisión. Los demás documentos desarrollan el detalle y enlazan aquí; si hay contradicción, se registra y se eleva a JP.
 
-Estados: **propuesto** (planteado, sin aprobación), **aprobado** (aprobado por JP; puede ser conceptual), **implementado** (existe y funciona, con evidencia), **verificado** (comprobado experimentalmente en el Laboratorio). Aprobado no equivale a implementado.
+Tipos de estado:
+| Estado | Significado |
+|---|---|
+| **aprobado** | Decisión aprobada por JP; puede ser conceptual |
+| **recomendación técnica** | Propuesta de un revisor técnico (Codex) o del ingeniero (Claude), aún sin aprobación de JP |
+| **propuesto** | Diseño planteado, pendiente de aprobación |
+| **implementado** | Existe y funciona, con evidencia |
+| **evidencia experimental** | Comprobado en el Laboratorio o por verificación independiente documentada |
+
+Aprobado no equivale a implementado.
 
 Para agregar una decisión: una fila nueva con fecha, decisión en una línea, estado y enlace al documento que la desarrolla. Cambiar de estado requiere evidencia (para implementado o verificado) o aprobación de JP (para aprobado).
+
+## Seguridad (prioridad)
+| Fecha | Decisión | Estado | Documento |
+|---|---|---|---|
+| 2026-12-09 | Pasar el repositorio a privado. **Sigue público al 9 de diciembre** | aprobado; pendiente de ejecutar por JP | — |
+| 2026-12-09 | Revisión de derechos de autor de Hábitos 365. La privacidad del repositorio reduce la exposición, pero no equivale a autorización de uso del contenido protegido | aprobado; prioridad alta; pendiente | [ficha](../proyectos/habitos-365/FICHA.md) |
 
 ## Identidad y gobierno
 | Fecha | Decisión | Estado | Documento |
@@ -12,10 +27,11 @@ Para agregar una decisión: una fila nueva con fecha, decisión en una línea, e
 | 2026-12-09 | Identidad, filosofía y fundamentos bíblicos de Ciudad Editorial | aprobado | [MISION.md](../MISION.md) |
 | 2026-12-09 | Nombres oficiales: Ciudad Editorial (infraestructura), Hábitos 365 (primer producto), Brújula (compañero de estudio), Municipalidad (coordinación) | aprobado | [MISION.md](../MISION.md) |
 | 2026-12-09 | Repositorio oficial `gmusicproyect/Ciudadeditorial`, rama `main` | aprobado | — |
-| 2026-12-09 | Pasar el repositorio a privado antes de incorporar más documentación interna o material bibliográfico | aprobado, pendiente de ejecutar por JP | — |
 | 2026-12-08 | Municipalidad y sus Skills de Planificación, Delegación, Evaluación de Propuestas y Calendario | aprobado | [municipalidad/AGENTS.md](../municipalidad/AGENTS.md) |
 | 2026-12-09 | Auditoría como Casa 5 con independencia funcional; Municipalidad verifica el cierre con sus informes; una sola auditoría | aprobado | [casas/auditoria/AGENTS.md](../casas/auditoria/AGENTS.md) |
 | 2026-12-09 | Roles de trabajo actuales: Claude Code ingeniero, Codex auditoría técnica, Cursor código pesado | aprobado | [fabrica-de-agentes/AGENTS.md](../fabrica-de-agentes/AGENTS.md) |
+| 2026-12-09 | Fuente oficial única para cada Skill institucional | recomendación técnica | [fabrica-de-agentes/AGENTS.md](../fabrica-de-agentes/AGENTS.md) |
+| 2026-12-09 | Adaptador universal de agentes (carga explícita, enlaces o copias generadas) como hipótesis del Experimento 1; no implementar todavía | recomendación técnica | [fabrica-de-agentes/AGENTS.md](../fabrica-de-agentes/AGENTS.md) |
 
 ## Organización y flujo
 | Fecha | Decisión | Estado | Documento |
@@ -26,8 +42,10 @@ Para agregar una decisión: una fila nueva con fecha, decisión en una línea, e
 | 2026-12-09 | Plantilla universal de casa de diez secciones (5 componentes + 7 elementos) | aprobado | [plantillas/casa/AGENTS.md](../plantillas/casa/AGENTS.md) |
 | 2026-12-08 | Estándar de siete elementos para diseñar casas | aprobado, integrado en la plantilla | [evaluacion-de-propuestas](../municipalidad/skills/evaluacion-de-propuestas/SKILL.md) |
 | 2026-12-09 | Estándar documental: `AGENTS.md`, `skills/<nombre>/SKILL.md`, `manifest.json`, `schema.json`; migración con historial | aprobado | [AGENTS.md](../AGENTS.md) |
-| 2026-12-09 | Campos del sobre de comunicación | propuesto | [PROTOCOL.md](../PROTOCOL.md) §4 |
-| 2026-12-09 | Máquina de estados unificada de ocho estados | propuesto | [PROTOCOL.md](../PROTOCOL.md) §5 |
+| 2026-12-09 | Sobre de comunicación v0.2 con requisitos condicionales por estado | propuesto (incorpora recomendación técnica de Codex) | [PROTOCOL.md](../PROTOCOL.md) §4 |
+| 2026-12-09 | Máquina de estados v0.2: diez estados de tarea (con `rework` y `cancelled`), estados de proyecto separados, transiciones con responsables | propuesto (incorpora recomendación técnica de Codex) | [PROTOCOL.md](../PROTOCOL.md) §5 |
+| 2026-12-09 | Municipalidad no cierra un proyecto con requisitos obligatorios sin cumplir | recomendación técnica | [PROTOCOL.md](../PROTOCOL.md) §5 |
+| 2026-12-09 | Casos de prueba del validador para la Fase 1 | propuesto | [CASOS-DE-PRUEBA.md](../esquemas/CASOS-DE-PRUEBA.md) |
 | 2026-12-09 | Confiabilidad del conocimiento: cuatro fuentes | aprobado | [PROTOCOL.md](../PROTOCOL.md) §6 |
 | 2026-12-08 | Trabajar un libro a la vez; tareas independientes del mismo libro permitidas | aprobado | [delegacion-y-supervision](../municipalidad/skills/delegacion-y-supervision/SKILL.md) |
 | 2026-12-08 | Ficha de validación bíblica de ocho puntos y contraste de tres perspectivas | aprobado | [auditoria-institucional](../casas/auditoria/skills/auditoria-institucional/SKILL.md) |
@@ -68,6 +86,14 @@ Para agregar una decisión: una fila nueva con fecha, decisión en una línea, e
 | Fecha | Elemento | Estado | Evidencia |
 |---|---|---|---|
 | 2026-12-01 | Aplicación Hábitos 365 con 365 días y versículos RV1909 validados | implementado | Código en la raíz; [ficha](../proyectos/habitos-365/FICHA.md) |
-| 2026-12-04 | Materialización técnica de M004 (rama sin fusionar) | implementado en rama; experimento no ejecutado | [antecedente](../laboratorio/antecedentes/m004.md) |
+| 2026-12-04 | Materialización técnica de M004 (rama sin fusionar) | implementado en rama; sesiones S1 a S4 no ejecutadas | [antecedente](../laboratorio/antecedentes/m004.md) |
 
-No hay elementos de la infraestructura de Ciudad Editorial implementados ni verificados experimentalmente a la fecha.
+## Evidencia experimental
+| Fecha | Comprobación | Resultado | Documento |
+|---|---|---|---|
+| 2026-12-09 | Hashes de M004 recalculados por Claude | 17 de 18 coinciden; 1 no verificable (`e3-golden.json` fuera del repositorio) | [antecedente](../laboratorio/antecedentes/m004.md) |
+| 2026-12-09 | Verificadores E1 y E2 de M004 sobre sus 8 casos manuales | Clasificación correcta en los 8; E3 no ejecutable | [antecedente](../laboratorio/antecedentes/m004.md) |
+| 2026-12-09 | Esquemas JSON v0.2 contra casos de ejemplo, fuera del repositorio | Resultados esperados en los casos detectables por esquema | [CASOS-DE-PRUEBA.md](../esquemas/CASOS-DE-PRUEBA.md) |
+| 2026-12-09 | Descubrimiento de `AGENTS.md` y Skills por agente, según documentación oficial | Ningún agente carga las Skills institucionales automáticamente | [fabrica-de-agentes/AGENTS.md](../fabrica-de-agentes/AGENTS.md) |
+
+No hay elementos de la infraestructura de Ciudad Editorial implementados a la fecha. La evidencia experimental registrada corresponde a revisiones documentales y de antecedentes, no a la operación de la Ciudad.

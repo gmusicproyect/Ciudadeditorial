@@ -1,35 +1,105 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "ciudad-editorial/entrega.schema.json",
-  "title": "Sobre de entrega entre casas (BORRADOR, propuesto 2026-12-09, sin validador implementado)",
+  "title": "Sobre de entrega de una tarea entre casas",
+  "description": "BORRADOR v0.2 (propuesto 2026-12-09, revisado con las observaciones de Codex). Describe el estado de UNA TAREA. El estado del proyecto vive en ficha-proyecto.schema.json. Sin validador implementado: las reglas marcadas en x-reglas-de-codigo no pueden expresarse en JSON Schema y se comprobarán en la Fase 1.",
   "type": "object",
-  "required": ["version_protocolo", "proyecto_id", "mision_id", "tarea_id", "casa_origen", "casa_destino", "objetivo", "estado", "responsable_validacion"],
+  "required": ["version_protocolo", "proyecto_id", "mision_id", "tarea_id", "casa_origen", "casa_destino", "objetivo", "estado", "productor", "versiones_documentos", "transiciones"],
   "properties": {
-    "version_protocolo": {"type": "string"},
-    "proyecto_id": {"type": "string"},
-    "mision_id": {"type": "string"},
-    "tarea_id": {"type": "string"},
+    "version_protocolo": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+$"},
+    "proyecto_id": {"$ref": "#/$defs/proyecto_id"},
+    "mision_id": {"$ref": "#/$defs/mision_id"},
+    "tarea_id": {"$ref": "#/$defs/tarea_id"},
     "casa_origen": {"$ref": "#/$defs/casa"},
     "casa_destino": {"$ref": "#/$defs/casa"},
-    "objetivo": {"type": "string"},
+    "objetivo": {"$ref": "#/$defs/texto"},
     "entradas": {"type": "array", "items": {"$ref": "#/$defs/referencia"}},
-    "requisitos": {"type": "array", "items": {"type": "string"}},
+    "requisitos": {"type": "array", "items": {"$ref": "#/$defs/texto"}},
     "entregables": {"type": "array", "items": {"$ref": "#/$defs/referencia"}},
     "evidencias": {"type": "array", "items": {"$ref": "#/$defs/referencia"}},
-    "estado": {"enum": ["pending", "running", "paused", "blocked", "review", "rejected", "approved", "completed"]},
+    "estado": {"$ref": "#/$defs/estado_tarea"},
+    "productor": {"$ref": "#/$defs/actor"},
+    "validador": {"$ref": "#/$defs/actor"},
+    "validacion_independiente_obligatoria": {"type": "boolean", "default": false},
+    "motivo": {"$ref": "#/$defs/texto", "description": "Motivo del bloqueo, la corrección, el rechazo o la cancelación"},
+    "decision_reanudacion": {
+      "type": "object",
+      "description": "Decisión explícita necesaria para que una tarea rechazada vuelva a ejecutarse",
+      "required": ["autorizada_por", "fecha", "resumen"],
+      "properties": {"autorizada_por": {"$ref": "#/$defs/texto"}, "fecha": {"type": "string", "format": "date-time"}, "resumen": {"$ref": "#/$defs/texto"}}
+    },
     "errores": {"type": "array", "items": {"type": "string"}},
     "observaciones": {"type": "string"},
     "proximo_paso": {"type": "string"},
-    "versiones_documentos": {"type": "object", "additionalProperties": {"type": "string"}},
-    "responsable_validacion": {"type": "string"},
-    "punto_recuperacion": {"type": "string"}
+    "versiones_documentos": {
+      "type": "object",
+      "description": "Ruta del AGENTS.md o SKILL.md usado → commit o versión",
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/texto"}
+    },
+    "punto_recuperacion": {"$ref": "#/$defs/referencia"},
+    "transiciones": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["a", "fecha", "responsable"],
+        "properties": {
+          "de": {"$ref": "#/$defs/estado_tarea"},
+          "a": {"$ref": "#/$defs/estado_tarea"},
+          "fecha": {"type": "string", "format": "date-time"},
+          "responsable": {"$ref": "#/$defs/actor"},
+          "motivo": {"type": "string"}
+        }
+      }
+    }
   },
+  "allOf": [
+    {
+      "if": {"properties": {"estado": {"enum": ["review", "approved", "completed"]}}},
+      "then": {"required": ["entregables", "evidencias"], "properties": {"entregables": {"minItems": 1}, "evidencias": {"minItems": 1}}}
+    },
+    {
+      "if": {"properties": {"estado": {"enum": ["approved", "completed"]}}},
+      "then": {"required": ["validador"]}
+    },
+    {
+      "if": {"properties": {"estado": {"enum": ["blocked", "rework", "rejected", "cancelled"]}}},
+      "then": {"required": ["motivo"]}
+    },
+    {
+      "if": {"properties": {"estado": {"enum": ["running", "paused", "blocked"]}}},
+      "then": {"required": ["punto_recuperacion"]}
+    }
+  ],
+  "x-reglas-de-codigo": [
+    "mision_id empieza con proyecto_id y tarea_id empieza con mision_id.",
+    "Si validacion_independiente_obligatoria es true y el estado es approved o completed, validador.id debe ser distinto de productor.id y validador.casa debe ser la casa responsable de la validación (por defecto, auditoria).",
+    "La última transición debe terminar en el estado actual y cada transición debe estar permitida por la máquina de estados de PROTOCOL.md §5, con el responsable autorizado.",
+    "Una tarea rejected solo vuelve a pending si existe decision_reanudacion.",
+    "No pueden existir dos tareas activas con el mismo tarea_id.",
+    "Las fechas de las transiciones deben ser crecientes."
+  ],
   "$defs": {
+    "texto": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "proyecto_id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "mision_id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*/M[0-9]{3}$"},
+    "tarea_id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*/M[0-9]{3}/T[0-9]{3}$"},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "estado_tarea": {"enum": ["pending", "running", "paused", "blocked", "review", "rework", "rejected", "approved", "completed", "cancelled"]},
     "casa": {"enum": ["direccion", "municipalidad", "biblioteca", "investigacion", "editorial", "derechos-de-autor", "auditoria", "experiencia-aprendizaje", "laboratorio", "fabrica-de-agentes", "innovacion"]},
+    "actor": {
+      "type": "object",
+      "required": ["id", "casa"],
+      "properties": {
+        "id": {"$ref": "#/$defs/texto", "description": "Persona o agente, por ejemplo jp, claude-code, codex"},
+        "casa": {"$ref": "#/$defs/casa"}
+      }
+    },
     "referencia": {
       "type": "object",
       "required": ["ruta"],
-      "properties": {"ruta": {"type": "string"}, "sha256": {"type": "string"}, "descripcion": {"type": "string"}}
+      "properties": {"ruta": {"$ref": "#/$defs/texto"}, "sha256": {"$ref": "#/$defs/sha256"}, "descripcion": {"type": "string"}}
     }
   }
 }

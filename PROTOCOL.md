@@ -1,6 +1,6 @@
 # Protocolo universal de Ciudad Editorial
 
-Estado: control en cadena, misión compartida y confiabilidad del conocimiento **aprobados** por JP. Campos del sobre y máquina de estados **propuestos**; sin validador implementado. Consolidado el 9 de diciembre de 2026.
+Estado: control en cadena, misión compartida y confiabilidad del conocimiento **aprobados** por JP. Campos del sobre y máquina de estados **propuestos** (v0.2, revisados con las observaciones técnicas de Codex del 9 de diciembre); sin validador implementado. Consolidado el 9 de diciembre de 2026.
 
 Formatos: Markdown para instrucciones humanas y de agentes; JSON para intercambio estructurado y validaciones.
 
@@ -25,41 +25,74 @@ Cada casa receptora es punto de control de la entrega anterior, en modo manual o
 
 Ejemplos: si Investigación recibe material incompleto de Biblioteca, lo devuelve antes de continuar; si Editorial recibe una investigación sin fuentes o conclusiones suficientes, solicita correcciones. Cada casa verifica lo necesario para su función, sin repetir la labor anterior. Auditoría conserva la revisión integral e independiente. Una casa puede revisar su propio trabajo, pero no otorgarse una aprobación independiente cuando esta sea obligatoria.
 
-## 4. Sobre de comunicación (propuesto)
-Cada instrucción y entrega lleva estos campos. Contrato borrador: [esquemas/entrega.schema.json](esquemas/entrega.schema.json).
+## 4. Sobre de comunicación (propuesto, v0.2)
+Cada tarea viaja en un sobre. Contrato borrador: [esquemas/entrega.schema.json](esquemas/entrega.schema.json). La versión 0.2 incorpora la revisión técnica de Codex del 9 de diciembre de 2026.
 
-| Campo | Contenido |
-|---|---|
-| `version_protocolo` | Versión de este protocolo |
-| `proyecto_id`, `mision_id`, `tarea_id` | Identificadores estables |
-| `casa_origen`, `casa_destino` | Casas involucradas |
-| `objetivo` | Qué se busca |
-| `entradas`, `requisitos` | Qué se recibe y qué debe cumplirse |
-| `entregables`, `evidencias` | Qué se entrega y cómo se demuestra (rutas o referencias, con hash cuando corresponda) |
-| `estado` | Ver sección 5 |
-| `errores`, `observaciones` | Incidencias y notas |
-| `proximo_paso` | Qué sigue |
-| `versiones_documentos` | Versión de `AGENTS.md` y Skills usadas |
-| `responsable_validacion` | Quién valida (nunca quien produjo, si la validación es obligatoria) |
-| `punto_recuperacion` | Último estado válido para reanudar |
-
-## 5. Máquina de estados unificada (propuesto)
-Une los estados del contexto maestro con los ya aprobados en Calendario y Auditoría. Se implementará con un validador técnico.
-
-| Estado | Equivalencias existentes | Significado |
+| Campo | Contenido | Obligatorio |
 |---|---|---|
-| `pending` | programado | Registrado, aún no inicia |
-| `running` | en curso | En ejecución |
-| `paused` | pausado | Detenido por cierre de ventana o decisión; reanudable desde `punto_recuperacion` |
-| `blocked` | impedimento | No puede continuar sin una corrección o decisión |
-| `review` | finalizado (sin validar) | Ejecución terminada, esperando validación |
-| `rejected` | requiere correcciones / rechazado | Devuelto a la casa responsable con observaciones |
-| `approved` | aprobado | Validado por quien corresponde |
-| `completed` | cierre institucional | Misión cerrada por Municipalidad con informe de Auditoría |
+| `version_protocolo` | Versión de este protocolo | Siempre |
+| `proyecto_id`, `mision_id`, `tarea_id` | Identificadores no vacíos y jerárquicos: `disciplina`, `disciplina/M001`, `disciplina/M001/T001` | Siempre |
+| `casa_origen`, `casa_destino` | Casas involucradas | Siempre |
+| `objetivo` | Qué se busca | Siempre |
+| `productor` | Agente o persona y casa que produjo el trabajo | Siempre |
+| `validador` | Agente o persona y casa que valida | En `approved` y `completed` |
+| `validacion_independiente_obligatoria` | Si es verdadero, el validador no puede ser el productor | Cuando corresponda |
+| `entradas`, `requisitos` | Qué se recibe y qué debe cumplirse | Recomendado |
+| `entregables`, `evidencias` | Rutas o referencias; `sha256` de 64 caracteres hexadecimales cuando se use | Al menos uno de cada en `review`, `approved` y `completed` |
+| `motivo` | Causa del bloqueo, la corrección, el rechazo o la cancelación | En `blocked`, `rework`, `rejected` y `cancelled` |
+| `decision_reanudacion` | Quién autorizó, cuándo y por qué volver a ejecutar una tarea rechazada | Para salir de `rejected` |
+| `punto_recuperacion` | Último estado válido para reanudar | En `running`, `paused` y `blocked` |
+| `versiones_documentos` | Versión de cada `AGENTS.md` y Skill usada | Siempre |
+| `transiciones` | Historial: estado anterior, nuevo, fecha, responsable y motivo | Siempre, con al menos una |
+| `errores`, `observaciones`, `proximo_paso` | Incidencias y notas | Opcional |
 
-Transiciones permitidas: `pending → running`; `running → paused | blocked | review`; `paused → running`; `blocked → running`; `review → approved | rejected`; `rejected → running`; `approved → completed`. Regla: ejecución terminada (`review`) no equivale a aprobación.
+La [ficha central del proyecto](esquemas/ficha-proyecto.schema.json) agrupa las misiones y sus tareas por identificador, y lleva el estado general del proyecto y sus requisitos obligatorios.
 
-Pendiente de decisión: si `rejected` debe distinguir entre "requiere correcciones" y "rechazado por fundamento", como hace Auditoría Institucional.
+Algunas reglas no se pueden expresar en JSON Schema (independencia del validador, transiciones permitidas, tareas duplicadas, prefijos de identificadores). Están listadas en `x-reglas-de-codigo` de cada esquema y se comprobarán con código en la Fase 1.
+
+## 5. Máquina de estados (propuesto, v0.2)
+El estado de cada **tarea** se separa del estado general del **proyecto**.
+
+### Estados de tarea
+| Estado | Significado | Equivalencias en documentos anteriores |
+|---|---|---|
+| `pending` | Registrada, aún no inicia | programado |
+| `running` | En ejecución | en curso |
+| `paused` | Detenida por cierre de ventana o decisión; reanudable desde `punto_recuperacion` | pausado |
+| `blocked` | No puede continuar sin una corrección externa o una decisión | impedimento |
+| `review` | Ejecución terminada, esperando validación | finalizado (sin validar) |
+| `rework` | Necesita correcciones; vuelve a la casa responsable sin decisión adicional | requiere correcciones |
+| `rejected` | Rechazada por defecto de fundamento; requiere una decisión explícita antes de volver a ejecutarse | rechazado |
+| `approved` | Validada por quien corresponde | aprobado |
+| `completed` | Aprobada y entregada a la siguiente casa | — |
+| `cancelled` | Anulada; no se ejecutará | — |
+
+### Transiciones permitidas de una tarea
+| De | A | Responsable | Condición |
+|---|---|---|---|
+| `pending` | `running` | Municipalidad (Delegación) | Entradas verificadas por la casa receptora |
+| `running` | `paused` | Municipalidad (Calendario) o JP | Se guarda `punto_recuperacion` |
+| `running` | `blocked` | Casa responsable | Se registra `motivo` |
+| `running` | `review` | Casa responsable | Entregables y evidencias presentes |
+| `paused` | `running` | Municipalidad o JP | Reanuda desde `punto_recuperacion`, sin repetir trabajo válido |
+| `blocked` | `running` | Municipalidad | Causa resuelta y registrada |
+| `review` | `approved` | Validador (Auditoría cuando la validación independiente es obligatoria) | Validador distinto del productor cuando corresponda |
+| `review` | `rework` | Validador | `motivo` con las correcciones esperadas |
+| `review` | `rejected` | Validador | `motivo` con el defecto de fundamento |
+| `rework` | `running` | Casa responsable | Corrige solo lo observado |
+| `rejected` | `pending` | Municipalidad con autorización de JP cuando exceda su mandato | Existe `decision_reanudacion` |
+| `approved` | `completed` | Municipalidad (Delegación) | Traspaso a la siguiente casa registrado |
+| cualquiera salvo `completed` | `cancelled` | JP, o Municipalidad dentro de su mandato | `motivo` registrado |
+
+Recuperación: tras una interrupción, la tarea vuelve a `running` desde su `punto_recuperacion`; si no existe uno válido, pasa a `blocked`. Nunca se reinicia un trabajo ya aprobado.
+
+### Estados del proyecto
+`pending`, `running`, `paused`, `blocked`, `review` (validación final), `completed` y `cancelled`. Reglas:
+- Municipalidad no puede cerrar un proyecto (`completed`) mientras exista un requisito obligatorio sin cumplir o una tarea obligatoria que no esté en `approved` o `completed`.
+- Solo JP cancela un proyecto.
+- Ejecución terminada no equivale a aprobación.
+
+Los casos de prueba que debe superar el futuro validador están en [esquemas/CASOS-DE-PRUEBA.md](esquemas/CASOS-DE-PRUEBA.md).
 
 ## 6. Confiabilidad del conocimiento (aprobado)
 Todo agente distingue cuatro fuentes:
