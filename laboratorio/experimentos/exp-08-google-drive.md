@@ -1,7 +1,7 @@
 # Tarea de Laboratorio — Integración de Biblioteca con Google Drive
 
 Fecha: 8 de diciembre de 2026. Estado: pendiente de investigación y pruebas; no ejecutada.
-Mandato: evaluar mecanismos para que Ciudad Editorial archive PDF originales en Google Drive y conserve Markdown y JSON en el servidor local, optimizando recursos sin perder trazabilidad.
+Experimento 8 del Laboratorio. Mandato: evaluar mecanismos para que Ciudad Editorial archive PDF originales en Google Drive y conserve Markdown y JSON en el servidor local, optimizando recursos sin perder trazabilidad.
 
 ## Candidatos
 - Rclone: https://github.com/rclone/rclone — evaluar transferencia local/remota y verificación.

@@ -1,0 +1,20 @@
+{
+  "_nota": "Plantilla de manifest de casa (propuesta 2026-12-09). Describe capacidades y permisos; no concede permisos por sí misma.",
+  "casa": "<id-de-la-casa>",
+  "version": "0.1.0",
+  "estado": "propuesto",
+  "agentes_documento": "AGENTS.md",
+  "skills": [
+    {"nombre": "nombre-de-la-skill", "ruta": "skills/nombre-de-la-skill/SKILL.md", "activacion": "<cuándo>"}
+  ],
+  "entradas": [{"de": "<casa-origen>", "contrato": "schema.json#/$defs/entrada"}],
+  "salidas": [{"a": "<casa-destino>", "contrato": "schema.json#/$defs/salida"}],
+  "herramientas_autorizadas": [],
+  "permisos": {
+    "lectura": [],
+    "escritura": [],
+    "red": false,
+    "costo_maximo": "0, salvo autorización de JP"
+  },
+  "validacion_independiente": "auditoria"
+}
