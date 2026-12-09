@@ -36,8 +36,8 @@ Municipalidad autoriza misión y recursos. Biblioteca recibe y verifica, transfo
 ## Registros vinculados
 - [Transformación y respaldo](registros/protocolo-transformacion-y-respaldo.md).
 - [Transformación documental progresiva](registros/transformacion-documental-progresiva.md).
-- [Evaluación de integración con Google Drive](../Laboratorio/tareas/evaluar-integracion-google-drive.md).
-- [Evaluación de maquinaria documental](../Laboratorio/tareas/evaluar-maquinaria-documental.md).
+- [Evaluación de integración con Google Drive](../../laboratorio/experimentos/exp-08-google-drive.md).
+- [Evaluación de maquinaria documental](../../laboratorio/experimentos/exp-04-procesamiento-documental.md).
 
 ## Alcance y pendientes
-Este MD consolida acuerdos funcionales y el protocolo de autonomía aprobado. No acredita instalación, conexión, conversión ni pruebas. Las seis capacidades son responsabilidades, no seis Skills automáticamente aprobadas. Queda pendiente definir y documentar sus Skills operativas, interfaces, formatos de datos, herramientas y validaciones técnicas. Se utiliza README.md como documento rector por coherencia con Municipalidad.
+Este MD consolida acuerdos funcionales y el protocolo de autonomía aprobado. No acredita instalación, conexión, conversión ni pruebas. Las seis capacidades son responsabilidades, no seis Skills automáticamente aprobadas. Queda pendiente definir y documentar sus Skills operativas, interfaces, formatos de datos, herramientas y validaciones técnicas. Se utiliza AGENTS.md como documento rector conforme al estándar documental aprobado el 9 de diciembre de 2026 (antes README.md).

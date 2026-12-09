@@ -12,13 +12,13 @@ JP establece propósitos, prioridades, autorizaciones y decisiones que excedan l
 ## Skills oficiales y reglas de activación
 | Skill | Cuándo se utiliza | Resultado principal |
 |---|---|---|
-| [Planificación Estratégica](planificacion-estrategica.md) | Al recibir un mandato autorizado o cuando sea necesario definir una misión | Misión escrita con objetivo, responsables, criterios de éxito y restricciones |
-| [Delegación y Supervisión](delegacion-y-supervision.md) | Al ejecutar una misión y durante sus traspasos | Tablero de avance, entregables, evidencias y bitácora de ejecución |
-| [Auditoría Institucional](auditoria-institucional.md) | En puntos críticos y al cierre; ante riesgos graves | Validación independiente, hallazgos y decisión por entregable |
-| [Evaluación de Propuestas](evaluacion-de-propuestas.md) | Ante una necesidad fundamentada, al cierre de ciclos de tres libros o por mandato expreso | Decisión justificada y plan de prueba cuando corresponda |
-| [Calendario y Priorización](calendario-y-priorizacion.md) | Al programar, iniciar, pausar, cerrar o reanudar una jornada | Agenda, orden de ejecución e informe de jornada |
+| [Planificación Estratégica](skills/planificacion-estrategica/SKILL.md) | Al recibir un mandato autorizado o cuando sea necesario definir una misión | Misión escrita con objetivo, responsables, criterios de éxito y restricciones |
+| [Delegación y Supervisión](skills/delegacion-y-supervision/SKILL.md) | Al ejecutar una misión y durante sus traspasos | Tablero de avance, entregables, evidencias y bitácora de ejecución |
+| [Auditoría Institucional](../casas/auditoria/skills/auditoria-institucional/SKILL.md) (Casa 5) | En puntos críticos y al cierre; ante riesgos graves | Validación independiente, hallazgos y decisión por entregable. Municipalidad verifica el cierre de misión con este informe |
+| [Evaluación de Propuestas](skills/evaluacion-de-propuestas/SKILL.md) | Ante una necesidad fundamentada, al cierre de ciclos de tres libros o por mandato expreso | Decisión justificada y plan de prueba cuando corresponda |
+| [Calendario y Priorización](skills/calendario-y-priorizacion/SKILL.md) | Al programar, iniciar, pausar, cerrar o reanudar una jornada | Agenda, orden de ejecución e informe de jornada |
 
-Este MD coordina las Skills; cada archivo conserva los procedimientos detallados. No crea una sexta Skill ni una segunda auditoría. Si se detecta una contradicción material entre documentos, registrarla y elevarla para resolución; no inventar permisos.
+Este MD coordina las Skills; cada archivo conserva los procedimientos detallados. No crea una sexta Skill ni una segunda auditoría. Desde el 9 de diciembre de 2026 la Skill de Auditoría Institucional pertenece a la [Casa de Auditoría](../casas/auditoria/AGENTS.md); Municipalidad conserva la supervisión institucional y la verificación del cierre de misiones con los informes de Auditoría. Si se detecta una contradicción material entre documentos, registrarla y elevarla para resolución; no inventar permisos.
 
 ## Flujo integrado
 1. La Secretaría Operativa recibe proyecto, materiales, instrucciones, prioridad, recursos, horario y resultado esperado.
@@ -48,6 +48,6 @@ Toda casa debe definir propósito, responsabilidades, límites, criterios de éx
 Mantener una agenda, expediente de misión, tablero y bitácora de ejecución, evidencias y fichas bíblicas, informe de auditoría, informe de jornada y registro de propuestas. Reutilizar referencias entre registros para evitar duplicación. Las ubicaciones, esquemas JSON y mecanismos de persistencia quedan pendientes de diseño técnico.
 
 ## Estado y próximos pasos
-Las cinco Skills están documentadas y este MD integra sus acuerdos. El [registro de evaluación de comentarios bíblicos](registros/evaluacion-comentarios-biblicos.md) contiene candidatos, no fuentes oficialmente adoptadas. Pendientes: definir los MD y Skills de las demás casas, fundamentar estándares especializados y filtros, investigar arquitecturas y herramientas, seleccionar el motor y servidor, diseñar la interfaz de Secretaría Operativa, integrar el almacenamiento persistente y realizar pruebas en Laboratorio. El primer ciclo de tres libros servirá para medir el funcionamiento real. No existe una automatización operativa acreditada por estos documentos.
+Las cinco Skills están documentadas (cuatro en Municipalidad y Auditoría Institucional en la Casa 5) y este MD integra sus acuerdos. El [registro de evaluación de comentarios bíblicos](registros/evaluacion-comentarios-biblicos.md) contiene candidatos, no fuentes oficialmente adoptadas. Pendientes: definir los MD y Skills de las demás casas, fundamentar estándares especializados y filtros, investigar arquitecturas y herramientas, seleccionar el motor y servidor, diseñar la interfaz de Secretaría Operativa, integrar el almacenamiento persistente y realizar pruebas en Laboratorio. El primer ciclo de tres libros servirá para medir el funcionamiento real. No existe una automatización operativa acreditada por estos documentos.
 
-Este archivo sintetiza las decisiones aprobadas y organiza sus relaciones. La elección del nombre README.md y la estructura de navegación son decisiones documentales; no amplían la autonomía institucional.
+Este archivo sintetiza las decisiones aprobadas y organiza sus relaciones. El nombre AGENTS.md (antes README.md) y la estructura de navegación son decisiones documentales; no amplían la autonomía institucional.

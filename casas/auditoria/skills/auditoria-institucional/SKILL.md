@@ -5,7 +5,7 @@ description: Valida independientemente resultados y cumplimiento institucional m
 
 # Skill: Auditoría Institucional
 
-**Institución:** Ciudad Editorial — Municipalidad  
+**Institución:** Ciudad Editorial — Casa de Auditoría (Casa 5; antes Skill de Municipalidad, trasladada el 9 de diciembre de 2026)  
 **Fecha:** 8 de diciembre de 2026  
 **Estado:** diseño funcional aprobado; estándares especializados pendientes de fundamentación, implementación y pruebas.
 
